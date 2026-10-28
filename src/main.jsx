@@ -18,6 +18,7 @@ const LIB_CONFIG = {
   version: PACKAGE_CONFIG.version,
   componentCount: PACKAGE_CONFIG.componentCount,
   componentCountDisplay: PACKAGE_CONFIG.componentCountDisplay,
+  reactVersion: PACKAGE_CONFIG.reactVersion,
 };
 
 createRoot(document.getElementById('root')).render(

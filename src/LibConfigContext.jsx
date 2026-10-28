@@ -16,7 +16,7 @@ export const DEFAULT_LIB_CONFIG = {
   iconCount: 1500,
   iconCountDisplay: '1500+',
   accentCount: 7,
-  reactVersion: '19',
+  reactVersion: '>=18',
   tailwindVersion: '4',
   description: 'React UI component library with Tailwind CSS, design tokens, and Radix primitives.',
   tagline: 'One library. One shell. Seven accents.',
