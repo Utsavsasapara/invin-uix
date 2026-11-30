@@ -101,7 +101,7 @@ export default function ButtonDemo() {
       <PropsTable
         props={[
           { name: 'variant', type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'destructive-solid' | 'link'", default: "'primary'", description: 'Visual style. primary is accent fill, secondary is neutral fill, outline is bordered, ghost is transparent, destructive is subtle danger, destructive-solid is solid red fill, link is text-link style.' },
-          { name: 'size', type: "'sm' | 'md' | 'icon' | 'icon-sm'", default: "'md'", description: 'Size preset — md is default, icon/icon-sm for square icon buttons' },
+          { name: 'size', type: "'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", default: "'md'", description: 'Size preset — sm (32px), md (36px, default), lg (40px), icon/icon-sm for square icon buttons' },
           { name: 'shape', type: "'default' | 'pill'", default: "'default'", description: 'Border radius — pill gives fully rounded corners' },
           { name: 'leftIcon', type: 'ReactNode', default: '—', description: 'Icon before the label. Replaced by the spinner while loading (width stays stable).' },
           { name: 'rightIcon', type: 'ReactNode', default: '—', description: 'Icon after the label.' },

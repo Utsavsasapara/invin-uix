@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ComponentPage, PlaygroundSection, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
+import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
 import { Menu } from 'invin-uix/ui/menu';
 import { Badge } from 'invin-uix/ui/badge';
 import { Switch } from 'invin-uix/ui/switch';
@@ -455,6 +455,52 @@ export default function MenuDemo() {
           />
         </div>
       </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      {/* ─── API Reference ──────────────────────────────────────── */}
+      <div className="space-y-8">
+        <div>
+          <h2 className="text-[var(--foreground)] font-[700] tracking-[-0.02em] text-lg">API Reference</h2>
+          <p className="text-body text-[var(--muted-foreground)] mt-1">
+            Complete prop types, configuration options, and item structures for the Invin-UI Menu component.
+          </p>
+        </div>
+
+        <PropsTable
+          title="Menu Props"
+          props={[
+            { name: 'items', type: 'MenuItemType[]', required: true, default: '—', description: 'Array of menu item configurations (supports items, dividers, and groups)' },
+            { name: 'mode', type: "'horizontal' | 'vertical' | 'sidebar'", default: "'vertical'", description: 'Display mode: horizontal navbar, vertical stacked, or sidebar navigation' },
+            { name: 'activeVariant', type: "'background' | 'border' | 'filled'", default: "'background'", description: 'Visual style for the active/selected item indicator' },
+            { name: 'selectedKeys', type: 'string[]', default: '—', description: 'Controlled array of currently selected item keys' },
+            { name: 'defaultSelectedKeys', type: 'string[]', default: '[]', description: 'Uncontrolled initial selected item keys' },
+            { name: 'openKeys', type: 'string[]', default: '—', description: 'Controlled array of currently expanded submenu keys (sidebar mode)' },
+            { name: 'defaultOpenKeys', type: 'string[]', default: '[]', description: 'Uncontrolled initial expanded submenu keys' },
+            { name: 'collapsed', type: 'boolean', default: 'false', description: 'Sidebar collapsed mode — collapses items into icon-only layout' },
+            { name: 'collapsedTooltip', type: 'boolean', default: 'true', description: 'When collapsed is true, shows item label in a floating tooltip on hover' },
+            { name: 'onClick', type: '(info: { key: string }) => void', default: '—', description: 'Callback fired when a menu item is clicked' },
+            { name: 'onOpenChange', type: '(openKeys: string[]) => void', default: '—', description: 'Callback fired when submenus expand or collapse' },
+            { name: 'className', type: 'string', default: '—', description: 'Additional Tailwind or CSS class names for the menu container' },
+            { name: 'style', type: 'React.CSSProperties', default: '—', description: 'Inline styles for the menu container' },
+          ]}
+        />
+
+        <PropsTable
+          title="MenuItemType Props"
+          props={[
+            { name: 'key', type: 'string', required: true, default: '—', description: 'Unique identifier for the item used in selection and click callbacks' },
+            { name: 'label', type: 'React.ReactNode', required: true, default: '—', description: 'Item text or custom element content' },
+            { name: 'description', type: 'string', default: '—', description: 'Secondary subtitle text displayed below the label in vertical/sidebar modes' },
+            { name: 'icon', type: 'React.ReactNode', default: '—', description: 'Icon element displayed before the label' },
+            { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables item click interaction and applies muted styling' },
+            { name: 'danger', type: 'boolean', default: 'false', description: 'Applies destructive/danger styling for high-risk actions (e.g. Delete, Sign Out)' },
+            { name: 'children', type: 'MenuItemType[]', default: '—', description: 'Nested submenu items array to render as a collapsible group or flyout' },
+            { name: 'type', type: "'group' | 'divider'", default: '—', description: "'group' renders a labeled group header for child items; 'divider' renders a separator line" },
+            { name: 'extra', type: 'React.ReactNode', default: '—', description: 'Right-aligned auxiliary content (e.g. Badge count or keyboard shortcut)' },
+          ]}
+        />
+      </div>
     </ComponentPage>
   );
 }

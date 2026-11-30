@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
-import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription, DrawerClose } from 'invin-uix/ui/drawer';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerTitle, DrawerDescription, DrawerClose } from 'invin-uix/ui/drawer';
 import { Button } from 'invin-uix/ui/button';
 import { Input } from 'invin-uix/ui/input';
 import { Label } from 'invin-uix/ui/label';
@@ -22,12 +22,13 @@ export default function DrawerDemo() {
   return (
     <ComponentPage
       name="Drawer"
-      description="Slide-in panels from any side (left/right/top/bottom). Use for navigation, filters, settings, and detail views. Supports loading state for async operations."
+      description="Slide-in panels from any side (left/right/top/bottom). Use for navigation, filters, settings, and detail views. Supports structured layout with fixed header/footer and independently scrollable DrawerBody."
       importCode={`import {
   Drawer,
   DrawerTrigger,
   DrawerContent,
   DrawerHeader,
+  DrawerBody,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription,
@@ -78,12 +79,12 @@ export default function DrawerDemo() {
                 <DrawerTitle>Drawer Title</DrawerTitle>
                 <DrawerDescription>This is a {props.side} drawer panel ({props.size} size).</DrawerDescription>
               </DrawerHeader>
-              <div className="py-4">
-                <p className="text-[var(--muted-foreground)]">Your content goes here.</p>
+              <DrawerBody>
+                <p className="text-[var(--muted-foreground)]">Your scrollable content goes here.</p>
                 {props.loading && (
                   <p className="text-[var(--accent)] mt-2 text-sm">Loading state active — cannot close via X, overlay, or Escape.</p>
                 )}
-              </div>
+              </DrawerBody>
               <DrawerFooter>
                 <DrawerClose asChild><Button variant="outline" disabled={props.loading}>Close</Button></DrawerClose>
                 <Button disabled={props.loading}>Save</Button>
@@ -109,6 +110,16 @@ export default function DrawerDemo() {
       </div>
 
       <div className="space-y-4">
+        <p className="font-[600] uppercase tracking-[0.05em] text-[var(--muted-foreground-faint)] text-xs">DrawerBody Props (v1.5.0)</p>
+        <PropsTable
+          props={[
+            { name: 'noPadding', type: 'boolean', default: 'false', description: 'Remove internal padding (p-6) for edge-to-edge layouts (tables, tabs)' },
+            { name: 'className', type: 'string', default: '—', description: 'Additional classes for the scrollable container' },
+          ]}
+        />
+      </div>
+
+      <div className="space-y-4">
         <p className="font-[600] uppercase tracking-[0.05em] text-[var(--muted-foreground-faint)] text-xs">Size Values</p>
         <PropsTable
           props={[
@@ -119,6 +130,90 @@ export default function DrawerDemo() {
           ]}
         />
       </div>
+
+      <Separator variant="bold" />
+
+      {/* ─── Structured Layout with DrawerBody (v1.5.0) ──────────── */}
+      <PlaygroundSection
+        title="Structured Layout with DrawerBody (v1.5.0)"
+        description="Header and Footer stay fixed at the top and bottom while DrawerBody independently scrolls. Perfect for long forms, complex filter panels, or audit logs."
+        code={`<Drawer>
+  <DrawerTrigger asChild>
+    <Button>Open Structured Form</Button>
+  </DrawerTrigger>
+  <DrawerContent size="md">
+    <DrawerHeader>
+      <DrawerTitle>User Profile & Permissions</DrawerTitle>
+      <DrawerDescription>Update information. Header and footer remain pinned.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerBody className="space-y-4">
+      {/* Scrollable form fields */}
+      <div className="space-y-1.5"><Label>Full Name</Label><Input defaultValue="Jane Doe" /></div>
+      <div className="space-y-1.5"><Label>Email</Label><Input defaultValue="jane@example.com" /></div>
+      <div className="space-y-1.5"><Label>Department</Label><Input defaultValue="Security Operations" /></div>
+      <div className="space-y-1.5"><Label>Role</Label><Input defaultValue="Senior Analyst" /></div>
+      <div className="space-y-1.5"><Label>Location</Label><Input defaultValue="San Francisco, CA" /></div>
+      <div className="space-y-1.5"><Label>Access Level</Label><Input defaultValue="Tier 3 Administrator" /></div>
+      <div className="space-y-1.5"><Label>Emergency Contact</Label><Input defaultValue="+1 (555) 234-5678" /></div>
+      <div className="space-y-1.5"><Label>Notes</Label><Input defaultValue="SOC On-call Rotation Lead" /></div>
+    </DrawerBody>
+    <DrawerFooter>
+      <DrawerClose asChild><Button variant="outline">Cancel</Button></DrawerClose>
+      <Button>Save Changes</Button>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>`}
+      >
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button><Gear style={{ width: 14, height: 14 }} /> Open Structured Form</Button>
+          </DrawerTrigger>
+          <DrawerContent size="md">
+            <DrawerHeader>
+              <DrawerTitle>User Profile & Permissions</DrawerTitle>
+              <DrawerDescription>Header and footer remain fixed while content scrolls.</DrawerDescription>
+            </DrawerHeader>
+            <DrawerBody className="space-y-4">
+              <div className="space-y-1.5">
+                <Label>Full Name</Label>
+                <Input defaultValue="Jane Doe" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Email</Label>
+                <Input defaultValue="jane.doe@invinsense.com" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Department</Label>
+                <Input defaultValue="Security Operations Center (SOC)" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Role</Label>
+                <Input defaultValue="Lead Incident Responder" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Office Location</Label>
+                <Input defaultValue="Austin, TX — Building 4" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Access Clearance</Label>
+                <Input defaultValue="Level 4 (Full Audit Logs & SOAR Triggers)" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Emergency Escalation</Label>
+                <Input defaultValue="+1 (555) 987-6543" />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Operational Notes</Label>
+                <Input defaultValue="Primary pager duty rotation lead" />
+              </div>
+            </DrawerBody>
+            <DrawerFooter>
+              <DrawerClose asChild><Button variant="outline">Cancel</Button></DrawerClose>
+              <Button>Save Changes</Button>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+      </PlaygroundSection>
 
       <Separator variant="bold" />
 

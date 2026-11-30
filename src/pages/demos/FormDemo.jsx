@@ -642,6 +642,112 @@ const validatePassword = composeValidators(
         </Form>
       </PlaygroundSection>
 
+      <Separator variant="bold" />
+
+      {/* ─── API Reference ──────────────────────────────────────── */}
+      <div className="space-y-8">
+        <div>
+          <h2 className="text-[var(--foreground)] font-[700] tracking-[-0.02em] text-lg">API Reference</h2>
+          <p className="text-body text-[var(--muted-foreground)] mt-1">
+            Complete prop types, hook parameters, and validation helper contracts for the Invin-UI Form ecosystem.
+          </p>
+        </div>
+
+        <PropsTable
+          title="Form Props"
+          props={[
+            { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables all form fields inside via FormContext' },
+            { name: 'loading', type: 'boolean', default: 'false', description: 'Puts form in loading state — disables interaction and renders visual opacity indicator' },
+            { name: 'onSubmit', type: '(e: React.FormEvent<HTMLFormElement>) => void', default: '—', description: 'Form submit handler' },
+            { name: 'className', type: 'string', default: '—', description: "Additional Tailwind or CSS class names (defaults to 'space-y-4')" },
+            { name: 'children', type: 'React.ReactNode', required: true, default: '—', description: 'Form fields, sections, and action buttons' },
+          ]}
+        />
+
+        <PropsTable
+          title="FormField Props"
+          props={[
+            { name: 'name', type: 'string', required: true, default: '—', description: 'Field identifier used for id generation, name attribute, and form association' },
+            { name: 'children', type: 'React.ReactElement', required: true, default: '—', description: 'Single form control element (Input, Select, Textarea) to wire up with accessibility attributes' },
+            { name: 'label', type: 'string', default: '—', description: 'Label text rendered above the form control' },
+            { name: 'description', type: 'string', default: '—', description: 'Helper text displayed below the field (hidden when error is present)' },
+            { name: 'error', type: 'string', default: '—', description: 'Validation error message displayed below the field with role="alert" styling' },
+            { name: 'required', type: 'boolean', default: 'false', description: 'Marks field as required with an asterisk indicator on the label' },
+            { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field control (inherits Form disabled context if not set)' },
+            { name: 'className', type: 'string', default: '—', description: "Wrapper container styling (defaults to 'space-y-2')" },
+          ]}
+        />
+
+        <PropsTable
+          title="FormSection Props"
+          props={[
+            { name: 'title', type: 'string', default: '—', description: 'Section title rendered inside the fieldset legend' },
+            { name: 'description', type: 'string', default: '—', description: 'Section subtitle or descriptive text below the legend' },
+            { name: 'className', type: 'string', default: '—', description: "Fieldset wrapper styling (defaults to 'border-0 p-0 m-0 space-y-4')" },
+            { name: 'children', type: 'React.ReactNode', default: '—', description: 'Form fields and controls grouped in this section' },
+          ]}
+        />
+
+        <PropsTable
+          title="FormActions Props"
+          props={[
+            { name: 'align', type: "'start' | 'end' | 'center' | 'between'", default: "'end'", description: 'Button alignment within the actions container' },
+            { name: 'className', type: 'string', default: '—', description: "Container flex styling (defaults to 'flex flex-wrap items-center gap-3 pt-4')" },
+            { name: 'children', type: 'React.ReactNode', default: '—', description: 'Action buttons (submit, cancel, reset)' },
+          ]}
+        />
+
+        <PropsTable
+          title="FormMessage Props"
+          props={[
+            { name: 'type', type: "'error' | 'success' | 'info'", default: "'error'", description: 'Visual style: error (role="alert"), success/info (role="status")' },
+            { name: 'className', type: 'string', default: '—', description: 'Message paragraph styling' },
+            { name: 'children', type: 'React.ReactNode', default: '—', description: 'Message text content' },
+          ]}
+        />
+
+        <PropsTable
+          title="useFormValidation Options"
+          props={[
+            { name: 'initialValues', type: 'T (Record<string, unknown>)', required: true, default: '—', description: 'Initial form values object' },
+            { name: 'validators', type: 'Partial<Record<keyof T, ValidationRule>>', default: '{}', description: 'Validation rule functions mapped by field name' },
+            { name: 'onSubmit', type: '(values: T) => void | Promise<void>', default: '—', description: 'Callback executed when form is submitted with valid field values' },
+          ]}
+        />
+
+        <PropsTable
+          title="useFormValidation Return Values"
+          props={[
+            { name: 'values', type: 'T', default: '—', description: 'Current form values object' },
+            { name: 'errors', type: 'Record<string, string | undefined>', default: '{}', description: 'Current validation error messages by field name' },
+            { name: 'isSubmitting', type: 'boolean', default: 'false', description: 'Whether form submission is currently in progress' },
+            { name: 'isSubmitted', type: 'boolean', default: 'false', description: 'Whether the form has been submitted at least once' },
+            { name: 'setValue', type: '<K extends keyof T>(name: K, value: T[K]) => void', default: '—', description: 'Imperatively updates a specific field value' },
+            { name: 'setError', type: '<K extends keyof T>(name: K, error: string | undefined) => void', default: '—', description: 'Imperatively sets or clears an error for a field' },
+            { name: 'handleChange', type: '(e: React.ChangeEvent) => void', default: '—', description: 'Standard input change handler updating field value by target.name' },
+            { name: 'handleSubmit', type: '(e: React.FormEvent) => Promise<void>', default: '—', description: 'Form submit handler that validates all fields before triggering onSubmit' },
+            { name: 'validateAll', type: '() => boolean', default: '—', description: 'Validates all fields and returns true if no errors exist' },
+            { name: 'validateField', type: '<K extends keyof T>(name: K) => string | undefined', default: '—', description: 'Validates a single field and returns error message if invalid' },
+            { name: 'reset', type: '() => void', default: '—', description: 'Resets form values to initialValues and clears all errors' },
+            { name: 'getFieldProps', type: '<K extends keyof T>(name: K) => { name, value, onChange, error }', default: '—', description: 'Helper returning field props directly spreadable into FormField' },
+          ]}
+        />
+
+        <PropsTable
+          title="Validation Helpers & Rules"
+          props={[
+            { name: 'validation.required', type: '(message?: string) => ValidationRule', default: '—', description: "Validates non-empty value (default: 'This field is required')" },
+            { name: 'validation.minLength', type: '(min: number, message?: string) => ValidationRule', default: '—', description: 'Validates string length is at least min characters' },
+            { name: 'validation.maxLength', type: '(max: number, message?: string) => ValidationRule', default: '—', description: 'Validates string length is at most max characters' },
+            { name: 'validation.pattern', type: '(regex: RegExp, message?: string) => ValidationRule', default: '—', description: 'Validates string matches regex pattern' },
+            { name: 'validation.email', type: '(message?: string) => ValidationRule', default: '—', description: "Validates email address format (default: 'Please enter a valid email address')" },
+            { name: 'validation.min', type: '(min: number, message?: string) => ValidationRule<number>', default: '—', description: 'Validates number is at least min' },
+            { name: 'validation.max', type: '(max: number, message?: string) => ValidationRule<number>', default: '—', description: 'Validates number is at most max' },
+            { name: 'composeValidators', type: '(...validators: ValidationRule[]) => ValidationRule', default: '—', description: 'Combines multiple validation rules into one, returning the first error encountered' },
+          ]}
+        />
+      </div>
+
     </ComponentPage>
   );
 }

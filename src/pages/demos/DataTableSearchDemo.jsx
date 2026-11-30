@@ -672,6 +672,162 @@ function QuickFiltersClassNameExample() {
         multipleQuickFilters
         paginated={false}
       />
+      <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--muted)]/40 p-3 text-xs text-[var(--muted-foreground)] space-y-1">
+        <p className="font-semibold text-[var(--foreground)]">Quick Filters with manualFiltering (Server-Side Mode)</p>
+        <p>
+          Quick filter <code className="font-mono text-xs">predicate</code> functions always execute locally on the supplied in-memory <code className="font-mono text-xs">data</code> array, even when <code className="font-mono text-xs">manualFiltering=&#123;true&#125;</code> is enabled.
+        </p>
+        <p>
+          When using server-side pagination (where <code className="font-mono text-xs">data</code> contains only the current page's records), these predicates will filter only the rows on that current page rather than the entire dataset.
+        </p>
+        <p>
+          Because <code className="font-mono text-xs">predicate</code> is a required property on <code className="font-mono text-xs">QuickFilter&lt;T&gt;</code>, it cannot be omitted. To implement server-driven quick filtering with DataTable:
+        </p>
+        <ul className="list-disc pl-5 space-y-0.5">
+          <li>
+            <strong className="text-[var(--foreground)]">Pass-through predicate:</strong> Supply <code className="font-mono text-xs">predicate: () =&gt; true</code> on each quick filter (leaving <code className="font-mono text-xs">showCount</code> false) to keep buttons interactive without filtering local rows, and forward <code className="font-mono text-xs">activeQuickFilters</code> to your API query via <code className="font-mono text-xs">onQuickFilterChange</code>.
+          </li>
+          <li>
+            <strong className="text-[var(--foreground)]">External controls:</strong> Alternatively, render custom filter pill buttons or tabs in your page header or toolbar slot, managing active filter state and passing parameters directly to your API service.
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BASIC FILTERING VS. ADVANCED FILTER (DISCOVERY & CAPABILITY GUIDE)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const ADVANCED_FILTER_COMPARISON_CODE = `import { DataTable } from 'invin-uix/ui/data-table';
+
+// Enable the integrated AdvancedFilter directly in the DataTable toolbar:
+<DataTable
+  columns={columns}
+  data={data}
+  rowKey="id"
+  advancedFilterEnabled           // renders filter trigger button in toolbar
+  advancedFilterMode="popover"     // 'popover' | 'sheet' | 'inline'
+  onAdvancedFilterChange={(group, serialized) => {
+    // group: FilterGroup tree committed by the user
+    // serialized: DQL / JSON-Logic payload (if advancedFilterQueryAdapter provided)
+    console.log('Committed filter group:', group);
+  }}
+/>`;
+
+function AdvancedFilterComparisonSection() {
+  const comparisonRows = [
+    { requirement: 'Search text across visible columns', approach: 'DataTable global search (searchable)', capability: 'Built-in' },
+    { requirement: 'Filter a particular single column', approach: 'DataTable column filters (columnFilterable)', capability: 'Built-in' },
+    { requirement: 'Apply predefined one-click category toggles', approach: 'DataTable quick filters (quickFilters)', capability: 'Built-in' },
+    { requirement: 'Build multiple configurable conditions', approach: 'Integrated AdvancedFilter (advancedFilterEnabled)', capability: 'Built-in (Configurable)' },
+    { requirement: 'Compound boolean rules (AND/OR, nested groups)', approach: 'Integrated AdvancedFilter (advancedFilterMaxDepth)', capability: 'Built-in (Configurable)' },
+    { requirement: 'Domain-specific operators or custom value editors', approach: 'advancedFilterOperatorRegistry / customValueEditors', capability: 'Extensible' },
+    { requirement: 'Serialize filter AST for backend queries (DQL / JSON-Logic)', approach: 'advancedFilterQueryAdapter + onAdvancedFilterChange', capability: 'Adapter / App responsibility' },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <div className="text-caption text-[var(--muted-foreground)] space-y-2">
+        <p>
+          <span className="font-semibold text-[var(--foreground)]">When to use basic DataTable filtering:</span> Use global search (<code className="text-[var(--foreground)]">searchable</code>), column dropdowns (<code className="text-[var(--foreground)]">columnFilterable</code>), and quick filters (<code className="text-[var(--foreground)]">quickFilters</code>) for fast, single-predicate filtering across typical operational lists.
+        </p>
+        <p>
+          <span className="font-semibold text-[var(--foreground)]">When to use integrated AdvancedFilter:</span> Enable <code className="text-[var(--foreground)]">advancedFilterEnabled</code> when users need a visual rule builder with nested <code className="text-[var(--foreground)]">AND/OR</code> boolean groups, 26 field-type operators, custom operators, or query adapters for server-side serialization.
+        </p>
+      </div>
+
+      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <h4 className="text-sm font-semibold text-[var(--foreground)]">DataTable 6-Stage Processing Pipeline</h4>
+        <p className="text-caption text-[var(--muted-foreground)]">
+          When multiple search and filter capabilities are active, DataTable processes in-memory data sequentially in this exact order:
+        </p>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 text-xs text-center font-mono">
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">1. Global Search</div>
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">2. Column Filters</div>
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">3. AdvancedFilter</div>
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">4. Quick Filters</div>
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">5. Multi-Sort</div>
+          <div className="p-2 rounded bg-[var(--secondary)]/50 border border-[var(--border)]">6. Pagination</div>
+        </div>
+        <p className="text-caption text-[var(--muted-foreground)]">
+          Each stage executes independently. Enabling <code className="text-[var(--foreground)]">manualFiltering=&#123;true&#125;</code> skips stages 1, 2, and 3 in the local pipeline; Quick Filter predicates (stage 4) still evaluate locally on whatever records are present in <code className="text-[var(--foreground)]">data</code>. Multi-Sort (stage 5) and Pagination (stage 6) follow in sequence unless bypassed with <code className="text-[var(--foreground)]">manualSorting</code> and <code className="text-[var(--foreground)]">manualPagination</code>.
+        </p>
+      </div>
+
+      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] overflow-hidden bg-[var(--card)]">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-[var(--secondary)]/40 border-b border-[var(--border)] text-caption font-semibold text-[var(--foreground)]">
+              <tr>
+                <th className="py-2.5 px-4">Filtering Requirement</th>
+                <th className="py-2.5 px-4">Recommended Approach</th>
+                <th className="py-2.5 px-4">Capability Level</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border)] text-caption">
+              {comparisonRows.map((row, idx) => (
+                <tr key={idx} className="hover:bg-[var(--secondary)]/20 transition-colors">
+                  <td className="py-2.5 px-4 font-medium text-[var(--foreground)]">{row.requirement}</td>
+                  <td className="py-2.5 px-4 text-[var(--muted-foreground)]"><code className="text-[var(--foreground)]">{row.approach}</code></td>
+                  <td className="py-2.5 px-4">
+                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">
+                      {row.capability}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)]/60 p-4 space-y-3">
+        <div className="space-y-1">
+          <h4 className="text-sm font-semibold text-[var(--foreground)]">Next Steps &amp; Related Filtering Guides</h4>
+          <p className="text-caption text-[var(--muted-foreground)]">
+            Explore advanced multi-condition filtering, complete architecture, or server-side REST API integration:
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <a
+            href="?demo=advanced-filter"
+            className="group block rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3 hover:border-[var(--accent)]/50 transition-colors"
+          >
+            <span className="text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors flex items-center justify-between">
+              AdvancedFilter Demo →
+            </span>
+            <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
+              Visual condition builder with 26 field-type operators, nested boolean groups, and display modes.
+            </p>
+          </a>
+
+          <a
+            href="?demo=filter-ecosystem"
+            className="group block rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3 hover:border-[var(--accent)]/50 transition-colors"
+          >
+            <span className="text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors flex items-center justify-between">
+              Filter Ecosystem Hub →
+            </span>
+            <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
+              Complete four-tier filtering architecture, 6-stage execution pipeline, and unified Kitchen Sink table.
+            </p>
+          </a>
+
+          <a
+            href="?demo=data-table-advanced"
+            className="group block rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3 hover:border-[var(--accent)]/50 transition-colors"
+          >
+            <span className="text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors flex items-center justify-between">
+              REST API Integration →
+            </span>
+            <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
+              Connect search and filters to backend APIs with server pagination, AbortController, and error recovery.
+            </p>
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
@@ -727,6 +883,14 @@ export default function DataTableSearchDemo() {
         <QuickFiltersClassNameExample />
       </PlaygroundSection>
 
+      <PlaygroundSection
+        title="Basic Filtering vs. AdvancedFilter"
+        description="Understand when to use DataTable's built-in search and column filtering versus the integrated AdvancedFilter component."
+        code={ADVANCED_FILTER_COMPARISON_CODE}
+      >
+        <AdvancedFilterComparisonSection />
+      </PlaygroundSection>
+
       <div className="space-y-8">
         <h2 className="text-[var(--foreground)] font-[700] tracking-[-0.02em] text-lg">API Reference</h2>
 
@@ -743,6 +907,7 @@ export default function DataTableSearchDemo() {
             { name: 'highlightSearch', type: 'boolean', default: 'true when searchable', description: 'Highlight matches in cells' },
             { name: 'highlightClassName', type: 'string', default: '—', description: 'Class for highlighted match spans' },
             { name: 'getCellProps', type: '(row, columnId, value, searchTerm) => HTMLAttributes', default: '—', description: 'Custom props for individual cells — use for cell-level background highlight on match' },
+            { name: 'isFetching', type: 'boolean', default: 'false', description: 'Shows subtle table overlay and animated search spinner inside SearchInput while server search/filter runs' },
           ]}
         />
 

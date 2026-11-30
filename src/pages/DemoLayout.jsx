@@ -1,4 +1,4 @@
-﻿import { useState, lazy, Suspense, useMemo, useEffect } from 'react';
+import { useState, lazy, Suspense, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from 'invin-uix/ui/button';
 import { Badge } from 'invin-uix/ui/badge';
@@ -12,7 +12,7 @@ import {
   TextT, PaintBrush, 
   Textbox, ListChecks, NavigationArrow, Bell, Stack, GridFour, Wrench,
   CursorClick, Tag, UserCircle, Cards, Equals, Warning, CircleNotch, 
-  CaretCircleRight, Table, ChartBar, MagnifyingGlass, Copy, BracketsCurly,
+  CaretCircleRight, Table, ChartBar, MagnifyingGlass, Copy, BracketsCurly, List,
 } from 'invin-uix/ui/icons';
 import { Tooltip } from 'invin-uix/ui/tooltip';
 import { useTheme } from '../useTheme.jsx';
@@ -137,14 +137,14 @@ const AuroraTextDemo = lazy(() => import('./demos/AuroraTextDemo.jsx'));
 // Tier 10: Utility components
 const CopyButtonDemo = lazy(() => import('./demos/CopyButtonDemo.jsx'));
 const StatusPageDemo = lazy(() => import('./demos/StatusPageDemo.jsx'));
-// const FilterBarDemo = lazy(() => import('./demos/FilterBarDemo.jsx'));
-// const FilterBuilderDemo = lazy(() => import('./demos/FilterBuilderDemo.jsx'));
 const JSONViewerDemo = lazy(() => import('./demos/JSONViewerDemo.jsx'));
 const SpinningTextDemo = lazy(() => import('./demos/SpinningTextDemo.jsx'));
 const HighlighterDemo = lazy(() => import('./demos/HighlighterDemo.jsx'));
 const Text3DFlipDemo = lazy(() => import('./demos/Text3DFlipDemo.jsx'));
 const AnimatedThemeTogglerDemo = lazy(() => import('./demos/AnimatedThemeTogglerDemo.jsx'));
 const NotificationPanelDemo = lazy(() => import('./demos/NotificationPanelDemo.jsx'));
+const AdvancedFilterDemo = lazy(() => import('./demos/AdvancedFilterDemo.jsx'));
+const FilterEcosystemDemo = lazy(() => import('./demos/FilterEcosystemDemo.jsx'));
 
 // ─── Component Registry ─────────────────────────────────────────────────────
 
@@ -266,10 +266,10 @@ const categories = [
         { key: 'data-table-export',      label: 'Export',             component: DataTableExportDemo,     icon: icon(Table) },
         { key: 'data-table-advanced',    label: 'Advanced',           component: DataTableAdvancedDemo,   icon: icon(Table) },
       ]},
-      // { key: 'filter-bar', label: 'Filter Bar', component: FilterBarDemo, badge: 'New', icon: icon(FunnelSimple) },
-      // { key: 'filter-builder', label: 'Filter Builder', component: FilterBuilderDemo, badge: 'New', icon: icon(FunnelSimple) },
       { key: 'notification-panel', label: 'Notification Panel', component: NotificationPanelDemo, badge: 'New', icon: icon(Bell) },
       { key: 'json-viewer', label: 'JSON Viewer', component: JSONViewerDemo, badge: 'New', icon: icon(BracketsCurly) },
+      { key: 'advanced-filter', label: 'Advanced Filter', component: AdvancedFilterDemo, badge: 'New', icon: icon(MagnifyingGlass) },
+      { key: 'filter-ecosystem', label: 'Filter Ecosystem', component: FilterEcosystemDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'accordion', label: 'Accordion', component: AccordionDemo, icon: icon(GridFour) },
       { key: 'collapsible', label: 'Collapsible', component: CollapsibleDemo, icon: icon(GridFour) },
       { key: 'tree-view', label: 'Tree View', component: TreeViewDemo, icon: icon(GridFour) },
@@ -365,12 +365,43 @@ export default function DemoLayout() {
   const [activeTagFilter, setActiveTagFilter] = useState(null); // Track selected tag for filtering
   const libConfig = useLibConfig();
 
+  // Ref for the hamburger trigger — used to restore focus when the drawer closes via Escape
+  const hamburgerRef = useRef(null);
+
+  // Mobile nav state: isMobile = viewport < 1024px (lg breakpoint)
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const handler = (e) => {
+      setIsMobile(e.matches);
+      if (!e.matches) setMobileOpen(false); // close drawer when going to desktop
+    };
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  // Escape key: dismiss the mobile nav drawer and return focus to the trigger button
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
   // Read demo from URL, default to 'getting-started'
   const activePage = searchParams.get('demo') || 'getting-started';
   
-  // Update URL when changing page
+  // Update URL when changing page; also closes mobile nav drawer
   const setActivePage = (key) => {
     setSearchParams({ demo: key });
+    setMobileOpen(false);
   };
 
   const activeEntry = allComponents.find(c => c.key === activePage);
@@ -486,39 +517,69 @@ export default function DemoLayout() {
         shortcut="ctrl+k"
       />
 
-      {/* ─── Sidebar ─────────────────────────────────────────── */}
-      <Sidebar
-        collapsed={collapsed}
-        onCollapsedChange={setCollapsed}
-        logo={<img src={dark ? logoFullDarkMode : logoFullLightMode} alt="Invinsense" style={{ height: 26 }} />}
-        logoCollapsed={<img src={logoSmall} alt="Invinsense" style={{ height: 28, width: 22 }} />}
-        footer={
-          !collapsed ? (
-            <p className="text-caption text-[var(--muted-foreground-faint)] px-2">
-              {libConfig.name} <Badge variant="outline" size="sm">v{libConfig.version}</Badge>
-            </p>
-          ) : null
-        }
-      >
-        <Menu
-          mode="sidebar"
-          collapsed={collapsed}
-          collapsedTooltip
-          selectedKeys={[activePage]}
-          defaultOpenKeys={collapsed ? [] : categories.map(c => c.key)}
-          onClick={({ key }) => setActivePage(key)}
-          items={menuItems}
+      {/* ─── Mobile backdrop ──────────────────────────────── */}
+      {isMobile && mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-30"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
         />
-      </Sidebar>
+      )}
+
+      {/* ─── Sidebar ─────────────────────────────────────────── */}
+      {(!isMobile || mobileOpen) && (
+        <Sidebar
+          collapsed={isMobile ? false : collapsed}
+          onCollapsedChange={isMobile ? () => setMobileOpen(false) : setCollapsed}
+          logo={<img src={dark ? logoFullDarkMode : logoFullLightMode} alt="Invinsense" style={{ height: 26 }} />}
+          logoCollapsed={<img src={logoSmall} alt="Invinsense" style={{ height: 28, width: 22 }} />}
+          footer={
+            !collapsed && !isMobile ? (
+              <p className="text-caption text-[var(--muted-foreground-faint)] px-2">
+                {libConfig.name} <Badge variant="outline" size="sm">v{libConfig.version}</Badge>
+              </p>
+            ) : null
+          }
+        >
+          <Menu
+            mode="sidebar"
+            collapsed={isMobile ? false : collapsed}
+            collapsedTooltip
+            selectedKeys={[activePage]}
+            defaultOpenKeys={
+              // collapsed guard removed: collapsed defaults to false so this was always a no-op on first render
+              categories.map(c => c.key)
+            }
+            onClick={({ key }) => setActivePage(key)}
+            items={menuItems}
+          />
+        </Sidebar>
+      )}
 
       {/* ─── Main Content ────────────────────────────────────── */}
       <main
         className="transition-[margin-left] duration-200 ease-out"
-        style={{ marginLeft: collapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)' }}
+        style={{ marginLeft: isMobile ? 0 : (collapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)') }}
       >
         <Topbar
           left={
-            <h1 className="text-page-title font-semibold text-[var(--foreground)] tracking-[-0.01em]">{activeEntry?.label || 'Component'}</h1>
+            <div className="flex items-center gap-2">
+              {/* Mobile nav trigger — visible below lg breakpoint only */}
+              <Tooltip title={mobileOpen ? "Close navigation" : "Open navigation"}>
+                <Button
+                  ref={hamburgerRef}
+                  variant="ghost"
+                  size="icon-sm"
+                  className="lg:hidden"
+                  onClick={() => setMobileOpen(v => !v)}
+                  aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+                  aria-expanded={mobileOpen}
+                >
+                  <List style={{ width: 16, height: 16 }} />
+                </Button>
+              </Tooltip>
+              <h1 className="text-page-title font-semibold text-[var(--foreground)] tracking-[-0.01em]">{activeEntry?.label || 'Component'}</h1>
+            </div>
           }
           right={
             <div className="flex items-center gap-2">
