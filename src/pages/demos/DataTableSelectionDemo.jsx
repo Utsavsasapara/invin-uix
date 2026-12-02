@@ -26,11 +26,11 @@ const data = [
 ];
 
 const bulkActions = [
-  { id: 'resolve', label: 'Mark resolved', icon: <CheckCircle size={14} />,
+  { id: 'resolve', label: 'Mark resolved', icon: <CheckCircle size={14} weight="bold" />,
     onClick: (rows) => console.log('Resolving', rows.length, 'incidents') },
-  { id: 'assign',  label: 'Reassign',      icon: <UserCircle size={14} />,
+  { id: 'assign',  label: 'Reassign',      icon: <UserCircle size={14} weight="bold" />,
     onClick: (rows) => console.log('Reassigning', rows) },
-  { id: 'delete',  label: 'Delete',        icon: <Trash size={14} />,
+  { id: 'delete',  label: 'Delete',        icon: <Trash size={14} weight="bold" />,
     variant: 'destructive',
     onClick: (rows) => console.log('Deleting', rows) },
 ];
@@ -312,13 +312,13 @@ const bulkActions = [
   {
     id: 'resolve',
     label: 'Mark resolved',
-    icon: <CheckCircle size={14} />,
+    icon: <CheckCircle size={14} weight="bold" />,
     onClick: (rows) => markResolved(rows),
   },
   {
     id: 'assign',
     label: 'Reassign',
-    icon: <UserCircle size={14} />,
+    icon: <UserCircle size={14} weight="bold" />,
     // disabled — hide action when no rows or use function form:
     disabled: (rows) => rows.length > 5,   // can't bulk-assign more than 5
     onClick: (rows) => openAssignDialog(rows),
@@ -326,7 +326,7 @@ const bulkActions = [
   {
     id: 'delete',
     label: 'Delete',
-    icon: <Trash size={14} />,
+    icon: <Trash size={14} weight="bold" />,
     variant: 'destructive',              // red destructive style
     className: 'font-bold',              // extra custom class
     onClick: (rows) => deleteRows(rows),

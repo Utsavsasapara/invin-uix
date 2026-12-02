@@ -93,7 +93,7 @@ export default function GettingStartedDemo() {
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
                 <td className="py-3 px-4 font-medium text-[var(--foreground)]">
                   <div className="flex items-center gap-2">
-                    <Lightning size={16} className="text-[var(--accent)]" />
+                    <Lightning size={16} weight="bold" className="text-[var(--accent)]" />
                     <span>Vite + Tailwind CSS v4</span>
                   </div>
                 </td>
@@ -113,7 +113,7 @@ export default function GettingStartedDemo() {
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
                 <td className="py-3 px-4 font-medium text-[var(--foreground)]">
                   <div className="flex items-center gap-2">
-                    <Code size={16} className="text-[var(--accent)]" />
+                    <Code size={16} weight="bold" className="text-[var(--accent)]" />
                     <span>Tailwind CSS v3</span>
                   </div>
                 </td>
@@ -133,7 +133,7 @@ export default function GettingStartedDemo() {
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
                 <td className="py-3 px-4 font-medium text-[var(--foreground)]">
                   <div className="flex items-center gap-2">
-                    <Cube size={16} className="text-[var(--info)]" />
+                    <Cube size={16} weight="bold" className="text-[var(--info)]" />
                     <span>Next.js App Router</span>
                   </div>
                 </td>
@@ -189,19 +189,19 @@ export default function GettingStartedDemo() {
           <TabsList className="mb-6">
             <TabsTrigger value="vite-v4">
               <span className="flex items-center gap-1.5">
-                <Lightning size={14} className="text-[var(--accent)]" />
+                <Lightning size={14} weight="bold" className="text-[var(--accent)]" />
                 Vite + Tailwind v4 (Recommended)
               </span>
             </TabsTrigger>
             <TabsTrigger value="tailwind-v3">
               <span className="flex items-center gap-1.5">
-                <Code size={14} className="text-[var(--degraded)]" />
+                <Code size={14} weight="bold" className="text-[var(--degraded)]" />
                 Tailwind CSS v3 Setup
               </span>
             </TabsTrigger>
             <TabsTrigger value="nextjs">
               <span className="flex items-center gap-1.5">
-                <Cube size={14} className="text-[var(--info)]" />
+                <Cube size={14} weight="bold" className="text-[var(--info)]" />
                 Next.js App Router
               </span>
             </TabsTrigger>
@@ -319,7 +319,7 @@ export default App`} />
             {/* Setup Callout */}
             <div className="rounded-[var(--radius-md)] border-l-4 border-l-[var(--accent)] border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
               <div className="flex items-center gap-2">
-                <Info size={18} className="text-[var(--accent)]" />
+                <Info size={18} weight="bold" className="text-[var(--accent)]" />
                 <span className="text-page-title font-semibold text-[var(--foreground)]">Tailwind CSS v3 Configuration Requirements</span>
                 <Badge variant="success" size="sm">Supported</Badge>
               </div>
@@ -459,7 +459,7 @@ export default function App() {
             {/* Architectural Info Box */}
             <div className="rounded-[var(--radius-md)] border-l-4 border-l-[var(--info)] border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
               <div className="flex items-center gap-2">
-                <Info size={18} className="text-[var(--info)]" />
+                <Info size={18} weight="bold" className="text-[var(--info)]" />
                 <span className="text-page-title font-semibold text-[var(--foreground)]">Next.js App Router Boundary & Hydration Architecture</span>
                 <Badge variant="success" size="sm">Supported</Badge>
               </div>
@@ -574,7 +574,7 @@ export default function HomePage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Sparkle size={18} className="text-[var(--accent)]" />
+              <Sparkle size={18} weight="bold" className="text-[var(--accent)]" />
               Server Component with Invin-UI
             </CardTitle>
             <Badge variant="outline" size="sm">Server Component Page</Badge>
@@ -599,19 +599,19 @@ export default function HomePage() {
                 <span className="text-label font-semibold text-[var(--foreground)]">Pre-Deployment Verification Checklist:</span>
                 <ul className="space-y-1.5 text-caption text-[var(--muted-foreground)]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+                    <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
                     <span><code className="text-data font-mono text-[var(--accent)]">import 'invin-uix/tokens.css'</code> is located in the root <code className="text-data font-mono text-[var(--accent)]">app/layout.tsx</code>.</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+                    <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
                     <span>Root <code className="text-data font-mono text-[var(--accent)]">&lt;html&gt;</code> has <code className="text-data font-mono text-[var(--accent)]">data-theme</code>; add <code className="text-data font-mono text-[var(--accent)]">suppressHydrationWarning</code> only if mutating theme before hydration.</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+                    <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
                     <span>Interactive controls with <code className="text-data font-mono text-[var(--accent)]">onClick</code> or local state hooks are isolated inside Client Components marked with <code className="text-data font-mono text-[var(--accent)]">'use client';</code>.</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+                    <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
                     <span>If using Tailwind with Next.js, <code className="text-data font-mono text-[var(--accent)]">content</code> includes <code className="text-data font-mono text-[var(--accent)]">{"./node_modules/invin-uix/dist/**/*.{js,mjs}"}</code>.</span>
                   </li>
                 </ul>
@@ -692,7 +692,7 @@ import 'invin-uix/tokens.css'`} />
             <Card key={f.title} hover>
               <CardContent className="py-3">
                 <div className="flex items-center gap-2 mb-1">
-                  <f.icon style={{ width: 14, height: 14, color: 'var(--accent)' }} />
+                  <f.icon weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />
                   <span className="text-label font-semibold text-[var(--foreground)]">{f.title}</span>
                 </div>
                 <p className="text-caption text-[var(--muted-foreground)]">{f.desc}</p>
@@ -708,10 +708,10 @@ import 'invin-uix/tokens.css'`} />
       <section className="space-y-3">
         <h3 className="text-section font-semibold text-[var(--foreground)]">Next steps</h3>
         <ul className="space-y-2 text-body text-[var(--muted-foreground)]">
-          <li className="flex items-center gap-2"><CheckCircle style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Browse the component demos in the sidebar</li>
-          <li className="flex items-center gap-2"><CheckCircle style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Read the UI Guide for design principles and token reference</li>
-          <li className="flex items-center gap-2"><CheckCircle style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Switch theme and accent in the topbar to see live token updates</li>
-          <li className="flex items-center gap-2"><CheckCircle style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Override <code className="text-data font-mono text-[var(--accent)] bg-[var(--secondary)] px-1 py-0.5 rounded-[var(--radius-sm)]">--font-sans</code> in your CSS to use a different typeface</li>
+          <li className="flex items-center gap-2"><CheckCircle weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Browse the component demos in the sidebar</li>
+          <li className="flex items-center gap-2"><CheckCircle weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Read the UI Guide for design principles and token reference</li>
+          <li className="flex items-center gap-2"><CheckCircle weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Switch theme and accent in the topbar to see live token updates</li>
+          <li className="flex items-center gap-2"><CheckCircle weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} /> Override <code className="text-data font-mono text-[var(--accent)] bg-[var(--secondary)] px-1 py-0.5 rounded-[var(--radius-sm)]">--font-sans</code> in your CSS to use a different typeface</li>
         </ul>
       </section>
 

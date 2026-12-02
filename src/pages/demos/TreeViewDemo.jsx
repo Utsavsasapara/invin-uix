@@ -16,76 +16,76 @@ const fileTree = [
   {
     id: 'src',
     label: 'src',
-    icon: <Folder style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
+    icon: <Folder weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
     children: [
       {
         id: 'components',
         label: 'components',
-        icon: <Folder style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
+        icon: <Folder weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
         children: [
-          { id: 'button.tsx', label: 'button.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
-          { id: 'card.tsx', label: 'card.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
-          { id: 'dialog.tsx', label: 'dialog.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
+          { id: 'button.tsx', label: 'button.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
+          { id: 'card.tsx', label: 'card.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
+          { id: 'dialog.tsx', label: 'dialog.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
         ],
       },
       {
         id: 'pages',
         label: 'pages',
-        icon: <Folder style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
+        icon: <Folder weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
         children: [
-          { id: 'index.tsx', label: 'index.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
-          { id: 'about.tsx', label: 'about.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
+          { id: 'index.tsx', label: 'index.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
+          { id: 'about.tsx', label: 'about.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
         ],
       },
       {
         id: 'assets',
         label: 'assets',
-        icon: <Folder style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
+        icon: <Folder weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />,
         children: [
-          { id: 'logo.svg', label: 'logo.svg', icon: <Image style={{ width: 14, height: 14 }} /> },
-          { id: 'hero.png', label: 'hero.png', icon: <Image style={{ width: 14, height: 14 }} /> },
+          { id: 'logo.svg', label: 'logo.svg', icon: <Image weight="bold" style={{ width: 14, height: 14 }} /> },
+          { id: 'hero.png', label: 'hero.png', icon: <Image weight="bold" style={{ width: 14, height: 14 }} /> },
         ],
       },
-      { id: 'app.tsx', label: 'App.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
-      { id: 'main.tsx', label: 'main.tsx', icon: <Code style={{ width: 14, height: 14 }} /> },
+      { id: 'app.tsx', label: 'App.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'main.tsx', label: 'main.tsx', icon: <Code weight="bold" style={{ width: 14, height: 14 }} /> },
     ],
   },
-  { id: 'package.json', label: 'package.json', icon: <FileText style={{ width: 14, height: 14 }} /> },
-  { id: 'tsconfig.json', label: 'tsconfig.json', icon: <Gear style={{ width: 14, height: 14 }} /> },
-  { id: 'readme.md', label: 'README.md', icon: <FileText style={{ width: 14, height: 14 }} /> },
+  { id: 'package.json', label: 'package.json', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} /> },
+  { id: 'tsconfig.json', label: 'tsconfig.json', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} /> },
+  { id: 'readme.md', label: 'README.md', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} /> },
 ];
 
 const permissionTree = [
   {
     id: 'admin',
     label: 'Administrators',
-    icon: <Shield style={{ width: 14, height: 14 }} />,
+    icon: <Shield weight="bold" style={{ width: 14, height: 14 }} />,
     extra: <Badge variant="destructive" size="sm">Full</Badge>,
     children: [
-      { id: 'admin-users', label: 'User Management', icon: <Users style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
-      { id: 'admin-settings', label: 'System Gear', icon: <Gear style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
-      { id: 'admin-security', label: 'Security Config', icon: <Lock style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
+      { id: 'admin-users', label: 'User Management', icon: <Users weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
+      { id: 'admin-settings', label: 'System Gear', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
+      { id: 'admin-security', label: 'Security Config', icon: <Lock weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
     ],
   },
   {
     id: 'analyst',
     label: 'SOC Analysts',
-    icon: <Eye style={{ width: 14, height: 14 }} />,
+    icon: <Eye weight="bold" style={{ width: 14, height: 14 }} />,
     extra: <Badge variant="warning" size="sm">Limited</Badge>,
     children: [
-      { id: 'analyst-incidents', label: 'Incidents', icon: <Shield style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
-      { id: 'analyst-reports', label: 'Reports', icon: <FileText style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
-      { id: 'analyst-settings', label: 'System Gear', icon: <Gear style={{ width: 14, height: 14 }} />, disabled: true, extra: <Badge variant="outline" size="sm">—</Badge> },
+      { id: 'analyst-incidents', label: 'Incidents', icon: <Shield weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
+      { id: 'analyst-reports', label: 'Reports', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
+      { id: 'analyst-settings', label: 'System Gear', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, disabled: true, extra: <Badge variant="outline" size="sm">—</Badge> },
     ],
   },
   {
     id: 'viewer',
     label: 'Viewers',
-    icon: <Globe style={{ width: 14, height: 14 }} />,
+    icon: <Globe weight="bold" style={{ width: 14, height: 14 }} />,
     extra: <Badge variant="secondary" size="sm">Read Only</Badge>,
     children: [
-      { id: 'viewer-dashboard', label: 'Dashboard', icon: <Database style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
-      { id: 'viewer-reports', label: 'Reports', icon: <FileText style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
+      { id: 'viewer-dashboard', label: 'Dashboard', icon: <Database weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
+      { id: 'viewer-reports', label: 'Reports', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
     ],
   },
 ];
@@ -217,12 +217,12 @@ export default function TreeViewDemo() {
                 <CardContent className="py-2 px-1">
                   <TreeView
                     data={[
-                      { id: `${s}-1`, label: 'Documents', icon: <Folder style={{ width: 14, height: 14 }} />, children: [
-                        { id: `${s}-1a`, label: 'Report.pdf', icon: <FileText style={{ width: 14, height: 14 }} /> },
-                        { id: `${s}-1b`, label: 'Data.csv', icon: <FileText style={{ width: 14, height: 14 }} /> },
+                      { id: `${s}-1`, label: 'Documents', icon: <Folder weight="bold" style={{ width: 14, height: 14 }} />, children: [
+                        { id: `${s}-1a`, label: 'Report.pdf', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} /> },
+                        { id: `${s}-1b`, label: 'Data.csv', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} /> },
                       ]},
-                      { id: `${s}-2`, label: 'Images', icon: <Folder style={{ width: 14, height: 14 }} />, children: [
-                        { id: `${s}-2a`, label: 'Photo.jpg', icon: <Image style={{ width: 14, height: 14 }} /> },
+                      { id: `${s}-2`, label: 'Images', icon: <Folder weight="bold" style={{ width: 14, height: 14 }} />, children: [
+                        { id: `${s}-2a`, label: 'Photo.jpg', icon: <Image weight="bold" style={{ width: 14, height: 14 }} /> },
                       ]},
                     ]}
                     defaultExpanded={[`${s}-1`]}

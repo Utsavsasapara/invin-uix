@@ -70,7 +70,7 @@ export default function AlertDemo() {
               <Alert 
                 variant={props.variant} 
                 size={props.size}
-                icon={props.showIcon && !props.loading ? <IconComponent style={{ width: 16, height: 16 }} /> : undefined}
+                icon={props.showIcon && !props.loading ? <IconComponent weight="bold" style={{ width: 16, height: 16 }} /> : undefined}
                 loading={props.loading}
                 closable={props.closable}
                 onClose={() => {}}
@@ -106,34 +106,34 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="Filled Variants"
         description="Five semantic variants with tinted backgrounds."
-        code={`<Alert icon={<Terminal />}>
+        code={`<Alert icon={<Terminal weight="bold" />}>
   <AlertTitle>Default</AlertTitle>
   <AlertDescription>Neutral informational message.</AlertDescription>
 </Alert>
 
-<Alert variant="info" icon={<Info />}>...</Alert>
-<Alert variant="success" icon={<CheckCircle />}>...</Alert>
-<Alert variant="warning" icon={<Warning />}>...</Alert>
-<Alert variant="destructive" icon={<WarningCircle />}>...</Alert>`}
+<Alert variant="info" icon={<Info weight="bold" />}>...</Alert>
+<Alert variant="success" icon={<CheckCircle weight="bold" />}>...</Alert>
+<Alert variant="warning" icon={<Warning weight="bold" />}>...</Alert>
+<Alert variant="destructive" icon={<WarningCircle weight="bold" />}>...</Alert>`}
       >
         <div className="space-y-3 w-full">
-          <Alert icon={<Terminal style={{ width: 16, height: 16 }} />}>
+          <Alert icon={<Terminal weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Default</AlertTitle>
             <AlertDescription>Neutral informational message with no severity.</AlertDescription>
           </Alert>
-          <Alert variant="info" icon={<Info style={{ width: 16, height: 16 }} />}>
+          <Alert variant="info" icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Info</AlertTitle>
             <AlertDescription>Your session will expire in 5 minutes.</AlertDescription>
           </Alert>
-          <Alert variant="success" icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="success" icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Success</AlertTitle>
             <AlertDescription>Profile updated successfully.</AlertDescription>
           </Alert>
-          <Alert variant="warning" icon={<Warning style={{ width: 16, height: 16 }} />}>
+          <Alert variant="warning" icon={<Warning weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Warning</AlertTitle>
             <AlertDescription>Storage is 90% full. Consider cleaning up old files.</AlertDescription>
           </Alert>
-          <Alert variant="destructive" icon={<WarningCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="destructive" icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>Failed to save changes. Please try again.</AlertDescription>
           </Alert>
@@ -144,33 +144,33 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="Bordered Variants"
         description="Outline style without filled background. Add -bordered suffix to any variant."
-        code={`<Alert variant="info-bordered" icon={<Info />}>
+        code={`<Alert variant="info-bordered" icon={<Info weight="bold" />}>
   <AlertTitle>Info</AlertTitle>
   <AlertDescription>Bordered style with no background fill.</AlertDescription>
 </Alert>
 
-<Alert variant="success-bordered" icon={<CheckCircle />}>...</Alert>
-<Alert variant="warning-bordered" icon={<Warning />}>...</Alert>
-<Alert variant="destructive-bordered" icon={<WarningCircle />}>...</Alert>`}
+<Alert variant="success-bordered" icon={<CheckCircle weight="bold" />}>...</Alert>
+<Alert variant="warning-bordered" icon={<Warning weight="bold" />}>...</Alert>
+<Alert variant="destructive-bordered" icon={<WarningCircle weight="bold" />}>...</Alert>`}
       >
         <div className="space-y-3 w-full">
-          <Alert variant="default-bordered" icon={<Terminal style={{ width: 16, height: 16 }} />}>
+          <Alert variant="default-bordered" icon={<Terminal weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Default (bordered)</AlertTitle>
             <AlertDescription>Neutral bordered style.</AlertDescription>
           </Alert>
-          <Alert variant="info-bordered" icon={<Info style={{ width: 16, height: 16 }} />}>
+          <Alert variant="info-bordered" icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Info (bordered)</AlertTitle>
             <AlertDescription>Information with outline style.</AlertDescription>
           </Alert>
-          <Alert variant="success-bordered" icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="success-bordered" icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Success (bordered)</AlertTitle>
             <AlertDescription>Success with outline style.</AlertDescription>
           </Alert>
-          <Alert variant="warning-bordered" icon={<Warning style={{ width: 16, height: 16 }} />}>
+          <Alert variant="warning-bordered" icon={<Warning weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Warning (bordered)</AlertTitle>
             <AlertDescription>Warning with outline style.</AlertDescription>
           </Alert>
-          <Alert variant="destructive-bordered" icon={<WarningCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="destructive-bordered" icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Error (bordered)</AlertTitle>
             <AlertDescription>Error with outline style.</AlertDescription>
           </Alert>
@@ -181,25 +181,25 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="Compact Size"
         description="Reduced padding for inline or smaller alerts. Use size='compact'."
-        code={`<Alert size="compact" variant="info" icon={<Info />}>
+        code={`<Alert size="compact" variant="info" icon={<Info weight="bold" />}>
   <AlertDescription>Compact alert with less padding.</AlertDescription>
 </Alert>
 
-<Alert size="compact" variant="success" icon={<CheckCircle />}>
+<Alert size="compact" variant="success" icon={<CheckCircle weight="bold" />}>
   <AlertDescription>Changes saved.</AlertDescription>
 </Alert>`}
       >
         <div className="space-y-3 w-full">
-          <Alert size="compact" variant="info" icon={<Info style={{ width: 16, height: 16 }} />}>
+          <Alert size="compact" variant="info" icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertDescription>Compact info alert with less padding.</AlertDescription>
           </Alert>
-          <Alert size="compact" variant="success" icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert size="compact" variant="success" icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertDescription>Changes saved successfully.</AlertDescription>
           </Alert>
-          <Alert size="compact" variant="warning-bordered" icon={<Warning style={{ width: 16, height: 16 }} />}>
+          <Alert size="compact" variant="warning-bordered" icon={<Warning weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertDescription>Compact bordered warning.</AlertDescription>
           </Alert>
-          <Alert size="compact" variant="destructive" icon={<WarningCircle style={{ width: 16, height: 16 }} />} closable onClose={() => {}}>
+          <Alert size="compact" variant="destructive" icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />} closable onClose={() => {}}>
             <AlertDescription>Compact with close button.</AlertDescription>
           </Alert>
         </div>
@@ -243,7 +243,7 @@ export default function AlertDemo() {
         code={`const [show, setShow] = useState(true);
 
 {show && (
-  <Alert variant="info" closable onClose={() => setShow(false)} icon={<Info />}>
+  <Alert variant="info" closable onClose={() => setShow(false)} icon={<Info weight="bold" />}>
     <AlertTitle>Tip</AlertTitle>
     <AlertDescription>Click the X to dismiss this alert.</AlertDescription>
   </Alert>
@@ -251,14 +251,14 @@ export default function AlertDemo() {
       >
         <div className="space-y-3 w-full">
           {showDismissible ? (
-            <Alert variant="info" closable onClose={() => setShowDismissible(false)} icon={<Info style={{ width: 16, height: 16 }} />}>
+            <Alert variant="info" closable onClose={() => setShowDismissible(false)} icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}>
               <AlertTitle>Tip</AlertTitle>
               <AlertDescription>Click the X to dismiss this alert.</AlertDescription>
             </Alert>
           ) : (
             <Button variant="outline" size="sm" onClick={() => setShowDismissible(true)}>Show alert again</Button>
           )}
-          <Alert variant="success" closable onClose={() => {}} icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="success" closable onClose={() => {}} icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Deployment complete</AlertTitle>
             <AlertDescription>Your changes are now live.</AlertDescription>
           </Alert>
@@ -271,7 +271,7 @@ export default function AlertDemo() {
         description="Add an action prop to display a button or link on the right side of the alert."
         code={`<Alert 
   variant="warning" 
-  icon={<Warning />}
+  icon={<Warning weight="bold" />}
   action={<Button size="sm" variant="outline">Retry</Button>}
 >
   <AlertTitle>Connection Lost</AlertTitle>
@@ -281,7 +281,7 @@ export default function AlertDemo() {
         <div className="space-y-3 w-full">
           <Alert 
             variant="warning" 
-            icon={<Warning style={{ width: 16, height: 16 }} />}
+            icon={<Warning weight="bold" style={{ width: 16, height: 16 }} />}
             action={<Button size="sm" variant="outline">Retry</Button>}
           >
             <AlertTitle>Connection Lost</AlertTitle>
@@ -289,7 +289,7 @@ export default function AlertDemo() {
           </Alert>
           <Alert 
             variant="info" 
-            icon={<Info style={{ width: 16, height: 16 }} />}
+            icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}
             action={<Button size="sm" variant="ghost">Learn more</Button>}
           >
             <AlertTitle>New feature available</AlertTitle>
@@ -297,7 +297,7 @@ export default function AlertDemo() {
           </Alert>
           <Alert 
             variant="destructive-bordered" 
-            icon={<WarningCircle style={{ width: 16, height: 16 }} />}
+            icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}
             action={<Button size="sm" variant="destructive">Fix now</Button>}
           >
             <AlertTitle>Critical Error</AlertTitle>
@@ -317,7 +317,7 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="Form validation errors"
         description="Show validation feedback after form submission."
-        code={`<Alert variant="destructive" icon={<WarningCircle />}>
+        code={`<Alert variant="destructive" icon={<WarningCircle weight="bold" />}>
   <AlertTitle>Validation failed</AlertTitle>
   <AlertDescription>
     <ul className="list-disc pl-4 mt-1 space-y-0.5">
@@ -327,7 +327,7 @@ export default function AlertDemo() {
   </AlertDescription>
 </Alert>`}
       >
-        <Alert variant="destructive" icon={<WarningCircle style={{ width: 16, height: 16 }} />}>
+        <Alert variant="destructive" icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}>
           <AlertTitle>Validation failed</AlertTitle>
           <AlertDescription>
             <ul className="list-disc pl-4 mt-1 space-y-0.5">
@@ -342,12 +342,12 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="Inline status (compact)"
         description="Compact alerts for inline status messages."
-        code={`<Alert size="compact" variant="success" icon={<CheckCircle />}>
+        code={`<Alert size="compact" variant="success" icon={<CheckCircle weight="bold" />}>
   <AlertDescription>Auto-saved at 2:45 PM</AlertDescription>
 </Alert>`}
       >
         <div className="space-y-2 w-full max-w-sm">
-          <Alert size="compact" variant="success" icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert size="compact" variant="success" icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertDescription>Auto-saved at 2:45 PM</AlertDescription>
           </Alert>
           <Alert size="compact" variant="info-bordered" loading>
@@ -359,14 +359,14 @@ export default function AlertDemo() {
       <PlaygroundSection
         title="System maintenance banner"
         description="Warning at the top of a page about upcoming downtime."
-        code={`<Alert variant="warning" closable onClose={() => {}} icon={<Warning />}>
+        code={`<Alert variant="warning" closable onClose={() => {}} icon={<Warning weight="bold" />}>
   <AlertTitle>Scheduled maintenance</AlertTitle>
   <AlertDescription>
     The system will be unavailable on Sunday, 2am–4am UTC.
   </AlertDescription>
 </Alert>`}
       >
-        <Alert variant="warning" closable onClose={() => {}} icon={<Warning style={{ width: 16, height: 16 }} />}>
+        <Alert variant="warning" closable onClose={() => {}} icon={<Warning weight="bold" style={{ width: 16, height: 16 }} />}>
           <AlertTitle>Scheduled maintenance</AlertTitle>
           <AlertDescription>
             The system will be unavailable on Sunday, 2am–4am UTC for database migration.

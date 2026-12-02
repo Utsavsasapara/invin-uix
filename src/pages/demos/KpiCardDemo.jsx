@@ -48,7 +48,7 @@ export default function KpiCardDemo() {
             selected={props.selected}
             loading={props.loading}
             variant={props.variant}
-            icon={<GitBranch style={{ width: 16, height: 16 }} />} 
+            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         )}
       </InteractiveDemo>
@@ -81,14 +81,14 @@ export default function KpiCardDemo() {
   label="WORKFLOWS" 
   value="11" 
   description="Across the organization"
-  icon={<GitBranch size={16} />} 
+  icon={<GitBranch weight="bold" size={16} />} 
 />`}
       >
         <KpiCard 
           label="WORKFLOWS" 
           value="11" 
           description="Across the organization"
-          icon={<GitBranch style={{ width: 16, height: 16 }} />} 
+          icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />} 
         />
       </PlaygroundSection>
 
@@ -100,26 +100,26 @@ export default function KpiCardDemo() {
   label="WORKFLOWS" 
   value="11" 
   description="Across the organization"
-  icon={<GitBranch size={16} />} 
+  icon={<GitBranch weight="bold" size={16} />} 
 />
 <KpiCard 
   label="EXECUTIONS (30D)" 
   value="5" 
   description="Manual + triggered runs"
-  icon={<Lightning size={16} />} 
+  icon={<Lightning weight="bold" size={16} />} 
 />
 <KpiCard 
   label="INTEGRATIONS" 
   value="18" 
   description="All currently active"
   accent
-  icon={<Link size={16} />} 
+  icon={<Link weight="bold" size={16} />} 
 />
 <KpiCard 
   label="USERS" 
   value="4" 
   description="3 admins · 1 viewer"
-  icon={<Users size={16} />} 
+  icon={<Users weight="bold" size={16} />} 
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
@@ -127,26 +127,26 @@ export default function KpiCardDemo() {
             label="WORKFLOWS" 
             value="11" 
             description="Across the organization"
-            icon={<GitBranch style={{ width: 16, height: 16 }} />} 
+            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="EXECUTIONS (30D)" 
             value="5" 
             description="Manual + triggered runs"
-            icon={<Lightning style={{ width: 16, height: 16 }} />} 
+            icon={<Lightning weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="INTEGRATIONS" 
             value="18" 
             description="All currently active"
             accent
-            icon={<Link style={{ width: 16, height: 16 }} />} 
+            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="USERS" 
             value="4" 
             description="3 admins · 1 viewer"
-            icon={<Users style={{ width: 16, height: 16 }} />} 
+            icon={<Users weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         </div>
       </PlaygroundSection>
@@ -159,25 +159,25 @@ export default function KpiCardDemo() {
   label="Total Revenue" 
   value="$45,231" 
   trend={{ value: "+20.1% from last month", direction: "up" }}
-  icon={<CreditCard size={16} />} 
+  icon={<CreditCard weight="bold" size={16} />} 
 />
 <KpiCard 
   label="Active Now" 
   value="573" 
   trend={{ value: "+19% from yesterday", direction: "up" }}
-  icon={<Pulse size={16} />} 
+  icon={<Pulse weight="bold" size={16} />} 
 />
 <KpiCard 
   label="Churn Rate" 
   value="2.4%" 
   trend={{ value: "+0.3% increase", direction: "down" }}
-  icon={<ChartLine size={16} />} 
+  icon={<ChartLine weight="bold" size={16} />} 
 />
 <KpiCard 
   label="Balance" 
   value="$0" 
   trend={{ value: "No change", direction: "neutral" }}
-  icon={<TrendUp size={16} />} 
+  icon={<TrendUp weight="bold" size={16} />} 
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
@@ -185,25 +185,25 @@ export default function KpiCardDemo() {
             label="Total Revenue" 
             value="$45,231" 
             trend={{ value: "+20.1% from last month", direction: "up" }}
-            icon={<CreditCard style={{ width: 16, height: 16 }} />} 
+            icon={<CreditCard weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="Active Now" 
             value="573" 
             trend={{ value: "+19% from yesterday", direction: "up" }}
-            icon={<Pulse style={{ width: 16, height: 16 }} />} 
+            icon={<Pulse weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="Churn Rate" 
             value="2.4%" 
             trend={{ value: "+0.3% increase", direction: "down" }}
-            icon={<ChartLine style={{ width: 16, height: 16 }} />} 
+            icon={<ChartLine weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="Balance" 
             value="$0" 
             trend={{ value: "No change", direction: "neutral" }}
-            icon={<TrendUp style={{ width: 16, height: 16 }} />} 
+            icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         </div>
       </PlaygroundSection>
@@ -217,21 +217,21 @@ export default function KpiCardDemo() {
   value="1,234" 
   description="Standard card style"
   variant="default" 
-  icon={<TrendUp size={16} />} 
+  icon={<TrendUp weight="bold" size={16} />} 
 />
 <KpiCard 
   label="BORDERED" 
   value="5,678" 
   description="Thicker border emphasis"
   variant="bordered" 
-  icon={<TrendUp size={16} />} 
+  icon={<TrendUp weight="bold" size={16} />} 
 />
 <KpiCard 
   label="FILLED" 
   value="9,012" 
   description="Subtle background fill"
   variant="filled" 
-  icon={<TrendUp size={16} />} 
+  icon={<TrendUp weight="bold" size={16} />} 
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
@@ -240,21 +240,21 @@ export default function KpiCardDemo() {
             value="1,234" 
             description="Standard card style"
             variant="default" 
-            icon={<TrendUp style={{ width: 16, height: 16 }} />} 
+            icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="BORDERED" 
             value="5,678" 
             description="Thicker border emphasis"
             variant="bordered" 
-            icon={<TrendUp style={{ width: 16, height: 16 }} />} 
+            icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="FILLED" 
             value="9,012" 
             description="Subtle background fill"
             variant="filled" 
-            icon={<TrendUp style={{ width: 16, height: 16 }} />} 
+            icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         </div>
       </PlaygroundSection>
@@ -267,21 +267,21 @@ export default function KpiCardDemo() {
   label="NORMAL" 
   value="100" 
   description="Default value color"
-  icon={<Shield size={16} />} 
+  icon={<Shield weight="bold" size={16} />} 
 />
 <KpiCard 
   label="ACCENT" 
   value="200" 
   description="Highlighted with accent"
   accent
-  icon={<Shield size={16} />} 
+  icon={<Shield weight="bold" size={16} />} 
 />
 <KpiCard 
   label="SELECTED" 
   value="300" 
   description="Active selection state"
   selected
-  icon={<Shield size={16} />} 
+  icon={<Shield weight="bold" size={16} />} 
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
@@ -289,21 +289,21 @@ export default function KpiCardDemo() {
             label="NORMAL" 
             value="100" 
             description="Default value color"
-            icon={<Shield style={{ width: 16, height: 16 }} />} 
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="ACCENT" 
             value="200" 
             description="Highlighted with accent"
             accent
-            icon={<Shield style={{ width: 16, height: 16 }} />} 
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="SELECTED" 
             value="300" 
             description="Active selection state"
             selected
-            icon={<Shield style={{ width: 16, height: 16 }} />} 
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         </div>
       </PlaygroundSection>
@@ -331,7 +331,7 @@ export default function KpiCardDemo() {
   label="STORAGE USED" 
   value="7.2 GB" 
   description="72% of 10 GB"
-  icon={<Shield size={16} />}
+  icon={<Shield weight="bold" size={16} />}
 >
   <Progress value={72} size="sm" className="mt-2" />
 </KpiCard>
@@ -340,7 +340,7 @@ export default function KpiCardDemo() {
   label="API CALLS" 
   value="12,847" 
   trend={{ value: "+5.2% from last week", direction: "up" }}
-  icon={<Lightning size={16} />}
+  icon={<Lightning weight="bold" size={16} />}
 >
   <Progress value={48} size="sm" className="mt-2" />
 </KpiCard>
@@ -349,7 +349,7 @@ export default function KpiCardDemo() {
   label="UPTIME" 
   value="99.98%" 
   description="Last 30 days"
-  icon={<Clock size={16} />}
+  icon={<Clock weight="bold" size={16} />}
 >
   <Progress value={99.98} size="sm" variant="gradient" className="mt-2" />
 </KpiCard>`}
@@ -359,7 +359,7 @@ export default function KpiCardDemo() {
             label="STORAGE USED" 
             value="7.2 GB" 
             description="72% of 10 GB"
-            icon={<Shield style={{ width: 16, height: 16 }} />}
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />}
           >
             <Progress value={72} size="sm" className="mt-2" />
           </KpiCard>
@@ -367,7 +367,7 @@ export default function KpiCardDemo() {
             label="API CALLS" 
             value="12,847" 
             trend={{ value: "+5.2% from last week", direction: "up" }}
-            icon={<Lightning style={{ width: 16, height: 16 }} />}
+            icon={<Lightning weight="bold" style={{ width: 16, height: 16 }} />}
           >
             <Progress value={48} size="sm" className="mt-2" />
           </KpiCard>
@@ -375,7 +375,7 @@ export default function KpiCardDemo() {
             label="UPTIME" 
             value="99.98%" 
             description="Last 30 days"
-            icon={<Clock style={{ width: 16, height: 16 }} />}
+            icon={<Clock weight="bold" style={{ width: 16, height: 16 }} />}
           >
             <Progress value={99.98} size="sm" variant="gradient" className="mt-2" />
           </KpiCard>
@@ -391,7 +391,7 @@ export default function KpiCardDemo() {
   value="Click me" 
   description="Opens detail panel"
   onClick={() => handleClick()}
-  icon={<Link size={16} />} 
+  icon={<Link weight="bold" size={16} />} 
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
@@ -400,7 +400,7 @@ export default function KpiCardDemo() {
             value="Click me" 
             description="Opens detail panel"
             onClick={() => alert('Card clicked!')}
-            icon={<Link style={{ width: 16, height: 16 }} />} 
+            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="SELECTED METRIC" 
@@ -408,7 +408,7 @@ export default function KpiCardDemo() {
             description="Currently viewing"
             selected
             onClick={() => alert('Selected card clicked!')}
-            icon={<Link style={{ width: 16, height: 16 }} />} 
+            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="ACCENT METRIC" 
@@ -416,7 +416,7 @@ export default function KpiCardDemo() {
             description="Important value"
             accent
             onClick={() => alert('Accent card clicked!')}
-            icon={<Link style={{ width: 16, height: 16 }} />} 
+            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
           />
         </div>
       </PlaygroundSection>
@@ -429,25 +429,25 @@ export default function KpiCardDemo() {
   label="OPEN INCIDENTS" 
   value="7" 
   trend={{ value: "-2 from yesterday", direction: "down" }}
-  icon={<WarningCircle size={16} />} 
+  icon={<WarningCircle weight="bold" size={16} />} 
 />
 <KpiCard 
   label="MTTR" 
   value="4.2h" 
   trend={{ value: "-18% improvement", direction: "up" }}
-  icon={<Clock size={16} />} 
+  icon={<Clock weight="bold" size={16} />} 
 />
 <KpiCard 
   label="BLOCKED THREATS" 
   value="1,247" 
   trend={{ value: "+156 today", direction: "up" }}
-  icon={<Shield size={16} />} 
+  icon={<Shield weight="bold" size={16} />} 
 />
 <KpiCard 
   label="COMPLIANCE" 
   value="94%" 
   description="SOC 2 Type II"
-  icon={<TrendUp size={16} />}
+  icon={<TrendUp weight="bold" size={16} />}
 >
   <Progress value={94} size="sm" variant="gradient" className="mt-2" />
 </KpiCard>`}
@@ -457,25 +457,25 @@ export default function KpiCardDemo() {
             label="OPEN INCIDENTS" 
             value="7" 
             trend={{ value: "-2 from yesterday", direction: "down" }}
-            icon={<WarningCircle style={{ width: 16, height: 16 }} />} 
+            icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="MTTR" 
             value="4.2h" 
             trend={{ value: "-18% improvement", direction: "up" }}
-            icon={<Clock style={{ width: 16, height: 16 }} />} 
+            icon={<Clock weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="BLOCKED THREATS" 
             value="1,247" 
             trend={{ value: "+156 today", direction: "up" }}
-            icon={<Shield style={{ width: 16, height: 16 }} />} 
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />} 
           />
           <KpiCard 
             label="COMPLIANCE" 
             value="94%" 
             description="SOC 2 Type II"
-            icon={<TrendUp style={{ width: 16, height: 16 }} />}
+            icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />}
           >
             <Progress value={94} size="sm" variant="gradient" className="mt-2" />
           </KpiCard>

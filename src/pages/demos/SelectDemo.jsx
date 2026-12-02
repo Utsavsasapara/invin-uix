@@ -312,7 +312,7 @@ export default function SelectDemo() {
                 <SelectValue placeholder="Search results" />
               </SelectTrigger>
               <SelectContent>
-                <SelectEmpty icon={<MagnifyingGlass style={{ width: 24, height: 24 }} />}>
+                <SelectEmpty icon={<MagnifyingGlass weight="bold" style={{ width: 24, height: 24 }} />}>
                   No matching results
                 </SelectEmpty>
               </SelectContent>

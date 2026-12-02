@@ -6,7 +6,7 @@ import { Badge } from 'invin-uix/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'invin-uix/ui/tabs';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from 'invin-uix/ui/select';
 import { Slider } from 'invin-uix/ui/slider';
-import { Code, Eye, Copy, Check, Terminal, Lightbulb } from 'invin-uix/ui/icons';
+import { Code, Eye, Copy, Check, Terminal, Lightbulb, Sliders } from 'invin-uix/ui/icons';
 
 /**
  * CodeBlock — Syntax-highlighted code display with copy button
@@ -37,9 +37,9 @@ function CodeBlock({ code, language = 'jsx', showLineNumbers = false }) {
         aria-label={copied ? 'Copied' : 'Copy code'}
       >
         {copied ? (
-          <Check style={{ width: 14, height: 14, color: 'var(--ok)' }} />
+          <Check weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} />
         ) : (
-          <Copy style={{ width: 14, height: 14 }} />
+          <Copy weight="bold" style={{ width: 14, height: 14 }} />
         )}
       </Button>
 
@@ -147,7 +147,7 @@ export function PlaygroundSection({
           {/* Preview */}
           <Card className="h-full">
             <div className="px-4 py-2 border-b border-[var(--border)] flex items-center gap-2">
-              <Eye style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+              <Eye weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                 Preview
               </span>
@@ -161,7 +161,7 @@ export function PlaygroundSection({
           <Card className="h-full overflow-hidden">
             <div className="px-4 py-2 border-b border-[var(--border)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Code style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <Code weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
                 <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                   Code
                 </span>
@@ -173,9 +173,9 @@ export function PlaygroundSection({
                 aria-label={copied ? 'Copied' : 'Copy code'}
               >
                 {copied ? (
-                  <Check style={{ width: 14, height: 14, color: 'var(--ok)' }} />
+                  <Check weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} />
                 ) : (
-                  <Copy style={{ width: 14, height: 14 }} />
+                  <Copy weight="bold" style={{ width: 14, height: 14 }} />
                 )}
               </Button>
             </div>
@@ -210,7 +210,7 @@ export function PlaygroundSection({
                 onClick={() => setActiveView('preview')}
                 className="h-7 text-[11px] gap-1.5"
               >
-                <Eye style={{ width: 12, height: 12 }} />
+                <Eye weight="bold" style={{ width: 12, height: 12 }} />
                 Preview
               </Button>
               <Button
@@ -219,7 +219,7 @@ export function PlaygroundSection({
                 onClick={() => setActiveView('code')}
                 className="h-7 text-[11px] gap-1.5"
               >
-                <Code style={{ width: 12, height: 12 }} />
+                <Code weight="bold" style={{ width: 12, height: 12 }} />
                 Code
               </Button>
             </div>
@@ -232,9 +232,9 @@ export function PlaygroundSection({
                 aria-label={copied ? 'Copied' : 'Copy code'}
               >
                 {copied ? (
-                  <Check style={{ width: 14, height: 14, color: 'var(--ok)' }} />
+                  <Check weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} />
                 ) : (
-                  <Copy style={{ width: 14, height: 14 }} />
+                  <Copy weight="bold" style={{ width: 14, height: 14 }} />
                 )}
               </Button>
             )}
@@ -286,7 +286,7 @@ export function PlaygroundSection({
 function TipBlock({ tip }) {
   return (
     <div className="flex gap-3 p-3 rounded-[var(--radius-md)] bg-[var(--accent-soft)] border border-[var(--accent)]/20">
-      <Lightbulb style={{ width: 16, height: 16, color: 'var(--accent)', flexShrink: 0, marginTop: 2 }} />
+      <Lightbulb weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)', flexShrink: 0, marginTop: 2 }} />
       <p className="text-caption text-[var(--foreground)]">{tip}</p>
     </div>
   );
@@ -301,7 +301,7 @@ export function PropsTable({ props: propsList, title = "Props" }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Terminal style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
+        <Terminal weight="bold" style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
         <h3 className="text-label font-semibold text-[var(--foreground)]">{title}</h3>
         <Badge variant="secondary" size="sm">{propsList.length}</Badge>
       </div>
@@ -403,7 +403,7 @@ export function ComponentPage({ name, description, importCode, badges = [], chil
         <Card className="overflow-hidden">
           <div className="px-4 py-2 border-b border-[var(--border)] flex items-center justify-between bg-[var(--secondary)]/30">
             <div className="flex items-center gap-2">
-              <Terminal style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+              <Terminal weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                 Import
               </span>
@@ -415,9 +415,9 @@ export function ComponentPage({ name, description, importCode, badges = [], chil
               aria-label={importCopied ? 'Copied' : 'Copy import'}
             >
               {importCopied ? (
-                <Check style={{ width: 14, height: 14, color: 'var(--ok)' }} />
+                <Check weight="bold" style={{ width: 14, height: 14, color: 'var(--ok)' }} />
               ) : (
-                <Copy style={{ width: 14, height: 14 }} />
+                <Copy weight="bold" style={{ width: 14, height: 14 }} />
               )}
             </Button>
           </div>
@@ -491,7 +491,7 @@ export function InteractiveDemo({
           <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)]/30 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="flex items-center justify-center w-5 h-5 rounded-full bg-[var(--accent)]/10">
-                <Eye style={{ width: 12, height: 12, color: 'var(--accent)' }} />
+                <Eye weight="bold" style={{ width: 12, height: 12, color: 'var(--accent)' }} />
               </div>
               <span className="text-[12px] text-[var(--foreground)] font-medium">
                 Live Preview
@@ -530,9 +530,7 @@ export function InteractiveDemo({
             <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)]/30 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="flex items-center justify-center w-5 h-5 rounded-full bg-[var(--foreground)]/10">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--foreground)]">
-                    <path d="M12 3v18M3 12h18" />
-                  </svg>
+                  <Sliders weight="bold" style={{ width: 12, height: 12 }} className="text-[var(--foreground)]" />
                 </div>
                 <span className="text-[12px] text-[var(--foreground)] font-medium">
                   Controls
@@ -646,9 +644,7 @@ function ControlInput({ control, value, onChange }) {
           `}
         >
           {value && (
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
+            <Check weight="bold" style={{ width: 10, height: 10 }} className="text-[var(--primary-foreground)]" />
           )}
         </span>
         <span className="text-[13px] font-medium whitespace-nowrap">
@@ -798,7 +794,7 @@ export function PlaygroundPreview({ children, label = "Preview", badge }) {
   return (
     <div className="p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Eye style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+        <Eye weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
         <span className="text-sm font-medium">{label}</span>
         <div className="ml-auto flex items-center gap-1.5">
           {badge ? (

@@ -226,7 +226,7 @@ import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive"><Trash style={{ width: 14, height: 14 }} /> Delete Account</Button>
+            <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete Account</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -352,7 +352,7 @@ import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive" size="sm"><Trash style={{ width: 14, height: 14 }} /> Remove Member</Button>
+            <Button variant="destructive" size="sm"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Remove Member</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -390,7 +390,7 @@ import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="outline"><Warning style={{ width: 14, height: 14 }} /> Deploy to Production</Button>
+            <Button variant="outline"><Warning weight="bold" style={{ width: 14, height: 14 }} /> Deploy to Production</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>

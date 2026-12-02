@@ -62,7 +62,7 @@ export default function InputDemo() {
               disabled={props.disabled}
               readOnly={props.readOnly}
               defaultValue={props.readOnly ? 'Read-only value' : undefined}
-              leftIcon={props.showIcon ? <MagnifyingGlass style={{ width: 16, height: 16 }} /> : undefined}
+              leftIcon={props.showIcon ? <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /> : undefined}
               showPasswordToggle={props.type === 'password' && props.showPasswordToggle}
               showCount={props.showCount}
               maxLength={props.showCount ? 50 : undefined}
@@ -220,15 +220,15 @@ export default function InputDemo() {
       <PlaygroundSection
         title="With icons"
         description="Pass leftIcon / rightIcon and the input adds the icon plus the right padding for you — no manual positioning."
-        code={`<Input leftIcon={<MagnifyingGlass style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
-<Input leftIcon={<Envelope style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
-<Input rightIcon={<Check style={{ width: 16, height: 16 }} />} defaultValue="Available" />`}
+        code={`<Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
+<Input leftIcon={<Envelope weight="bold" style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
+<Input rightIcon={<Check weight="bold" style={{ width: 16, height: 16 }} />} defaultValue="Available" />`}
       >
         <div className="space-y-3 w-full max-w-sm">
-          <Input leftIcon={<MagnifyingGlass style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
-          <Input leftIcon={<Envelope style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
-          <Input leftIcon={<User style={{ width: 16, height: 16 }} />} placeholder="Username" />
-          <Input rightIcon={<Check style={{ width: 16, height: 16, color: 'var(--ok)' }} />} defaultValue="username-available" />
+          <Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
+          <Input leftIcon={<Envelope weight="bold" style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
+          <Input leftIcon={<User weight="bold" style={{ width: 16, height: 16 }} />} placeholder="Username" />
+          <Input rightIcon={<Check weight="bold" style={{ width: 16, height: 16, color: 'var(--ok)' }} />} defaultValue="username-available" />
         </div>
       </PlaygroundSection>
 
@@ -244,7 +244,7 @@ export default function InputDemo() {
 // With left icon
 <Input
   type="password"
-  leftIcon={<Lock style={{ width: 16, height: 16 }} />}
+  leftIcon={<Lock weight="bold" style={{ width: 16, height: 16 }} />}
   placeholder="••••••••"
   showPasswordToggle
 />`}
@@ -264,7 +264,7 @@ export default function InputDemo() {
             <Input
               id="pw-icon"
               type="password"
-              leftIcon={<Lock style={{ width: 16, height: 16 }} />}
+              leftIcon={<Lock weight="bold" style={{ width: 16, height: 16 }} />}
               placeholder="••••••••"
               showPasswordToggle
             />
@@ -341,7 +341,7 @@ export default function InputDemo() {
           </div>
           <div className="flex gap-2">
             <div className="flex-1">
-              <Input leftIcon={<MagnifyingGlass style={{ width: 16, height: 16 }} />} placeholder="Search documentation..." />
+              <Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="Search documentation..." />
             </div>
             <Button variant="outline">Search</Button>
           </div>

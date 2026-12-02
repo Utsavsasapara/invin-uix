@@ -111,7 +111,7 @@ export default function TimelineDemo() {
             time="Just now"
             title="Deployment successful"
             description="v2.4.0 deployed to production"
-            icon={<CheckCircle style={{ width: 16, height: 16 }} />}
+            icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}
             color="var(--ok)"
             variant="filled"
             active
@@ -119,7 +119,7 @@ export default function TimelineDemo() {
           <TimelineItem
             time="10 min ago"
             title="Build started"
-            icon={<GitBranch style={{ width: 16, height: 16 }} />}
+            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />}
             color="var(--accent)"
             variant="filled"
           />
@@ -127,7 +127,7 @@ export default function TimelineDemo() {
             time="25 min ago"
             title="Security scan completed"
             description="No vulnerabilities found"
-            icon={<Shield style={{ width: 16, height: 16 }} />}
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />}
             color="var(--ok)"
             variant="filled"
           />
@@ -135,7 +135,7 @@ export default function TimelineDemo() {
             time="1 hour ago"
             title="Alert triggered"
             description="CPU usage exceeded 90% threshold"
-            icon={<WarningCircle style={{ width: 16, height: 16 }} />}
+            icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}
             color="var(--error)"
             variant="filled"
           />
@@ -143,7 +143,7 @@ export default function TimelineDemo() {
             time="2 hours ago"
             title="New integration connected"
             description="Slack webhook configured"
-            icon={<Lightning style={{ width: 16, height: 16 }} />}
+            icon={<Lightning weight="bold" style={{ width: 16, height: 16 }} />}
             color="var(--degraded)"
             variant="filled"
           />
@@ -159,21 +159,21 @@ export default function TimelineDemo() {
           <TimelineItem
             title="File uploaded"
             description="report-q3.pdf (2.4 MB)"
-            icon={<UploadSimple style={{ width: 14, height: 14 }} />}
+            icon={<UploadSimple weight="bold" style={{ width: 14, height: 14 }} />}
             color="var(--accent)"
             variant="outline"
           />
           <TimelineItem
             title="Report downloaded"
             description="audit-log-2024.csv"
-            icon={<DownloadSimple style={{ width: 14, height: 14 }} />}
+            icon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}
             color="var(--accent)"
             variant="outline"
           />
           <TimelineItem
             title="Notification sent"
             description="Email alert to admin@company.com"
-            icon={<Bell style={{ width: 14, height: 14 }} />}
+            icon={<Bell weight="bold" style={{ width: 14, height: 14 }} />}
             color="var(--accent)"
             variant="outline"
           />
@@ -189,7 +189,7 @@ export default function TimelineDemo() {
           <TimelineItem
             time="Today, 9:00 AM"
             title="Incident #INC-2847 opened"
-            icon={<WarningCircle style={{ width: 18, height: 18 }} />}
+            icon={<WarningCircle weight="bold" style={{ width: 18, height: 18 }} />}
             color="var(--error)"
             variant="filled"
             active
@@ -208,7 +208,7 @@ export default function TimelineDemo() {
           <TimelineItem
             time="Today, 8:30 AM"
             title="Automated scan completed"
-            icon={<Shield style={{ width: 18, height: 18 }} />}
+            icon={<Shield weight="bold" style={{ width: 18, height: 18 }} />}
             color="var(--ok)"
             variant="filled"
           >
@@ -222,7 +222,7 @@ export default function TimelineDemo() {
             time="Yesterday, 5:00 PM"
             title="Policy updated"
             description="Network firewall rules updated by admin"
-            icon={<Gear style={{ width: 18, height: 18 }} />}
+            icon={<Gear weight="bold" style={{ width: 18, height: 18 }} />}
             color="var(--accent)"
             variant="filled"
           />

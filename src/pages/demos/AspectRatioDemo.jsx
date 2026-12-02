@@ -77,7 +77,7 @@ export default function AspectRatioDemo() {
             <div key={label} className="space-y-2">
               <AspectRatio ratio={ratio}>
                 <div className="w-full h-full rounded-lg bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/20 flex flex-col items-center justify-center gap-1 transition-all hover:from-primary/25 hover:to-primary/10 hover:border-primary/40">
-                  <Icon style={{ width: 20, height: 20, opacity: 0.6 }} className="text-primary" />
+                  <Icon weight="bold" style={{ width: 20, height: 20, opacity: 0.6 }} className="text-primary" />
                   <span className="text-label font-semibold text-primary">{label}</span>
                   <span className="text-[10px] text-muted-foreground">{desc}</span>
                 </div>
@@ -188,7 +188,7 @@ export default function AspectRatioDemo() {
         <div className="w-full">
           <AspectRatio ratio={16 / 9}>
             <div className="w-full h-full rounded-lg bg-surface-elevated border border-border flex flex-col items-center justify-center gap-2">
-              <VideoCamera style={{ width: 32, height: 32 }} className="text-muted-foreground" />
+              <VideoCamera weight="bold" style={{ width: 32, height: 32 }} className="text-muted-foreground" />
               <span className="text-label text-muted-foreground">VideoCamera embed placeholder</span>
               <span className="text-[10px] text-muted-foreground">iframe would go here — always 16:9</span>
             </div>
@@ -220,7 +220,7 @@ export default function AspectRatioDemo() {
             <div key={item.id}>
               <AspectRatio ratio={4 / 3}>
                 <div className={`w-full h-full rounded-md bg-gradient-to-br ${item.color} border border-border flex items-center justify-center`}>
-                  <Image style={{ width: 20, height: 20 }} className="text-muted-foreground" />
+                  <Image weight="bold" style={{ width: 20, height: 20 }} className="text-muted-foreground" />
                 </div>
               </AspectRatio>
               <p className="text-caption font-medium mt-1.5">{item.name}</p>

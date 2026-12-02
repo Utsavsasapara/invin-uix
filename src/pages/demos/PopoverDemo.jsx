@@ -160,7 +160,7 @@ export default function PopoverDemo() {
         description="Compact settings form in a popover — no need for a full dialog."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="ghost" size="icon-sm"><Gear /></Button>
+    <Button variant="ghost" size="icon-sm"><Gear weight="bold" /></Button>
   </PopoverTrigger>
   <PopoverContent align="end">
     <Label>Font size</Label>
@@ -170,7 +170,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><Gear style={{ width: 14, height: 14 }} /></Button>
+            <Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
           </PopoverTrigger>
           <PopoverContent align="start">
             <div className="space-y-3">
@@ -198,7 +198,7 @@ export default function PopoverDemo() {
         description="Bell icon trigger with notification list inside."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="ghost" size="icon-sm"><Bell /></Button>
+    <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
   </PopoverTrigger>
   <PopoverContent align="end">
     {/* notification list */}
@@ -207,7 +207,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><Bell style={{ width: 14, height: 14 }} /></Button>
+            <Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-80">
             <div className="space-y-3">
@@ -236,7 +236,7 @@ export default function PopoverDemo() {
         description="Copy-link pattern with a share popover."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="outline" size="sm"><ShareNetwork /> Share</Button>
+    <Button variant="outline" size="sm"><ShareNetwork weight="bold" /> Share</Button>
   </PopoverTrigger>
   <PopoverContent>
     <Input defaultValue="https://app.invin.io/..." readOnly />
@@ -246,7 +246,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm"><ShareNetwork style={{ width: 14, height: 14 }} /> Share</Button>
+            <Button variant="outline" size="sm"><ShareNetwork weight="bold" style={{ width: 14, height: 14 }} /> Share</Button>
           </PopoverTrigger>
           <PopoverContent>
             <div className="space-y-3">
@@ -266,7 +266,7 @@ export default function PopoverDemo() {
         description="Compact filter form that doesn't need a full sheet."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="outline" size="sm"><Funnel /> Funnel</Button>
+    <Button variant="outline" size="sm"><Funnel weight="bold" /> Funnel</Button>
   </PopoverTrigger>
   <PopoverContent align="start">
     {/* filter inputs */}
@@ -275,7 +275,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm"><Funnel style={{ width: 14, height: 14 }} /> Funnel</Button>
+            <Button variant="outline" size="sm"><Funnel weight="bold" style={{ width: 14, height: 14 }} /> Funnel</Button>
           </PopoverTrigger>
           <PopoverContent align="start">
             <div className="space-y-3">

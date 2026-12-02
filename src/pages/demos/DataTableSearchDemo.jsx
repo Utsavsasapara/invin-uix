@@ -450,7 +450,7 @@ const SEARCH_CLASSNAME_CODE = `import { DataTable } from 'invin-uix/ui/data-tabl
   onSearchChange={setSearch}
   toolbar={
     <div className="relative flex-1 max-w-sm">
-      <MagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" size={16} />
+      <MagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" size={16} weight="bold" />
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}

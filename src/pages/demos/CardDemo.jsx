@@ -163,7 +163,7 @@ export default function CardDemo() {
     <CardContent>
       <div className="flex items-center justify-between">
         <span>Visit Documentation</span>
-        <ArrowSquareOut />
+        <ArrowSquareOut weight="bold" />
       </div>
     </CardContent>
   </a>
@@ -178,7 +178,7 @@ export default function CardDemo() {
                     <p className="text-[var(--foreground)] font-[600]">Documentation</p>
                     <p className="text-[var(--muted-foreground)] text-[12px] mt-1">View the full docs</p>
                   </div>
-                  <ArrowSquareOut style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
+                  <ArrowSquareOut weight="bold" style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
                 </div>
               </CardContent>
             </a>
@@ -191,7 +191,7 @@ export default function CardDemo() {
                     <p className="text-[var(--foreground)] font-[600]">GitHub</p>
                     <p className="text-[var(--muted-foreground)] text-[12px] mt-1">View source code</p>
                   </div>
-                  <ArrowSquareOut style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
+                  <ArrowSquareOut weight="bold" style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }} />
                 </div>
               </CardContent>
             </a>
@@ -204,7 +204,7 @@ export default function CardDemo() {
                     <p className="text-[var(--foreground)] font-[600]">Dashboard</p>
                     <p className="text-[var(--muted-foreground)] text-[12px] mt-1">Current page</p>
                   </div>
-                  <ArrowSquareOut style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+                  <ArrowSquareOut weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                 </div>
               </CardContent>
             </a>
@@ -227,7 +227,7 @@ export default function CardDemo() {
   <CardContent>
     <div className="flex items-center justify-between">
       <p className="text-caption text-[var(--muted-foreground)]">Revenue</p>
-      <CreditCard style={{ width: 14, height: 14 }} />
+      <CreditCard weight="bold" style={{ width: 14, height: 14 }} />
     </div>
     <p className="text-[var(--foreground)] font-[700] mt-1">$45,231</p>
     <p className="text-caption text-[var(--ok)]">+20.1% from last month</p>
@@ -244,11 +244,11 @@ export default function CardDemo() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   <p className="text-[var(--muted-foreground)] text-[var(--muted-foreground)]">{s.label}</p>
-                  <s.icon style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                  <s.icon weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
                 </div>
                 <p className="text-[var(--foreground)] font-[700] mt-1">{s.value}</p>
                 <div className="flex items-center gap-1 mt-1">
-                  {s.up ? <ArrowUp style={{ width: 12, height: 12, color: 'var(--ok)' }} /> : <ArrowDown style={{ width: 12, height: 12, color: 'var(--error)' }} />}
+                  {s.up ? <ArrowUp weight="bold" style={{ width: 12, height: 12, color: 'var(--ok)' }} /> : <ArrowDown weight="bold" style={{ width: 12, height: 12, color: 'var(--error)' }} />}
                   <span className={`text-[10px] ${s.up ? 'text-[var(--ok)]' : 'text-[var(--error)]'}`}>{s.change}</span>
                   <span className="text-[10px] text-[var(--muted-foreground-faint)]">from last month</span>
                 </div>

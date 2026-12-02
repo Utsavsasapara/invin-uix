@@ -19,6 +19,7 @@ import {
   ChartBar,
   GraduationCap,
   ListChecks,
+  House,
 } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
@@ -26,8 +27,8 @@ import {
 const riskData = {
   bySeverity: [
     { label: 'Critical', value: 0, color: 'var(--error)' },
-    { label: 'High', value: 0, color: '#f97316' },
-    { label: 'Medium', value: 2, color: '#eab308' },
+    { label: 'High', value: 0, color: 'var(--degraded)' },
+    { label: 'Medium', value: 2, color: 'var(--pending)' },
     { label: 'Low', value: 10, color: 'var(--ok)' },
   ],
   bySource: {
@@ -65,8 +66,8 @@ const vendorRisk = {
   data: [
     { name: 'Critical Vendor', value: 1, color: 'var(--error)' },
     { name: 'Normal Vendor', value: 6, color: 'var(--ok)' },
-    { name: 'Pending Assessment', value: 0, color: '#eab308' },
-    { name: 'Overdue Assessment', value: 1, color: '#f97316' },
+    { name: 'Pending Assessment', value: 0, color: 'var(--pending)' },
+    { name: 'Overdue Assessment', value: 1, color: 'var(--degraded)' },
   ],
 };
 
@@ -126,7 +127,7 @@ function GrcStatCard({ title, value, label, description, detail }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)] uppercase tracking-wide font-medium">
           {title}
-          <Info style={{ width: 12, height: 12 }} />
+          <Info weight="bold" style={{ width: 12, height: 12 }} />
         </div>
         <p className="text-[11px] text-[var(--muted-foreground)] mt-1">{description}</p>
         <p className="text-[10px] text-[var(--muted-foreground)]/70 mt-0.5">{detail}</p>
@@ -200,7 +201,7 @@ export default function GsosDashboard() {
 
   // Donut chart data for Projects
   const projectsChartData = [
-    { name: 'Pending', value: projectsData.pending || 0.01, fill: '#eab308' },
+    { name: 'Pending', value: projectsData.pending || 0.01, fill: 'var(--pending)' },
     { name: 'In Progress', value: projectsData.inProgress, fill: 'var(--accent)' },
     { name: 'Done', value: projectsData.done || 0.01, fill: 'var(--ok)' },
   ];
@@ -225,7 +226,7 @@ export default function GsosDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[12px] text-[var(--muted-foreground)]">
-            <span className="text-[var(--accent)]">🏠 Home</span> › Unified Monitoring & Compliance Platform
+            <span className="text-[var(--accent)] inline-flex items-center gap-1"><House weight="bold" style={{ width: 12, height: 12 }} />Home</span> › Unified Monitoring & Compliance Platform
           </p>
           <h1 className="text-[24px] font-bold text-[var(--foreground)] mt-1">
             Unified Monitoring & Compliance Platform
@@ -236,7 +237,7 @@ export default function GsosDashboard() {
       {/* ─── Tab Navigation ───────────────────────────────────── */}
       <div className="flex items-center gap-4 border-b border-[var(--border)]">
         <button className="pb-2 px-1 text-[var(--accent)] border-b-2 border-[var(--accent)] font-medium text-[14px] flex items-center gap-2">
-          <CheckCircle style={{ width: 14, height: 14 }} />
+          <CheckCircle weight="bold" style={{ width: 14, height: 14 }} />
           Compliance
         </button>
       </div>
@@ -277,16 +278,16 @@ export default function GsosDashboard() {
               <div className="grid grid-cols-5 gap-1 text-[11px]">
                 <div></div>
                 <div className="text-center font-medium text-[var(--error)]">C</div>
-                <div className="text-center font-medium text-[#f97316]">H</div>
-                <div className="text-center font-medium text-[#eab308]">M</div>
+                <div className="text-center font-medium text-[var(--degraded)]">H</div>
+                <div className="text-center font-medium text-[var(--pending)]">M</div>
                 <div className="text-center font-medium text-[var(--ok)]">L</div>
                 
                 {Object.entries(riskData.bySource).map(([source, values]) => (
                   <>
                     <div key={`label-${source}`} className="text-[var(--muted-foreground)] py-2">{source}</div>
                     <div key={`c-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--error) 20%, transparent)', color: 'var(--error)' }}>{values.C}</div>
-                    <div key={`h-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, #f97316 20%, transparent)', color: '#f97316' }}>{values.H}</div>
-                    <div key={`m-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, #eab308 20%, transparent)', color: '#eab308' }}>{values.M}</div>
+                    <div key={`h-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--degraded) 20%, transparent)', color: 'var(--degraded)' }}>{values.H}</div>
+                    <div key={`m-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--pending) 20%, transparent)', color: 'var(--pending)' }}>{values.M}</div>
                     <div key={`l-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--ok) 20%, transparent)', color: 'var(--ok)' }}>{values.L}</div>
                   </>
                 ))}
@@ -295,8 +296,8 @@ export default function GsosDashboard() {
               {/* Legend */}
               <div className="flex items-center gap-4 mt-4 text-[10px] text-[var(--muted-foreground)]">
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[var(--error)]"></span> Critical</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#f97316]"></span> High</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#eab308]"></span> Medium</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[var(--degraded)]"></span> High</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[var(--pending)]"></span> Medium</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[var(--ok)]"></span> Low</span>
               </div>
             </div>
@@ -317,7 +318,7 @@ export default function GsosDashboard() {
           </CardHeader>
           <CardContent>
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <Clipboard style={{ width: 48, height: 48, color: 'var(--muted-foreground)', opacity: 0.3 }} />
+              <Clipboard weight="bold" style={{ width: 48, height: 48, color: 'var(--muted-foreground)', opacity: 0.3 }} />
               <p className="text-[14px] text-[var(--muted-foreground)] mt-4">All caught up!</p>
             </div>
           </CardContent>
@@ -359,7 +360,7 @@ export default function GsosDashboard() {
               {/* Stats */}
               <div className="flex-1 space-y-1 pt-2">
                 <StatItem label="Total" value={projectsData.total} color="var(--muted-foreground)" />
-                <StatItem label="Pending" value={projectsData.pending} color="#eab308" />
+                <StatItem label="Pending" value={projectsData.pending} color="var(--pending)" />
                 <StatItem label="In Progress" value={projectsData.inProgress} color="var(--accent)" />
                 <StatItem label="Done" value={projectsData.done} color="var(--ok)" />
               </div>
@@ -437,7 +438,7 @@ export default function GsosDashboard() {
             </div>
 
             <Button variant="link" className="w-full text-[var(--accent)] mt-2 text-[12px]">
-              View More <ArrowRight style={{ width: 14, height: 14, marginLeft: 4 }} />
+              View More <ArrowRight weight="bold" style={{ width: 14, height: 14, marginLeft: 4 }} />
             </Button>
 
             {/* Compliance Insights */}
@@ -587,7 +588,7 @@ export default function GsosDashboard() {
               <div className="p-3 rounded-lg border border-[var(--border)]">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[12px] font-medium flex items-center gap-1">
-                    <GraduationCap style={{ width: 14, height: 14, color: 'var(--accent)' }} />
+                    <GraduationCap weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />
                     Training
                   </span>
                   <Select defaultValue="all">
@@ -611,7 +612,7 @@ export default function GsosDashboard() {
               <div className="p-3 rounded-lg border border-[var(--border)]">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[12px] font-medium flex items-center gap-1">
-                    <ListChecks style={{ width: 14, height: 14, color: 'var(--accent)' }} />
+                    <ListChecks weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />
                     Continuous Assessment
                   </span>
                   <Select defaultValue="all">
@@ -625,7 +626,7 @@ export default function GsosDashboard() {
                 </div>
                 <div className="space-y-1">
                   <StatItem label="Completed" value={trainingData.assessment.completed} color="var(--ok)" />
-                  <StatItem label="Pending" value={trainingData.assessment.pending} color="#eab308" />
+                  <StatItem label="Pending" value={trainingData.assessment.pending} color="var(--pending)" />
                   <StatItem label="Overdue" value={trainingData.assessment.overdue} color="var(--error)" />
                 </div>
               </div>
@@ -671,9 +672,9 @@ export default function GsosDashboard() {
                     <span className="text-[11px] text-[var(--muted-foreground)]">Non-Compliant</span>
                     <span className="text-[12px] font-medium text-[var(--error)]">{auditReadiness.nonCompliant.current}/{auditReadiness.nonCompliant.total}</span>
                   </div>
-                  <div className="flex items-center justify-between py-2 px-3 rounded bg-[#eab308]/10 border border-[#eab308]/20 cursor-pointer">
+                  <div className="flex items-center justify-between py-2 px-3 rounded bg-[var(--pending)]/10 border border-[var(--pending)]/20 cursor-pointer">
                     <span className="text-[11px] text-[var(--muted-foreground)]">Pending Review</span>
-                    <span className="text-[12px] font-medium text-[#eab308]">{auditReadiness.pendingReview.current}/{auditReadiness.pendingReview.total}</span>
+                    <span className="text-[12px] font-medium text-[var(--pending)]">{auditReadiness.pendingReview.current}/{auditReadiness.pendingReview.total}</span>
                   </div>
                 </div>
               </div>
@@ -697,16 +698,16 @@ export default function GsosDashboard() {
                 {/* Stacked Bar */}
                 <div className="h-6 rounded overflow-hidden flex">
                   <div className="bg-[var(--ok)]" style={{ width: `${(auditReadiness.evidenceFreshness.fresh / 14) * 100}%` }}></div>
-                  <div className="bg-[#eab308]" style={{ width: `${(auditReadiness.evidenceFreshness.d30 / 14) * 100}%` }}></div>
-                  <div className="bg-[#f97316]" style={{ width: `${(auditReadiness.evidenceFreshness.d60 / 14) * 100}%` }}></div>
+                  <div className="bg-[var(--pending)]" style={{ width: `${(auditReadiness.evidenceFreshness.d30 / 14) * 100}%` }}></div>
+                  <div className="bg-[var(--degraded)]" style={{ width: `${(auditReadiness.evidenceFreshness.d60 / 14) * 100}%` }}></div>
                   <div className="bg-[var(--error)]" style={{ width: `${(auditReadiness.evidenceFreshness.d90 / 14) * 100}%` }}></div>
                 </div>
 
                 {/* Legend */}
                 <div className="flex items-center gap-4 mt-3 text-[10px] text-[var(--muted-foreground)]">
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--ok)]"></span> Fresh</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[#eab308]"></span> 30d</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[#f97316]"></span> 60d</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--pending)]"></span> 30d</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--degraded)]"></span> 60d</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--error)]"></span> 90d+</span>
                 </div>
               </div>

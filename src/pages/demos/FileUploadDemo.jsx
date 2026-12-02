@@ -116,7 +116,7 @@ export default function FileUploadDemo() {
         <FileUpload accept="image/*">
           <div className="flex flex-col items-center gap-3 py-4">
             <div className="h-14 w-14 rounded-full bg-[var(--accent-soft)] flex items-center justify-center">
-              <Image style={{ width: 24, height: 24, color: 'var(--accent)' }} />
+              <Image weight="bold" style={{ width: 24, height: 24, color: 'var(--accent)' }} />
             </div>
             <div className="text-center">
               <p className="text-label font-[600]">UploadSimple cover image</p>
@@ -139,7 +139,7 @@ export default function FileUploadDemo() {
             variant="compact"
           >
             <div className="flex items-center gap-3">
-              <FileText style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
+              <FileText weight="bold" style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
               <span className="text-label">Drop a PDF here or <span className="text-[var(--accent)] font-[500]">browse</span></span>
             </div>
           </FileUpload>

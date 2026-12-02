@@ -481,7 +481,7 @@ function RestApiRecipeExample() {
               {simulateError ? 'Simulating 500 Error' : 'Simulate API Error'}
             </Button>
             <Button size="sm" variant="secondary" onClick={handleRefresh} disabled={isFetching}>
-              <ArrowClockwise size={14} className={isFetching ? 'animate-spin' : ''} />
+              <ArrowClockwise size={14} weight="bold" className={isFetching ? 'animate-spin' : ''} />
               Refresh
             </Button>
           </div>
@@ -495,7 +495,7 @@ function RestApiRecipeExample() {
       {error && (
         <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--error)]/10 border border-[var(--error)]/30 flex items-center justify-between gap-3 text-body text-[var(--error)]">
           <div className="flex items-center gap-2">
-            <WarningCircle size={18} className="shrink-0" />
+            <WarningCircle size={18} weight="bold" className="shrink-0" />
             <span><strong>API Failure:</strong> {error}</span>
           </div>
           <Button size="sm" variant="outline" onClick={handleRefresh}>
@@ -687,33 +687,33 @@ function RestApiRecipeExample() {
           <span className="text-label font-semibold text-[var(--foreground)]">Pre-Flight REST Integration Checklist</span>
           <ul className="space-y-1.5 text-caption text-[var(--muted-foreground)]">
             <li className="flex items-start gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0 mt-0.5" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0 mt-0.5" />
               <span>
                 <strong>Configure modular server flags independently:</strong> Enable <code className="text-data font-mono text-[var(--accent)]">manualPagination</code> when pagination is handled by the backend, <code className="text-data font-mono text-[var(--accent)]">manualSorting</code> when sorting is handled by the backend, and <code className="text-data font-mono text-[var(--accent)]">manualFiltering</code> when search/filtering is handled by the backend. Each flag bypasses its corresponding client-side processing pass (this demo enables all three because the mock backend implements all three operations).
               </span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Configure <code className="text-data font-mono text-[var(--accent)]">searchDebounce={300}</code> on DataTable to avoid redundant network request churn while typing.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Supply <code className="text-data font-mono text-[var(--accent)]">totalCount</code> from backend response so pagination buttons calculate total pages accurately.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Map 0-indexed table page to 1-indexed API query: <code className="text-data font-mono text-[var(--accent)]">apiPage = page + 1</code>.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Reset page state to <code className="text-data font-mono text-[var(--accent)]">0</code> whenever search queries or column filters change.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Implement request cancellation via <code className="text-data font-mono text-[var(--accent)]">AbortController</code> to prevent race conditions.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle size={14} className="text-[var(--ok)] shrink-0" />
+              <CheckCircle size={14} weight="bold" className="text-[var(--ok)] shrink-0" />
               <span>Handle API errors in consumer React state with an external Alert banner and retry mechanism.</span>
             </li>
           </ul>

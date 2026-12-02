@@ -42,9 +42,9 @@ export default function CommandDemo() {
                 <CommandList>
                   <CommandEmpty>No results.</CommandEmpty>
                   <CommandGroup heading="Navigation">
-                    <CommandItem value="dashboard"><SquaresFour style={{ width: 14, height: 14 }} /> Dashboard</CommandItem>
-                    <CommandItem value="users"><Users style={{ width: 14, height: 14 }} /> Users</CommandItem>
-                    <CommandItem value="settings"><Gear style={{ width: 14, height: 14 }} /> Settings</CommandItem>
+                    <CommandItem value="dashboard"><SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Dashboard</CommandItem>
+                    <CommandItem value="users"><Users weight="bold" style={{ width: 14, height: 14 }} /> Users</CommandItem>
+                    <CommandItem value="settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings</CommandItem>
                   </CommandGroup>
                 </CommandList>
               </Command>
@@ -93,7 +93,7 @@ export default function CommandDemo() {
         description="Press ⌘K (or Ctrl+K) anywhere on this page, or click the button below."
       >
         <Button variant="outline" onClick={() => setDialogOpen(true)}>
-          <MagnifyingGlass style={{ width: 14, height: 14 }} />
+          <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
           MagnifyingGlass commands...
           <CommandShortcut>⌘K</CommandShortcut>
         </Button>
@@ -104,39 +104,39 @@ export default function CommandDemo() {
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Navigation">
               <CommandItem value="dashboard" onSelect={() => { toast({ title: 'Go to Dashboard' }); setDialogOpen(false); }}>
-                <SquaresFour style={{ width: 14, height: 14 }} /> Dashboard
+                <SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Dashboard
                 <CommandShortcut>⌘D</CommandShortcut>
               </CommandItem>
               <CommandItem value="users" onSelect={() => { toast({ title: 'Go to Users' }); setDialogOpen(false); }}>
-                <Users style={{ width: 14, height: 14 }} /> Users
+                <Users weight="bold" style={{ width: 14, height: 14 }} /> Users
                 <CommandShortcut>⌘U</CommandShortcut>
               </CommandItem>
               <CommandItem value="settings" onSelect={() => { toast({ title: 'Go to Gear' }); setDialogOpen(false); }}>
-                <Gear style={{ width: 14, height: 14 }} /> Gear
+                <Gear weight="bold" style={{ width: 14, height: 14 }} /> Gear
                 <CommandShortcut>⌘,</CommandShortcut>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Actions">
               <CommandItem value="new-document" onSelect={() => { toast({ title: 'New document created' }); setDialogOpen(false); }}>
-                <Plus style={{ width: 14, height: 14 }} /> New Document
+                <Plus weight="bold" style={{ width: 14, height: 14 }} /> New Document
                 <CommandShortcut>⌘N</CommandShortcut>
               </CommandItem>
               <CommandItem value="send-email" onSelect={() => { toast({ title: 'Email composer opened' }); setDialogOpen(false); }}>
-                <Envelope style={{ width: 14, height: 14 }} /> Send Email
+                <Envelope weight="bold" style={{ width: 14, height: 14 }} /> Send Email
               </CommandItem>
               <CommandItem value="toggle-theme" onSelect={() => { toast({ title: 'Theme toggled' }); setDialogOpen(false); }}>
-                <Moon style={{ width: 14, height: 14 }} /> Toggle Dark Mode
+                <Moon weight="bold" style={{ width: 14, height: 14 }} /> Toggle Dark Mode
                 <CommandShortcut>⌘⇧D</CommandShortcut>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Account">
               <CommandItem value="billing" onSelect={() => { toast({ title: 'Billing page' }); setDialogOpen(false); }}>
-                <CreditCard style={{ width: 14, height: 14 }} /> Billing
+                <CreditCard weight="bold" style={{ width: 14, height: 14 }} /> Billing
               </CommandItem>
               <CommandItem value="logout" onSelect={() => { toast({ title: 'Logged out' }); setDialogOpen(false); }}>
-                <SignOut style={{ width: 14, height: 14 }} /> Sign Out
+                <SignOut weight="bold" style={{ width: 14, height: 14 }} /> Sign Out
               </CommandItem>
             </CommandGroup>
           </CommandList>
@@ -156,19 +156,19 @@ export default function CommandDemo() {
                 <CommandEmpty>Nothing found.</CommandEmpty>
                 <CommandGroup heading="Pages">
                   <CommandItem value="dashboard">
-                    <SquaresFour style={{ width: 14, height: 14 }} /> Dashboard
+                    <SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Dashboard
                   </CommandItem>
                   <CommandItem value="incidents">
-                    <Shield style={{ width: 14, height: 14 }} /> Incidents
+                    <Shield weight="bold" style={{ width: 14, height: 14 }} /> Incidents
                   </CommandItem>
                   <CommandItem value="reports">
-                    <FileText style={{ width: 14, height: 14 }} /> Reports
+                    <FileText weight="bold" style={{ width: 14, height: 14 }} /> Reports
                   </CommandItem>
                   <CommandItem value="calendar">
-                    <Calendar style={{ width: 14, height: 14 }} /> Calendar
+                    <Calendar weight="bold" style={{ width: 14, height: 14 }} /> Calendar
                   </CommandItem>
                   <CommandItem value="team">
-                    <Users style={{ width: 14, height: 14 }} /> Team
+                    <Users weight="bold" style={{ width: 14, height: 14 }} /> Team
                   </CommandItem>
                 </CommandGroup>
               </CommandList>
@@ -189,13 +189,13 @@ export default function CommandDemo() {
               <CommandList>
                 <CommandEmpty>No matches.</CommandEmpty>
                 <CommandItem value="shield" keywords={['security', 'protection', 'firewall']}>
-                  <Shield style={{ width: 14, height: 14 }} /> Shield Protection
+                  <Shield weight="bold" style={{ width: 14, height: 14 }} /> Shield Protection
                 </CommandItem>
                 <CommandItem value="billing" keywords={['money', 'payment', 'invoice', 'subscription']}>
-                  <CreditCard style={{ width: 14, height: 14 }} /> Billing & Payments
+                  <CreditCard weight="bold" style={{ width: 14, height: 14 }} /> Billing & Payments
                 </CommandItem>
                 <CommandItem value="users" keywords={['team', 'people', 'members', 'staff']}>
-                  <Users style={{ width: 14, height: 14 }} /> User Management
+                  <Users weight="bold" style={{ width: 14, height: 14 }} /> User Management
                 </CommandItem>
               </CommandList>
             </Command>

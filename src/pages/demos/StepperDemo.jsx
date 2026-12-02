@@ -94,10 +94,10 @@ export default function StepperDemo() {
         description="Override default indicators with custom icons."
       >
         <Stepper activeStep={1} size="lg">
-          <Step title="Account" icon={<User style={{ width: 16, height: 16 }} />} />
-          <Step title="Billing" icon={<CreditCard style={{ width: 16, height: 16 }} />} />
-          <Step title="Shipping" icon={<Package style={{ width: 16, height: 16 }} />} />
-          <Step title="Confirm" icon={<Check style={{ width: 16, height: 16 }} />} />
+          <Step title="Account" icon={<User weight="bold" style={{ width: 16, height: 16 }} />} />
+          <Step title="Billing" icon={<CreditCard weight="bold" style={{ width: 16, height: 16 }} />} />
+          <Step title="Shipping" icon={<Package weight="bold" style={{ width: 16, height: 16 }} />} />
+          <Step title="Confirm" icon={<Check weight="bold" style={{ width: 16, height: 16 }} />} />
         </Stepper>
       </PlaygroundSection>
 

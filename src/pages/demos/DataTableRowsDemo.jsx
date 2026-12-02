@@ -247,6 +247,7 @@ const data = [
     >
       <CaretRight
         size={14}
+        weight="bold"
         className={\`text-[var(--muted-foreground)] transition-transform \${props.isExpanded ? 'rotate-90' : ''}\`}
       />
       <span className="text-[var(--muted-foreground)] text-sm">Department:</span>
@@ -274,6 +275,7 @@ function RowGroupingCustomExample() {
         >
           <CaretRight
             size={14}
+            weight="bold"
             className={`text-[var(--muted-foreground)] transition-transform ${props.isExpanded ? 'rotate-90' : ''}`}
           />
           <span className="text-[var(--muted-foreground)] text-sm">Department:</span>
@@ -484,10 +486,10 @@ function RowPinningExample() {
         showPinRowAction
         rowActions={(row) => [
           { id: 'view', label: 'View details',
-            icon: <Eye size={14} />,
+            icon: <Eye size={14} weight="bold" />,
             onClick: (r) => toast({ title: `Viewing ${r.id}` }) },
           { id: 'close', label: 'Close incident',
-            icon: <X size={14} />,
+            icon: <X size={14} weight="bold" />,
             destructive: true,
             disabled: row.status === 'closed',
             onClick: (r) => toast({ title: `Closed ${r.id}`, variant: 'destructive' }) },

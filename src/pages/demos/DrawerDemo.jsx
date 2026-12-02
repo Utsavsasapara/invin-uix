@@ -166,7 +166,7 @@ export default function DrawerDemo() {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button><Gear style={{ width: 14, height: 14 }} /> Open Structured Form</Button>
+            <Button><Gear weight="bold" style={{ width: 14, height: 14 }} /> Open Structured Form</Button>
           </DrawerTrigger>
           <DrawerContent size="md">
             <DrawerHeader>
@@ -240,7 +240,7 @@ export default function DrawerDemo() {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button variant="outline"><Gear style={{ width: 14, height: 14 }} /> Settings</Button>
+            <Button variant="outline"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings</Button>
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
@@ -283,7 +283,7 @@ export default function DrawerDemo() {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><List style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm"><List weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </DrawerTrigger>
           <DrawerContent side="left">
             <DrawerHeader>
@@ -318,7 +318,7 @@ export default function DrawerDemo() {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button variant="outline"><ShareNetwork style={{ width: 14, height: 14 }} /> Share</Button>
+            <Button variant="outline"><ShareNetwork weight="bold" style={{ width: 14, height: 14 }} /> Share</Button>
           </DrawerTrigger>
           <DrawerContent side="bottom">
             <DrawerHeader>
@@ -417,7 +417,7 @@ const handleSave = async () => {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button variant="outline" size="sm"><Funnel style={{ width: 14, height: 14 }} /> Filters</Button>
+            <Button variant="outline" size="sm"><Funnel weight="bold" style={{ width: 14, height: 14 }} /> Filters</Button>
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>

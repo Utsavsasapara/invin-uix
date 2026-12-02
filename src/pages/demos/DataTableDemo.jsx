@@ -113,7 +113,7 @@ function ToolbarExample() {
   const customToolbar = (
     <div className="flex items-center gap-2 p-2">
       <div className="relative flex-1 max-w-xs">
-        <MagnifyingGlass size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
+        <MagnifyingGlass size={14} weight="bold" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}

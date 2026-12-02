@@ -13,15 +13,15 @@ import { Trash, Warning, SignOut, CheckCircle, Info } from 'invin-uix/ui/icons';
 function AlertDialogPreview({ size, showIcon, iconVariant, actionVariant }) {
   // Map icon variant to actual icon component
   const iconMap = {
-    default: <Info />,
-    destructive: <Trash />,
-    warning: <Warning />,
-    info: <Info />,
-    success: <CheckCircle />,
-    accent: <CheckCircle />,
+    default: <Info weight="bold" />,
+    destructive: <Trash weight="bold" />,
+    warning: <Warning weight="bold" />,
+    info: <Info weight="bold" />,
+    success: <CheckCircle weight="bold" />,
+    accent: <CheckCircle weight="bold" />,
   };
   
-  const selectedIcon = iconMap[iconVariant] || <Info />;
+  const selectedIcon = iconMap[iconVariant] || <Info weight="bold" />;
   
   return (
     <AlertDialog>
@@ -199,9 +199,9 @@ export default function AlertDialogDemo() {
         <div className="flex gap-3 flex-wrap">
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="destructive"><Trash style={{ width: 14, height: 14 }} /> Delete</Button>
+              <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete</Button>
             </AlertDialogTrigger>
-            <AlertDialogContent icon={<Trash />} iconVariant="destructive">
+            <AlertDialogContent icon={<Trash weight="bold" />} iconVariant="destructive">
               <AlertDialogHeader className="text-center">
                 <AlertDialogTitle>Delete this item?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -217,9 +217,9 @@ export default function AlertDialogDemo() {
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="outline"><Warning style={{ width: 14, height: 14 }} /> Reset</Button>
+              <Button variant="outline"><Warning weight="bold" style={{ width: 14, height: 14 }} /> Reset</Button>
             </AlertDialogTrigger>
-            <AlertDialogContent icon={<Warning />} iconVariant="warning">
+            <AlertDialogContent icon={<Warning weight="bold" />} iconVariant="warning">
               <AlertDialogHeader className="text-center">
                 <AlertDialogTitle>Reset all settings?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -235,9 +235,9 @@ export default function AlertDialogDemo() {
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="outline"><Info style={{ width: 14, height: 14 }} /> Info</Button>
+              <Button variant="outline"><Info weight="bold" style={{ width: 14, height: 14 }} /> Info</Button>
             </AlertDialogTrigger>
-            <AlertDialogContent icon={<Info />} iconVariant="info">
+            <AlertDialogContent icon={<Info weight="bold" />} iconVariant="info">
               <AlertDialogHeader className="text-center">
                 <AlertDialogTitle>Session expiring</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -253,9 +253,9 @@ export default function AlertDialogDemo() {
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="outline"><CheckCircle style={{ width: 14, height: 14 }} /> Success</Button>
+              <Button variant="outline"><CheckCircle weight="bold" style={{ width: 14, height: 14 }} /> Success</Button>
             </AlertDialogTrigger>
-            <AlertDialogContent icon={<CheckCircle />} iconVariant="success">
+            <AlertDialogContent icon={<CheckCircle weight="bold" />} iconVariant="success">
               <AlertDialogHeader className="text-center">
                 <AlertDialogTitle>Publish changes?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -278,9 +278,9 @@ export default function AlertDialogDemo() {
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive"><Trash style={{ width: 14, height: 14 }} /> Delete Account</Button>
+            <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete Account</Button>
           </AlertDialogTrigger>
-          <AlertDialogContent icon={<Trash />} iconVariant="destructive">
+          <AlertDialogContent icon={<Trash weight="bold" />} iconVariant="destructive">
             <AlertDialogHeader className="text-center">
               <AlertDialogTitle>Delete your account?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -304,7 +304,7 @@ export default function AlertDialogDemo() {
           <AlertDialogTrigger asChild>
             <Button variant="outline">Discard Draft</Button>
           </AlertDialogTrigger>
-          <AlertDialogContent icon={<Warning />} iconVariant="warning">
+          <AlertDialogContent icon={<Warning weight="bold" />} iconVariant="warning">
             <AlertDialogHeader className="text-center">
               <AlertDialogTitle>Discard unsaved changes?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -326,7 +326,7 @@ export default function AlertDialogDemo() {
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost"><SignOut style={{ width: 14, height: 14 }} /> Sign out</Button>
+            <Button variant="ghost"><SignOut weight="bold" style={{ width: 14, height: 14 }} /> Sign out</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -350,9 +350,9 @@ export default function AlertDialogDemo() {
       >
         <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive"><Trash style={{ width: 14, height: 14 }} /> Delete with Loading</Button>
+            <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete with Loading</Button>
           </AlertDialogTrigger>
-          <AlertDialogContent icon={<Trash />} iconVariant="destructive">
+          <AlertDialogContent icon={<Trash weight="bold" />} iconVariant="destructive">
             <AlertDialogHeader className="text-center">
               <AlertDialogTitle>Delete this item?</AlertDialogTitle>
               <AlertDialogDescription>

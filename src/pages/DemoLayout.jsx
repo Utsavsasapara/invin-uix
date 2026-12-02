@@ -575,7 +575,7 @@ export default function DemoLayout() {
                   aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
                   aria-expanded={mobileOpen}
                 >
-                  <List style={{ width: 16, height: 16 }} />
+                  <List weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <h1 className="text-page-title font-semibold text-[var(--foreground)] tracking-[-0.01em]">{activeEntry?.label || 'Component'}</h1>
@@ -598,18 +598,18 @@ export default function DemoLayout() {
                   onClick={() => setSearchOpen(true)}
                   className="sm:hidden"
                 >
-                  <MagnifyingGlass style={{ width: 16, height: 16 }} />
+                  <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <AppSwitcher />
               <Tooltip title={dark ? "Switch to light mode" : "Switch to dark mode"}>
                 <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)}>
-                  {dark ? <Sun style={{ width: 16, height: 16 }} /> : <Moon style={{ width: 16, height: 16 }} />}
+                  {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>
               <Link to="/">
                 <Button variant="ghost" size="sm">
-                  <House style={{ width: 14, height: 14 }} /> Home
+                  <House weight="bold" style={{ width: 14, height: 14 }} /> Home
                 </Button>
               </Link>
             </div>
