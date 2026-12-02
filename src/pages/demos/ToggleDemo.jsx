@@ -52,7 +52,7 @@ export default function ToggleDemo() {
             pressed={props.pressed}
             disabled={props.disabled}
           >
-            <TextB style={{ width: 16, height: 16 }} /> Bold
+            <TextB weight="bold" style={{ width: 16, height: 16 }} /> Bold
           </Toggle>
         )}
       </InteractiveDemo>
@@ -75,14 +75,14 @@ export default function ToggleDemo() {
       <PlaygroundSection
         title="Basic (icon)"
         description="Click or press Space to toggle. Active state shows accent-soft background + accent colour."
-        code={`<Toggle defaultPressed><TextB style={{ width: 16, height: 16 }} /></Toggle>
-<Toggle><TextItalic style={{ width: 16, height: 16 }} /></Toggle>
-<Toggle><TextUnderline style={{ width: 16, height: 16 }} /></Toggle>`}
+        code={`<Toggle defaultPressed><TextB weight="bold" style={{ width: 16, height: 16 }} /></Toggle>
+<Toggle><TextItalic weight="bold" style={{ width: 16, height: 16 }} /></Toggle>
+<Toggle><TextUnderline weight="bold" style={{ width: 16, height: 16 }} /></Toggle>`}
       >
         <div className="flex items-center gap-2">
-          <Toggle defaultPressed aria-label="TextB"><TextB style={{ width: 16, height: 16 }} /></Toggle>
-          <Toggle aria-label="TextItalic"><TextItalic style={{ width: 16, height: 16 }} /></Toggle>
-          <Toggle aria-label="TextUnderline"><TextUnderline style={{ width: 16, height: 16 }} /></Toggle>
+          <Toggle defaultPressed aria-label="TextB"><TextB weight="bold" style={{ width: 16, height: 16 }} /></Toggle>
+          <Toggle aria-label="TextItalic"><TextItalic weight="bold" style={{ width: 16, height: 16 }} /></Toggle>
+          <Toggle aria-label="TextUnderline"><TextUnderline weight="bold" style={{ width: 16, height: 16 }} /></Toggle>
         </div>
       </PlaygroundSection>
 
@@ -122,24 +122,24 @@ export default function ToggleDemo() {
         code={`const [bold, setBold] = useState(true);
 
 <Toggle pressed={bold} onPressedChange={setBold} variant="outline">
-  <TextB /> TextB: {bold ? 'ON' : 'OFF'}
+  <TextB weight="bold" /> TextB: {bold ? 'ON' : 'OFF'}
 </Toggle>`}
       >
         <Toggle pressed={bold} onPressedChange={setBold} variant="outline">
-          <TextB style={{ width: 14, height: 14 }} /> TextB: <strong>{bold ? 'ON' : 'OFF'}</strong>
+          <TextB weight="bold" style={{ width: 14, height: 14 }} /> TextB: <strong>{bold ? 'ON' : 'OFF'}</strong>
         </Toggle>
       </PlaygroundSection>
 
       <PlaygroundSection
         title="Icon + text"
         description="Icons alongside labels."
-        code={`<Toggle variant="outline" defaultPressed><TextB /> TextB</Toggle>
-<Toggle variant="outline"><TextItalic /> TextItalic</Toggle>`}
+        code={`<Toggle variant="outline" defaultPressed><TextB weight="bold" /> TextB</Toggle>
+<Toggle variant="outline"><TextItalic weight="bold" /> TextItalic</Toggle>`}
       >
         <div className="flex items-center gap-2">
-          <Toggle variant="outline" defaultPressed><TextB style={{ width: 14, height: 14 }} /> TextB</Toggle>
-          <Toggle variant="outline"><TextItalic style={{ width: 14, height: 14 }} /> TextItalic</Toggle>
-          <Toggle variant="outline"><TextUnderline style={{ width: 14, height: 14 }} /> TextUnderline</Toggle>
+          <Toggle variant="outline" defaultPressed><TextB weight="bold" style={{ width: 14, height: 14 }} /> TextB</Toggle>
+          <Toggle variant="outline"><TextItalic weight="bold" style={{ width: 14, height: 14 }} /> TextItalic</Toggle>
+          <Toggle variant="outline"><TextUnderline weight="bold" style={{ width: 14, height: 14 }} /> TextUnderline</Toggle>
         </div>
       </PlaygroundSection>
 
@@ -179,15 +179,15 @@ export default function ToggleDemo() {
         title="Single selection"
         description="Only one item active at a time. Like radio buttons."
         code={`<ToggleGroup type="single" defaultValue="center" variant="outline">
-  <ToggleGroupItem value="left"><TextAlignLeft /></ToggleGroupItem>
-  <ToggleGroupItem value="center"><TextAlignCenter /></ToggleGroupItem>
-  <ToggleGroupItem value="right"><TextAlignRight /></ToggleGroupItem>
+  <ToggleGroupItem value="left"><TextAlignLeft weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="center"><TextAlignCenter weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="right"><TextAlignRight weight="bold" /></ToggleGroupItem>
 </ToggleGroup>`}
       >
         <ToggleGroup type="single" defaultValue="center" variant="outline" size="sm">
-          <ToggleGroupItem value="left" aria-label="Left"><TextAlignLeft style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-          <ToggleGroupItem value="center" aria-label="Center"><TextAlignCenter style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="Right"><TextAlignRight style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="left" aria-label="Left"><TextAlignLeft weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="center" aria-label="Center"><TextAlignCenter weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="right" aria-label="Right"><TextAlignRight weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
         </ToggleGroup>
       </PlaygroundSection>
 
@@ -195,15 +195,15 @@ export default function ToggleDemo() {
         title="Multiple selection"
         description="Multiple items active at once. Like checkboxes."
         code={`<ToggleGroup type="multiple" defaultValue={["bold"]} variant="outline">
-  <ToggleGroupItem value="bold"><TextB /></ToggleGroupItem>
-  <ToggleGroupItem value="italic"><TextItalic /></ToggleGroupItem>
-  <ToggleGroupItem value="underline"><TextUnderline /></ToggleGroupItem>
+  <ToggleGroupItem value="bold"><TextB weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="italic"><TextItalic weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="underline"><TextUnderline weight="bold" /></ToggleGroupItem>
 </ToggleGroup>`}
       >
         <ToggleGroup type="multiple" defaultValue={["bold"]} variant="outline" size="sm">
-          <ToggleGroupItem value="bold" aria-label="TextB"><TextB style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="TextItalic"><TextItalic style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="TextUnderline"><TextUnderline style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="bold" aria-label="TextB"><TextB weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="TextItalic"><TextItalic weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="TextUnderline"><TextUnderline weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
         </ToggleGroup>
       </PlaygroundSection>
 
@@ -218,28 +218,28 @@ export default function ToggleDemo() {
         title="Formatting toolbar"
         description="Combines single and multiple groups."
         code={`<ToggleGroup type="multiple" defaultValue={["bold"]} variant="outline" size="sm">
-  <ToggleGroupItem value="bold"><TextB /></ToggleGroupItem>
-  <ToggleGroupItem value="italic"><TextItalic /></ToggleGroupItem>
-  <ToggleGroupItem value="underline"><TextUnderline /></ToggleGroupItem>
+  <ToggleGroupItem value="bold"><TextB weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="italic"><TextItalic weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="underline"><TextUnderline weight="bold" /></ToggleGroupItem>
 </ToggleGroup>
 <Separator orientation="vertical" />
 <ToggleGroup type="single" defaultValue="left" variant="outline" size="sm">
-  <ToggleGroupItem value="left"><TextAlignLeft /></ToggleGroupItem>
-  <ToggleGroupItem value="center"><TextAlignCenter /></ToggleGroupItem>
-  <ToggleGroupItem value="right"><TextAlignRight /></ToggleGroupItem>
+  <ToggleGroupItem value="left"><TextAlignLeft weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="center"><TextAlignCenter weight="bold" /></ToggleGroupItem>
+  <ToggleGroupItem value="right"><TextAlignRight weight="bold" /></ToggleGroupItem>
 </ToggleGroup>`}
       >
         <div className="flex items-center gap-1 p-1.5 border border-[var(--border)] rounded-[8px] w-fit">
           <ToggleGroup type="multiple" defaultValue={["bold"]} size="sm">
-            <ToggleGroupItem value="bold" aria-label="TextB"><TextB style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-            <ToggleGroupItem value="italic" aria-label="TextItalic"><TextItalic style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-            <ToggleGroupItem value="underline" aria-label="TextUnderline"><TextUnderline style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="bold" aria-label="TextB"><TextB weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="italic" aria-label="TextItalic"><TextItalic weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="underline" aria-label="TextUnderline"><TextUnderline weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
           </ToggleGroup>
           <Separator orientation="vertical" className="mx-1" />
           <ToggleGroup type="single" defaultValue="left" size="sm">
-            <ToggleGroupItem value="left" aria-label="Left"><TextAlignLeft style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-            <ToggleGroupItem value="center" aria-label="Center"><TextAlignCenter style={{ width: 14, height: 14 }} /></ToggleGroupItem>
-            <ToggleGroupItem value="right" aria-label="Right"><TextAlignRight style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="left" aria-label="Left"><TextAlignLeft weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="center" aria-label="Center"><TextAlignCenter weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
+            <ToggleGroupItem value="right" aria-label="Right"><TextAlignRight weight="bold" style={{ width: 14, height: 14 }} /></ToggleGroupItem>
           </ToggleGroup>
         </div>
       </PlaygroundSection>
@@ -248,13 +248,13 @@ export default function ToggleDemo() {
         title="View mode switcher"
         description="Switch between grid and list views."
         code={`<ToggleGroup type="single" defaultValue="grid" variant="outline" size="sm">
-  <ToggleGroupItem value="grid"><SquaresFour /> Grid</ToggleGroupItem>
-  <ToggleGroupItem value="list"><List /> List</ToggleGroupItem>
+  <ToggleGroupItem value="grid"><SquaresFour weight="bold" /> Grid</ToggleGroupItem>
+  <ToggleGroupItem value="list"><List weight="bold" /> List</ToggleGroupItem>
 </ToggleGroup>`}
       >
         <ToggleGroup type="single" defaultValue="grid" variant="outline" size="sm">
-          <ToggleGroupItem value="grid"><SquaresFour style={{ width: 14, height: 14 }} /> Grid</ToggleGroupItem>
-          <ToggleGroupItem value="list"><List style={{ width: 14, height: 14 }} /> List</ToggleGroupItem>
+          <ToggleGroupItem value="grid"><SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Grid</ToggleGroupItem>
+          <ToggleGroupItem value="list"><List weight="bold" style={{ width: 14, height: 14 }} /> List</ToggleGroupItem>
         </ToggleGroup>
       </PlaygroundSection>
 

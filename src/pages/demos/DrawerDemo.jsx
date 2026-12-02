@@ -271,7 +271,7 @@ export default function DrawerDemo() {
         description="Slides from left. Common for mobile navigation and sidebars."
         code={`<Drawer>
   <DrawerTrigger asChild>
-    <Button variant="ghost" size="icon"><List /></Button>
+    <Button variant="ghost" size="icon"><List weight="bold" /></Button>
   </DrawerTrigger>
   <DrawerContent side="left">
     <DrawerHeader>
@@ -403,7 +403,7 @@ const handleSave = async () => {
         description="Right-side filter panel for data tables."
         code={`<Drawer>
   <DrawerTrigger asChild>
-    <Button variant="outline" size="sm"><Funnel /> Filters</Button>
+    <Button variant="outline" size="sm"><Funnel weight="bold" /> Filters</Button>
   </DrawerTrigger>
   <DrawerContent>
     <DrawerHeader><DrawerTitle>Filters</DrawerTitle></DrawerHeader>

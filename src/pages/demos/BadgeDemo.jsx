@@ -69,8 +69,8 @@ export default function BadgeDemo() {
           <Badge 
             variant={props.variant} 
             size={props.size}
-            iconLeft={props.showLeftIcon ? <Star style={{ width: 12, height: 12 }} /> : undefined}
-            iconRight={props.showRightIcon ? <ArrowRight style={{ width: 12, height: 12 }} /> : undefined}
+            iconLeft={props.showLeftIcon ? <Star weight="bold" style={{ width: 12, height: 12 }} /> : undefined}
+            iconRight={props.showRightIcon ? <ArrowRight weight="bold" style={{ width: 12, height: 12 }} /> : undefined}
             removable={props.removable}
             onRemove={() => alert('Remove clicked!')}
             pulse={props.pulse}
@@ -156,18 +156,18 @@ export default function BadgeDemo() {
       <PlaygroundSection
         title="With Icons"
         description="Add icons to the left, right, or both sides of the badge."
-        code={`<Badge iconLeft={<Star />}>Featured</Badge>
-<Badge iconRight={<ArrowRight />}>Next</Badge>
-<Badge iconLeft={<Check />} iconRight={<ArrowRight />} variant="success">
+        code={`<Badge iconLeft={<Star weight="bold" />}>Featured</Badge>
+<Badge iconRight={<ArrowRight weight="bold" />}>Next</Badge>
+<Badge iconLeft={<Check weight="bold" />} iconRight={<ArrowRight weight="bold" />} variant="success">
   Completed
 </Badge>`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Badge iconLeft={<Star style={{ width: 12, height: 12 }} />}>Featured</Badge>
-          <Badge iconRight={<ArrowRight style={{ width: 12, height: 12 }} />} variant="secondary">Next</Badge>
-          <Badge iconLeft={<Check style={{ width: 12, height: 12 }} />} variant="success">Verified</Badge>
-          <Badge iconLeft={<Shield style={{ width: 12, height: 12 }} />} variant="info">Secure</Badge>
-          <Badge iconLeft={<Lightning style={{ width: 12, height: 12 }} />} iconRight={<ArrowRight style={{ width: 12, height: 12 }} />} variant="warning">
+          <Badge iconLeft={<Star weight="bold" style={{ width: 12, height: 12 }} />}>Featured</Badge>
+          <Badge iconRight={<ArrowRight weight="bold" style={{ width: 12, height: 12 }} />} variant="secondary">Next</Badge>
+          <Badge iconLeft={<Check weight="bold" style={{ width: 12, height: 12 }} />} variant="success">Verified</Badge>
+          <Badge iconLeft={<Shield weight="bold" style={{ width: 12, height: 12 }} />} variant="info">Secure</Badge>
+          <Badge iconLeft={<Lightning weight="bold" style={{ width: 12, height: 12 }} />} iconRight={<ArrowRight weight="bold" style={{ width: 12, height: 12 }} />} variant="warning">
             Upgrade
           </Badge>
         </div>
@@ -195,7 +195,7 @@ export default function BadgeDemo() {
               <Badge 
                 key={tag} 
                 variant="secondary"
-                iconLeft={<Tag style={{ width: 12, height: 12 }} />}
+                iconLeft={<Tag weight="bold" style={{ width: 12, height: 12 }} />}
                 removable 
                 onRemove={() => removeTag(tag)}
               >
@@ -224,7 +224,7 @@ export default function BadgeDemo() {
           <Badge variant="success" pulse>Live</Badge>
           <Badge variant="destructive" pulse>Alert</Badge>
           <Badge variant="info" pulse>New</Badge>
-          <Badge variant="warning" pulse iconLeft={<Lightning style={{ width: 12, height: 12 }} />}>
+          <Badge variant="warning" pulse iconLeft={<Lightning weight="bold" style={{ width: 12, height: 12 }} />}>
             Urgent
           </Badge>
         </div>
@@ -257,7 +257,7 @@ export default function BadgeDemo() {
         title="Notification Count"
         description="NotificationBadge wraps any element (button, avatar, icon) to show a count bubble in the top-right corner."
         code={`<NotificationBadge count={5}>
-  <Button size="icon" variant="outline"><Bell /></Button>
+  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
 </NotificationBadge>
 
 // Overflow (shows "99+")
@@ -267,21 +267,21 @@ export default function BadgeDemo() {
 
 // With pulse animation
 <NotificationBadge count={3} pulse>
-  <Button size="icon" variant="outline"><Bell /></Button>
+  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
 </NotificationBadge>`}
       >
         <div className="flex flex-wrap items-center gap-5">
           <NotificationBadge count={5}>
-            <Button size="icon" variant="outline" aria-label="Notifications"><Bell style={{ width: 16, height: 16 }} /></Button>
+            <Button size="icon" variant="outline" aria-label="Notifications"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
           <NotificationBadge count={12}>
-            <Button size="icon" variant="outline" aria-label="Messages"><Envelope style={{ width: 16, height: 16 }} /></Button>
+            <Button size="icon" variant="outline" aria-label="Messages"><Envelope weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
           <NotificationBadge count={120} overflowCount={99}>
             <Avatar size="md"><AvatarImage src="https://i.pravatar.cc/100?u=badge3" /><AvatarFallback>U</AvatarFallback></Avatar>
           </NotificationBadge>
           <NotificationBadge count={3} pulse>
-            <Button size="icon" variant="outline" aria-label="Alerts"><Bell style={{ width: 16, height: 16 }} /></Button>
+            <Button size="icon" variant="outline" aria-label="Alerts"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
         </div>
       </PlaygroundSection>
@@ -293,7 +293,7 @@ export default function BadgeDemo() {
         title="Dot Mode"
         description="Minimal dot indicator without a number. Shows a 7px circle in the top-right corner. Supports pulse."
         code={`<NotificationBadge dot>
-  <Button size="icon" variant="outline"><Bell /></Button>
+  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
 </NotificationBadge>
 
 // With pulse
@@ -308,7 +308,7 @@ export default function BadgeDemo() {
       >
         <div className="flex flex-wrap items-center gap-5">
           <NotificationBadge dot>
-            <Button size="icon" variant="outline" aria-label="Notifications"><Bell style={{ width: 16, height: 16 }} /></Button>
+            <Button size="icon" variant="outline" aria-label="Notifications"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
           <NotificationBadge dot pulse>
             <Avatar size="sm"><AvatarImage src="https://i.pravatar.cc/100?u=dot1" /><AvatarFallback>U</AvatarFallback></Avatar>
@@ -596,7 +596,7 @@ services.map(s => <StatusBadge status={s.status} />)`}
                   <div className="flex items-center gap-3 ml-4">
                     <StatusBadge status={r.status} />
                     <Button size="icon-sm" variant="ghost" aria-label="Settings">
-                      <Gear style={{ width: 14, height: 14 }} />
+                      <Gear weight="bold" style={{ width: 14, height: 14 }} />
                     </Button>
                   </div>
                 </div>
@@ -618,17 +618,17 @@ services.map(s => <StatusBadge status={s.status} />)`}
         title="Notification header"
         description="Topbar notification bell with unread count and pulse for urgency."
         code={`<NotificationBadge count={3} size="sm" pulse>
-  <Button variant="ghost" size="icon-sm"><Bell /></Button>
+  <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
 </NotificationBadge>`}
       >
         <div className="flex items-center gap-1 p-1 rounded-[8px] border border-[var(--border)] w-fit">
           <NotificationBadge count={3} size="sm" pulse>
-            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
           <NotificationBadge count={7} size="sm" color="var(--accent)">
-            <Button variant="ghost" size="icon-sm" aria-label="Messages"><Envelope style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Messages"><Envelope weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </NotificationBadge>
-          <Button variant="ghost" size="icon-sm" aria-label="User"><User style={{ width: 16, height: 16 }} /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="User"><User weight="bold" style={{ width: 16, height: 16 }} /></Button>
         </div>
       </PlaygroundSection>
 
@@ -690,15 +690,15 @@ services.map(s => <StatusBadge status={s.status} />)`}
       <PlaygroundSection
         title="Tag labels with icons"
         description="Categorize content with badge labels and icons."
-        code={`<Badge variant="info" size="sm" iconLeft={<Shield />}>Security</Badge>
-<Badge variant="success" size="sm" iconLeft={<Check />}>Resolved</Badge>
+        code={`<Badge variant="info" size="sm" iconLeft={<Shield weight="bold" />}>Security</Badge>
+<Badge variant="success" size="sm" iconLeft={<Check weight="bold" />}>Resolved</Badge>
 <Badge variant="outline" size="sm">v2.1</Badge>`}
       >
         <Card hover>
           <CardContent className="py-4">
             <div className="flex items-center gap-2 mb-2">
-              <Badge variant="info" size="sm" iconLeft={<Shield style={{ width: 10, height: 10 }} />}>Security</Badge>
-              <Badge variant="success" size="sm" iconLeft={<Check style={{ width: 10, height: 10 }} />}>Resolved</Badge>
+              <Badge variant="info" size="sm" iconLeft={<Shield weight="bold" style={{ width: 10, height: 10 }} />}>Security</Badge>
+              <Badge variant="success" size="sm" iconLeft={<Check weight="bold" style={{ width: 10, height: 10 }} />}>Resolved</Badge>
               <Badge variant="outline" size="sm">v2.1</Badge>
             </div>
             <p className="text-[var(--foreground)] font-[600]">Fix authentication bypass vulnerability</p>
@@ -710,7 +710,7 @@ services.map(s => <StatusBadge status={s.status} />)`}
       <PlaygroundSection
         title="Feature flags / permissions"
         description="Combine variants and icons to show feature status and access level."
-        code={`<Badge variant="success" size="sm" iconLeft={<Check />}>Enabled</Badge>
+        code={`<Badge variant="success" size="sm" iconLeft={<Check weight="bold" />}>Enabled</Badge>
 <Badge variant="warning" size="sm" pulse>Beta</Badge>
 <Badge variant="info" size="sm">Preview</Badge>`}
       >
@@ -724,13 +724,13 @@ services.map(s => <StatusBadge status={s.status} />)`}
                 { icon: Clock, label: 'Scheduled Reports', badge: 'secondary', text: 'Disabled' },
               ].map(f => (
                 <div key={f.label} className="flex items-center gap-2">
-                  <f.icon style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                  <f.icon weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
                   <span className="text-[var(--foreground)] flex-1">{f.label}</span>
                   <Badge 
                     variant={f.badge} 
                     size="sm" 
                     pulse={f.pulse}
-                    iconLeft={f.iconBadge ? <f.iconBadge style={{ width: 10, height: 10 }} /> : undefined}
+                    iconLeft={f.iconBadge ? <f.iconBadge weight="bold" style={{ width: 10, height: 10 }} /> : undefined}
                   >
                     {f.text}
                   </Badge>

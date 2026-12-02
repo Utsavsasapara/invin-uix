@@ -16,32 +16,32 @@ const paletteCategories = [
   {
     label: 'CONTROL FLOW',
     nodes: [
-      { id: 'trigger', label: 'Trigger', icon: <Play style={{ width: 14, height: 14 }} />, color: 'var(--error)' },
-      { id: 'webhook', label: 'LinkSimple', icon: <LinkSimple style={{ width: 14, height: 14 }} /> },
-      { id: 'schedule', label: 'Schedule', icon: <Clock style={{ width: 14, height: 14 }} /> },
-      { id: 'condition', label: 'Condition', icon: <GitBranch style={{ width: 14, height: 14 }} /> },
-      { id: 'switch', label: 'Switch', icon: <ArrowsSplit style={{ width: 14, height: 14 }} /> },
-      { id: 'loop', label: 'Loop', icon: <Repeat style={{ width: 14, height: 14 }} /> },
-      { id: 'delay', label: 'Delay', icon: <Timer style={{ width: 14, height: 14 }} /> },
+      { id: 'trigger', label: 'Trigger', icon: <Play weight="bold" style={{ width: 14, height: 14 }} />, color: 'var(--error)' },
+      { id: 'webhook', label: 'Webhook', icon: <LinkSimple weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'schedule', label: 'Schedule', icon: <Clock weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'condition', label: 'Condition', icon: <GitBranch weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'switch', label: 'Switch', icon: <ArrowsSplit weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'loop', label: 'Loop', icon: <Repeat weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'delay', label: 'Delay', icon: <Timer weight="bold" style={{ width: 14, height: 14 }} /> },
     ],
   },
   {
     label: 'DATA',
     nodes: [
-      { id: 'transform', label: 'Transform', icon: <Database style={{ width: 14, height: 14 }} /> },
-      { id: 'filter', label: 'Funnel', icon: <FilterIcon style={{ width: 14, height: 14 }} /> },
-      { id: 'merge', label: 'Merge', icon: <GitMerge style={{ width: 14, height: 14 }} /> },
-      { id: 'split', label: 'ArrowsSplit', icon: <Scissors style={{ width: 14, height: 14 }} /> },
-      { id: 'set-var', label: 'Set Function', icon: <Function style={{ width: 14, height: 14 }} /> },
+      { id: 'transform', label: 'Transform', icon: <Database weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'filter', label: 'Filter', icon: <FilterIcon weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'merge', label: 'Merge', icon: <GitMerge weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'split', label: 'Split', icon: <Scissors weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'set-var', label: 'Set Function', icon: <Function weight="bold" style={{ width: 14, height: 14 }} /> },
     ],
   },
   {
     label: 'ACTIONS',
     nodes: [
-      { id: 'http', label: 'HTTP Request', icon: <Globe style={{ width: 14, height: 14 }} /> },
-      { id: 'email', label: 'Send Email', icon: <Envelope style={{ width: 14, height: 14 }} /> },
-      { id: 'notify', label: 'Notify', icon: <Bell style={{ width: 14, height: 14 }} /> },
-      { id: 'integration', label: 'Integration', icon: <Shield style={{ width: 14, height: 14 }} /> },
+      { id: 'http', label: 'HTTP Request', icon: <Globe weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'email', label: 'Send Email', icon: <Envelope weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'notify', label: 'Notify', icon: <Bell weight="bold" style={{ width: 14, height: 14 }} /> },
+      { id: 'integration', label: 'Integration', icon: <Shield weight="bold" style={{ width: 14, height: 14 }} /> },
     ],
   },
 ];
@@ -110,9 +110,9 @@ export default function SoarWorkflowBuilder() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm"><Check style={{ width: 13, height: 13 }} /> Validate</Button>
-          <Button variant="outline" size="sm"><Play style={{ width: 13, height: 13 }} /> Test Run</Button>
-          <Button size="sm"><FloppyDisk style={{ width: 13, height: 13 }} /> FloppyDisk Workflow</Button>
+          <Button variant="outline" size="sm"><Check weight="bold" style={{ width: 13, height: 13 }} /> Validate</Button>
+          <Button variant="outline" size="sm"><Play weight="bold" style={{ width: 13, height: 13 }} /> Test Run</Button>
+          <Button size="sm"><FloppyDisk weight="bold" style={{ width: 13, height: 13 }} /> Save Workflow</Button>
         </div>
       </div>
 
@@ -123,8 +123,8 @@ export default function SoarWorkflowBuilder() {
         <div className="w-[240px] border-r border-[var(--border)] bg-[var(--background)] overflow-y-auto shrink-0">
           <div className="p-3">
             <div className="relative">
-              <MagnifyingGlass style={{ width: 13, height: 13, position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted-foreground-faint)', pointerEvents: 'none' }} />
-              <Input placeholder="MagnifyingGlass nodes..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-8 h-8 text-[12px]" />
+              <MagnifyingGlass weight="bold" style={{ width: 13, height: 13, position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted-foreground-faint)', pointerEvents: 'none' }} />
+              <Input placeholder="Search nodes..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-8 h-8 text-[12px]" />
             </div>
           </div>
           <div className="px-2 pb-4 space-y-4">

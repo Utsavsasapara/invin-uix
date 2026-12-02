@@ -15,7 +15,7 @@ import { SquaresFour, Check } from 'invin-uix/ui/icons';
 export const ACCENTS = [
   { key: 'xdr',        label: 'ISOC Core',      desc: 'XDR · blue',       color: '#2769FC' },
   { key: 'xdrplus',    label: 'ISOC Extension',  desc: 'XDR+ · purple',    color: '#8A3FFC' },
-  { key: 'oxdr',       label: 'UEMP',            desc: 'OXDR · red',       color: '#DD3731' },
+  { key: 'oxdr',       label: 'UEMP',            desc: 'OXDR · red',       color: '#B7423D' },
   { key: 'gsos',       label: 'GRC',             desc: 'GSOS · magenta',   color: '#D02670' },
   { key: 'pulse',      label: 'CPS Pulse',       desc: 'Pulse · orange',   color: '#FF832B' },
   { key: 'regimentAI', label: 'RegimentAI',      desc: 'AI · green',       color: '#0CB04A' },
@@ -69,7 +69,7 @@ export function AppSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" aria-label="Switch product accent">
-          <SquaresFour style={{ width: 14, height: 14 }} />
+          <SquaresFour weight="bold" style={{ width: 14, height: 14 }} />
           <span className="hidden sm:inline">{current.label}</span>
           <span
             className="h-3 w-3 rounded-full border border-[var(--border)]"
@@ -94,7 +94,7 @@ export function AppSwitcher() {
               <span className="block text-label text-[var(--foreground)]">{a.label}</span>
               <span className="block text-caption text-[var(--muted-foreground-faint)]">{a.desc}</span>
             </span>
-            {accent === a.key && <Check style={{ width: 14, height: 14, color: 'var(--accent)' }} />}
+            {accent === a.key && <Check weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

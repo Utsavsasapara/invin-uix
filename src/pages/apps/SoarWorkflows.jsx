@@ -125,12 +125,12 @@ function WorkflowCard({ workflow }) {
         <div className="flex items-center gap-0.5 shrink-0">
           <Tooltip title="Favorite">
             <Button variant="ghost" size="icon-sm">
-              <Star style={{ width: 14, height: 14 }} />
+              <Star weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </Tooltip>
           <Tooltip title="More actions">
             <Button variant="ghost" size="icon-sm">
-              <DotsThreeVertical style={{ width: 14, height: 14 }} />
+              <DotsThreeVertical weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </Tooltip>
         </div>
@@ -144,13 +144,13 @@ function WorkflowCard({ workflow }) {
       {/* Metadata labels */}
       <div className="flex items-center gap-4 mb-0">
         <Label className="flex-1 flex items-center gap-1 text-[var(--muted-foreground-faint)] uppercase tracking-[0.03em]">
-          <User style={{ width: 10, height: 10 }} /> Created by
+          <User weight="bold" style={{ width: 10, height: 10 }} /> Created by
         </Label>
         <Label className="flex-1 flex items-center gap-1 text-[var(--muted-foreground-faint)] uppercase tracking-[0.03em]">
-          <Calendar style={{ width: 10, height: 10 }} /> Date Created
+          <Calendar weight="bold" style={{ width: 10, height: 10 }} /> Date Created
         </Label>
         <Label className="flex-1 flex items-center gap-1 text-[var(--muted-foreground-faint)] uppercase tracking-[0.03em]">
-          <Clock style={{ width: 10, height: 10 }} /> Last Run
+          <Clock weight="bold" style={{ width: 10, height: 10 }} /> Last Run
         </Label>
       </div>
 
@@ -164,21 +164,21 @@ function WorkflowCard({ workflow }) {
       {/* Actions row */}
       <div className="flex items-center gap-1.5">
         <Button size="sm">
-          <Play style={{ width: 12, height: 12 }} /> Run
+          <Play weight="bold" style={{ width: 12, height: 12 }} /> Run
         </Button>
         <Tooltip title="Edit">
           <Button variant="outline" size="icon-sm">
-            <PencilSimple style={{ width: 13, height: 13 }} />
+            <PencilSimple weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
         <Tooltip title="Clone">
           <Button variant="outline" size="icon-sm">
-            <Copy style={{ width: 13, height: 13 }} />
+            <Copy weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
         <Tooltip title="Delete">
           <Button variant="destructive" size="icon-sm" className="text-[var(--error)] hover:text-[var(--error)]">
-            <Trash style={{ width: 13, height: 13 }} />
+            <Trash weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
       </div>
@@ -237,7 +237,7 @@ function ExecutionHistory() {
               <TableCell className="text-[12px] font-mono text-[var(--muted-foreground)]">{row.startedAt}</TableCell>
               <TableCell className="text-[12px] font-mono text-[var(--muted-foreground)]">
                 <span className="flex items-center gap-1">
-                  <Clock style={{ width: 11, height: 11 }} /> {row.duration}
+                  <Clock weight="bold" style={{ width: 11, height: 11 }} /> {row.duration}
                 </span>
               </TableCell>
               <TableCell>
@@ -255,7 +255,7 @@ function ExecutionHistory() {
               <TableCell>
                 <Tooltip title="View details">
                   <Button variant="ghost" size="icon-sm">
-                    <Eye style={{ width: 14, height: 14 }} />
+                    <Eye weight="bold" style={{ width: 14, height: 14 }} />
                   </Button>
                 </Tooltip>
               </TableCell>
@@ -296,22 +296,22 @@ export default function SoarWorkflows() {
           {activeTab === 'execution-history' ? (
             <>
               <Button variant="outline" size="sm">
-                <Funnel style={{ width: 13, height: 13 }} /> Filters
+                <Funnel weight="bold" style={{ width: 13, height: 13 }} /> Filters
               </Button>
               <Button variant="outline" size="sm">
-                <ArrowsClockwise style={{ width: 13, height: 13 }} /> Refresh
+                <ArrowsClockwise weight="bold" style={{ width: 13, height: 13 }} /> Refresh
               </Button>
             </>
           ) : (
             <>
               <Button variant="outline">
-                <DownloadSimple style={{ width: 13, height: 13 }} /> Export
+                <DownloadSimple weight="bold" style={{ width: 13, height: 13 }} /> Export
               </Button>
               <Button variant="outline">
-                <UploadSimple style={{ width: 13, height: 13 }} /> Import
+                <UploadSimple weight="bold" style={{ width: 13, height: 13 }} /> Import
               </Button>
               <Button>
-                <Plus style={{ width: 13, height: 13 }} /> Create Workflow
+                <Plus weight="bold" style={{ width: 13, height: 13 }} /> Create Workflow
               </Button>
             </>
           )}
@@ -331,14 +331,15 @@ export default function SoarWorkflows() {
         <ExecutionHistory />
       ) : (
       <>
-      {/* ─── MagnifyingGlass + Funnel Bar ──────────────────────────── */}
+      {/* ─── Search + Filter Bar ──────────────────────────── */}
       <div id="workflow-stats" className="flex items-center justify-between gap-4">
         <div className="relative flex-1 max-w-[400px]">
           <MagnifyingGlass
+            weight="bold"
             style={{ width: 14, height: 14, position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted-foreground-faint)', pointerEvents: 'none' }}
           />
           <Input
-            placeholder="MagnifyingGlass... #tag to filter"
+            placeholder="Search... #tag to filter"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9"
@@ -346,7 +347,7 @@ export default function SoarWorkflows() {
         </div>
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm">
-            <Star style={{ width: 13, height: 13 }} /> Favorites
+            <Star weight="bold" style={{ width: 13, height: 13 }} /> Favorites
           </Button>
           <Badge variant="outline">
             Showing {filteredWorkflows.length} workflows out of {workflows.length}

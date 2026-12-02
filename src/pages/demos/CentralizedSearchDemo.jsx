@@ -22,9 +22,9 @@ import {
 
 // Recent items (shown separately at top)
 const sampleRecentItems = [
-  { id: 'recent-1', title: 'Security Dashboard', icon: <Shield style={{ width: 16, height: 16 }} />, description: 'Last visited 2 hours ago' },
-  { id: 'recent-2', title: 'User Management', icon: <Users style={{ width: 16, height: 16 }} />, description: 'Last visited yesterday' },
-  { id: 'recent-3', title: 'System Settings', icon: <Gear style={{ width: 16, height: 16 }} />, description: 'Last visited 3 days ago' },
+  { id: 'recent-1', title: 'Security Dashboard', icon: <Shield weight="bold" style={{ width: 16, height: 16 }} />, description: 'Last visited 2 hours ago' },
+  { id: 'recent-2', title: 'User Management', icon: <Users weight="bold" style={{ width: 16, height: 16 }} />, description: 'Last visited yesterday' },
+  { id: 'recent-3', title: 'System Settings', icon: <Gear weight="bold" style={{ width: 16, height: 16 }} />, description: 'Last visited 3 days ago' },
 ];
 
 // Tags for tag mode
@@ -44,31 +44,31 @@ const sampleGroups = [
   {
     id: 'pages',
     heading: 'Pages',
-    icon: <Folder style={{ width: 16, height: 16 }} />,
+    icon: <Folder weight="bold" style={{ width: 16, height: 16 }} />,
     priority: 1,
     items: [
-      { id: 'page-1', title: 'Dashboard', icon: <House style={{ width: 16, height: 16 }} />, description: 'Main overview', keywords: ['home', 'main'] },
-      { id: 'page-2', title: 'Analytics', icon: <ChartBar style={{ width: 16, height: 16 }} />, description: 'View reports', keywords: ['stats', 'metrics'] },
-      { id: 'page-3', title: 'Users', icon: <Users style={{ width: 16, height: 16 }} />, description: 'User management', keywords: ['team', 'people'] },
-      { id: 'page-4', title: 'Settings', icon: <Gear style={{ width: 16, height: 16 }} />, description: 'System settings', keywords: ['config', 'preferences'] },
-      { id: 'page-5', title: 'Security', icon: <Shield style={{ width: 16, height: 16 }} />, description: 'Security center', keywords: ['protection', 'firewall'] },
-      { id: 'page-6', title: 'Reports', icon: <FileText style={{ width: 16, height: 16 }} />, description: 'Generate reports', keywords: ['export', 'documents'] },
-      { id: 'page-7', title: 'Calendar', icon: <Calendar style={{ width: 16, height: 16 }} />, description: 'Event calendar', keywords: ['schedule', 'events'] },
-      { id: 'page-8', title: 'Notifications', icon: <Bell style={{ width: 16, height: 16 }} />, description: 'Alert settings', keywords: ['alerts', 'messages'] },
+      { id: 'page-1', title: 'Dashboard', icon: <House weight="bold" style={{ width: 16, height: 16 }} />, description: 'Main overview', keywords: ['home', 'main'] },
+      { id: 'page-2', title: 'Analytics', icon: <ChartBar weight="bold" style={{ width: 16, height: 16 }} />, description: 'View reports', keywords: ['stats', 'metrics'] },
+      { id: 'page-3', title: 'Users', icon: <Users weight="bold" style={{ width: 16, height: 16 }} />, description: 'User management', keywords: ['team', 'people'] },
+      { id: 'page-4', title: 'Settings', icon: <Gear weight="bold" style={{ width: 16, height: 16 }} />, description: 'System settings', keywords: ['config', 'preferences'] },
+      { id: 'page-5', title: 'Security', icon: <Shield weight="bold" style={{ width: 16, height: 16 }} />, description: 'Security center', keywords: ['protection', 'firewall'] },
+      { id: 'page-6', title: 'Reports', icon: <FileText weight="bold" style={{ width: 16, height: 16 }} />, description: 'Generate reports', keywords: ['export', 'documents'] },
+      { id: 'page-7', title: 'Calendar', icon: <Calendar weight="bold" style={{ width: 16, height: 16 }} />, description: 'Event calendar', keywords: ['schedule', 'events'] },
+      { id: 'page-8', title: 'Notifications', icon: <Bell weight="bold" style={{ width: 16, height: 16 }} />, description: 'Alert settings', keywords: ['alerts', 'messages'] },
     ],
   },
   {
     id: 'actions',
     heading: 'Quick Actions',
-    icon: <Lightning style={{ width: 16, height: 16 }} />,
+    icon: <Lightning weight="bold" style={{ width: 16, height: 16 }} />,
     priority: 2,
     items: [
-      { id: 'action-1', title: 'Create New Document', icon: <Plus style={{ width: 16, height: 16 }} />, description: 'Start fresh', keywords: ['new', 'add'] },
-      { id: 'action-2', title: 'Send Email', icon: <Envelope style={{ width: 16, height: 16 }} />, description: 'Compose message', keywords: ['mail', 'compose'] },
-      { id: 'action-3', title: 'Toggle Dark Mode', icon: <Moon style={{ width: 16, height: 16 }} />, description: 'Switch theme', keywords: ['theme', 'light'] },
-      { id: 'action-4', title: 'Sign Out', icon: <SignOut style={{ width: 16, height: 16 }} />, description: 'End session', keywords: ['logout', 'exit'] },
-      { id: 'action-5', title: 'Download Report', icon: <Download style={{ width: 16, height: 16 }} />, description: 'Export data', keywords: ['export', 'save'] },
-      { id: 'action-6', title: 'Upload Files', icon: <Upload style={{ width: 16, height: 16 }} />, description: 'Add files', keywords: ['import', 'add'] },
+      { id: 'action-1', title: 'Create New Document', icon: <Plus weight="bold" style={{ width: 16, height: 16 }} />, description: 'Start fresh', keywords: ['new', 'add'] },
+      { id: 'action-2', title: 'Send Email', icon: <Envelope weight="bold" style={{ width: 16, height: 16 }} />, description: 'Compose message', keywords: ['mail', 'compose'] },
+      { id: 'action-3', title: 'Toggle Dark Mode', icon: <Moon weight="bold" style={{ width: 16, height: 16 }} />, description: 'Switch theme', keywords: ['theme', 'light'] },
+      { id: 'action-4', title: 'Sign Out', icon: <SignOut weight="bold" style={{ width: 16, height: 16 }} />, description: 'End session', keywords: ['logout', 'exit'] },
+      { id: 'action-5', title: 'Download Report', icon: <Download weight="bold" style={{ width: 16, height: 16 }} />, description: 'Export data', keywords: ['export', 'save'] },
+      { id: 'action-6', title: 'Upload Files', icon: <Upload weight="bold" style={{ width: 16, height: 16 }} />, description: 'Add files', keywords: ['import', 'add'] },
     ],
   },
 ];
@@ -356,11 +356,11 @@ const groups = [
   {
     id: 'pages',
     heading: 'Pages',
-    icon: <Folder style={{ width: 16, height: 16 }} />,
+    icon: <Folder weight="bold" style={{ width: 16, height: 16 }} />,
     items: [
-      { id: '1', title: 'Dashboard', icon: <House style={{ width: 16, height: 16 }} /> },
-      { id: '2', title: 'Users', icon: <Users style={{ width: 16, height: 16 }} /> },
-      { id: '3', title: 'Settings', icon: <Gear style={{ width: 16, height: 16 }} /> },
+      { id: '1', title: 'Dashboard', icon: <House weight="bold" style={{ width: 16, height: 16 }} /> },
+      { id: '2', title: 'Users', icon: <Users weight="bold" style={{ width: 16, height: 16 }} /> },
+      { id: '3', title: 'Settings', icon: <Gear weight="bold" style={{ width: 16, height: 16 }} /> },
     ],
   },
 ];
@@ -444,7 +444,7 @@ function App() {
         code={`const [open, setOpen] = useState(false);
 
 <Button onClick={() => setOpen(true)}>
-  <MagnifyingGlass style={{ width: 14, height: 14 }} />
+  <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
   Open Search
 </Button>
 
@@ -462,7 +462,7 @@ function App() {
         <div className="flex flex-col gap-4">
           <div className="flex gap-2 items-center">
             <Button onClick={() => setControlledOpen(true)}>
-              <MagnifyingGlass style={{ width: 14, height: 14 }} />
+              <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
               Open Search
             </Button>
             <Badge variant="outline">
@@ -512,13 +512,13 @@ function App() {
   { 
     id: 'recent-1', 
     title: 'Security Dashboard', 
-    icon: <Shield style={{ width: 16, height: 16 }} />,
+    icon: <Shield weight="bold" style={{ width: 16, height: 16 }} />,
     description: 'Last visited 2 hours ago' 
   },
   { 
     id: 'recent-2', 
     title: 'User Management', 
-    icon: <Users style={{ width: 16, height: 16 }} />,
+    icon: <Users weight="bold" style={{ width: 16, height: 16 }} />,
     description: 'Last visited yesterday' 
   },
 ];
@@ -556,7 +556,7 @@ const handleSearchChange = async (query) => {
       >
         <div className="flex flex-col gap-4">
           <Button onClick={simulateLoading}>
-            <MagnifyingGlass style={{ width: 14, height: 14 }} />
+            <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
             Open with Loading (2s delay)
           </Button>
           <CentralizedSearch
@@ -586,14 +586,14 @@ const handleSearchChange = async (query) => {
 
 // Custom button as trigger
 <Button variant="outline" onClick={() => setOpen(true)}>
-  <MagnifyingGlass style={{ width: 14, height: 14 }} />
+  <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
   Quick Search
   <Badge variant="secondary" size="sm">⌘K</Badge>
 </Button>
 
 // Minimal icon-only trigger
 <Button variant="ghost" size="icon" onClick={() => setOpen(true)}>
-  <MagnifyingGlass style={{ width: 18, height: 18 }} />
+  <MagnifyingGlass weight="bold" style={{ width: 18, height: 18 }} />
 </Button>`}
       >
         <CustomTriggerDemo />
@@ -620,7 +620,7 @@ const handleSearchChange = async (query) => {
         <Card className="max-w-lg">
           <CardHeader>
             <CardTitle className="text-sm flex items-center gap-2">
-              <Code style={{ width: 16, height: 16 }} />
+              <Code weight="bold" style={{ width: 16, height: 16 }} />
               Custom Filter Example
             </CardTitle>
           </CardHeader>
@@ -668,7 +668,7 @@ const handleSearchChange = async (query) => {
         <Card className="max-w-md">
           <CardHeader>
             <CardTitle className="text-sm flex items-center gap-2">
-              <Keyboard style={{ width: 16, height: 16 }} />
+              <Keyboard weight="bold" style={{ width: 16, height: 16 }} />
               Keyboard Shortcuts
             </CardTitle>
           </CardHeader>
@@ -783,7 +783,7 @@ function AppSearch() {
   {
     id: 'alerts',
     heading: 'Active Alerts',
-    icon: <Warning />,
+    icon: <Warning weight="bold" />,
     priority: 0,
     items: [
       { id: '1', title: 'View Active Threats', description: '3 critical alerts' },
@@ -792,7 +792,7 @@ function AppSearch() {
   {
     id: 'pages',
     heading: 'Security Pages',
-    icon: <Shield />,
+    icon: <Shield weight="bold" />,
     items: [
       { id: '2', title: 'Security Dashboard' },
       { id: '3', title: 'Incident Response' },
@@ -802,7 +802,7 @@ function AppSearch() {
   {
     id: 'actions',
     heading: 'Quick Actions',
-    icon: <Lightning />,
+    icon: <Lightning weight="bold" />,
     items: [
       { id: '5', title: 'Generate Report' },
       { id: '6', title: 'Block IP Address' },
@@ -811,10 +811,10 @@ function AppSearch() {
 ];
 
 const severityTags = [
-  { value: 'critical', label: 'Critical', color: '#ef4444' },
-  { value: 'high', label: 'High', color: '#f97316' },
-  { value: 'medium', label: 'Medium', color: '#eab308' },
-  { value: 'low', label: 'Low', color: '#22c55e' },
+  { value: 'critical', label: 'Critical', color: 'var(--error)' },
+  { value: 'high', label: 'High', color: 'var(--degraded)' },
+  { value: 'medium', label: 'Medium', color: 'var(--pending)' },
+  { value: 'low', label: 'Low', color: 'var(--ok)' },
 ];`}
       >
         <SecurityDashboardExample />
@@ -866,11 +866,11 @@ function BasicUsageDemo() {
     {
       id: 'pages',
       heading: 'Pages',
-      icon: <Folder style={{ width: 16, height: 16 }} />,
+      icon: <Folder weight="bold" style={{ width: 16, height: 16 }} />,
       items: [
-        { id: '1', title: 'Dashboard', icon: <House style={{ width: 16, height: 16 }} />, description: 'Main overview' },
-        { id: '2', title: 'Users', icon: <Users style={{ width: 16, height: 16 }} />, description: 'User management' },
-        { id: '3', title: 'Settings', icon: <Gear style={{ width: 16, height: 16 }} />, description: 'App settings' },
+        { id: '1', title: 'Dashboard', icon: <House weight="bold" style={{ width: 16, height: 16 }} />, description: 'Main overview' },
+        { id: '2', title: 'Users', icon: <Users weight="bold" style={{ width: 16, height: 16 }} />, description: 'User management' },
+        { id: '3', title: 'Settings', icon: <Gear weight="bold" style={{ width: 16, height: 16 }} />, description: 'App settings' },
       ],
     },
   ];
@@ -911,7 +911,7 @@ function TagModeDemo() {
       </div>
       <div className="flex gap-2 items-center">
         <Button variant="outline" onClick={() => setOpen(true)}>
-          <Tag style={{ width: 14, height: 14 }} />
+          <Tag weight="bold" style={{ width: 14, height: 14 }} />
           Open Tag Mode Demo
         </Button>
         <span className="text-sm text-[var(--muted-foreground)]">
@@ -991,14 +991,14 @@ function CustomTriggerDemo() {
       
       {/* Custom button trigger */}
       <Button variant="outline" className="gap-2" onClick={() => setOpen(true)}>
-        <MagnifyingGlass style={{ width: 14, height: 14 }} />
+        <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
         Quick Search
         <Badge variant="secondary" size="sm">⌘K</Badge>
       </Button>
       
       {/* Icon-only trigger */}
       <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Search">
-        <MagnifyingGlass style={{ width: 18, height: 18 }} />
+        <MagnifyingGlass weight="bold" style={{ width: 18, height: 18 }} />
       </Button>
 
       <CentralizedSearch
@@ -1031,7 +1031,7 @@ function FooterDemo() {
         footer={
           <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-2">
             <span className="flex items-center gap-1">
-              <Info style={{ width: 12, height: 12 }} />
+              <Info weight="bold" style={{ width: 12, height: 12 }} />
               Pro tip: Use # to filter by tags
             </span>
             <div className="flex gap-3">
@@ -1057,12 +1057,12 @@ function NavigationDemo() {
     {
       id: 'pages',
       heading: 'Pages',
-      icon: <Folder style={{ width: 16, height: 16 }} />,
+      icon: <Folder weight="bold" style={{ width: 16, height: 16 }} />,
       items: [
-        { id: '1', title: 'Dashboard', icon: <House style={{ width: 16, height: 16 }} />, data: { path: '/dashboard' } },
-        { id: '2', title: 'Analytics', icon: <ChartBar style={{ width: 16, height: 16 }} />, data: { path: '/analytics' } },
-        { id: '3', title: 'Users', icon: <Users style={{ width: 16, height: 16 }} />, data: { path: '/users' } },
-        { id: '4', title: 'Settings', icon: <Gear style={{ width: 16, height: 16 }} />, data: { path: '/settings' } },
+        { id: '1', title: 'Dashboard', icon: <House weight="bold" style={{ width: 16, height: 16 }} />, data: { path: '/dashboard' } },
+        { id: '2', title: 'Analytics', icon: <ChartBar weight="bold" style={{ width: 16, height: 16 }} />, data: { path: '/analytics' } },
+        { id: '3', title: 'Users', icon: <Users weight="bold" style={{ width: 16, height: 16 }} />, data: { path: '/users' } },
+        { id: '4', title: 'Settings', icon: <Gear weight="bold" style={{ width: 16, height: 16 }} />, data: { path: '/settings' } },
       ],
     },
   ];
@@ -1094,49 +1094,49 @@ function SecurityDashboardExample() {
     {
       id: 'alerts',
       heading: 'Active Alerts',
-      icon: <Warning style={{ width: 16, height: 16 }} />,
+      icon: <Warning weight="bold" style={{ width: 16, height: 16 }} />,
       priority: 0,
       items: [
-        { id: 's1', title: 'View Active Threats', icon: <Warning style={{ width: 16, height: 16 }} />, description: '3 critical alerts' },
+        { id: 's1', title: 'View Active Threats', icon: <Warning weight="bold" style={{ width: 16, height: 16 }} />, description: '3 critical alerts' },
       ],
     },
     {
       id: 'pages',
       heading: 'Security Pages',
-      icon: <Shield style={{ width: 16, height: 16 }} />,
+      icon: <Shield weight="bold" style={{ width: 16, height: 16 }} />,
       priority: 1,
       items: [
-        { id: 's2', title: 'Security Dashboard', icon: <Shield style={{ width: 16, height: 16 }} />, description: 'Main overview' },
-        { id: 's3', title: 'Incident Response', icon: <Lightning style={{ width: 16, height: 16 }} />, description: 'Active incidents' },
-        { id: 's4', title: 'Threat Intelligence', icon: <Globe style={{ width: 16, height: 16 }} />, description: 'Latest feeds' },
+        { id: 's2', title: 'Security Dashboard', icon: <Shield weight="bold" style={{ width: 16, height: 16 }} />, description: 'Main overview' },
+        { id: 's3', title: 'Incident Response', icon: <Lightning weight="bold" style={{ width: 16, height: 16 }} />, description: 'Active incidents' },
+        { id: 's4', title: 'Threat Intelligence', icon: <Globe weight="bold" style={{ width: 16, height: 16 }} />, description: 'Latest feeds' },
       ],
     },
     {
       id: 'actions',
       heading: 'Quick Actions',
-      icon: <Lightning style={{ width: 16, height: 16 }} />,
+      icon: <Lightning weight="bold" style={{ width: 16, height: 16 }} />,
       priority: 2,
       items: [
-        { id: 's5', title: 'Generate Report', icon: <FileText style={{ width: 16, height: 16 }} />, description: 'Export security report' },
-        { id: 's6', title: 'Block IP Address', icon: <XCircle style={{ width: 16, height: 16 }} />, description: 'Add to blocklist' },
-        { id: 's7', title: 'Whitelist Domain', icon: <CheckCircle style={{ width: 16, height: 16 }} />, description: 'Add to allowlist' },
+        { id: 's5', title: 'Generate Report', icon: <FileText weight="bold" style={{ width: 16, height: 16 }} />, description: 'Export security report' },
+        { id: 's6', title: 'Block IP Address', icon: <XCircle weight="bold" style={{ width: 16, height: 16 }} />, description: 'Add to blocklist' },
+        { id: 's7', title: 'Whitelist Domain', icon: <CheckCircle weight="bold" style={{ width: 16, height: 16 }} />, description: 'Add to allowlist' },
       ],
     },
   ];
 
   const securityTags = [
-    { value: 'critical', label: 'Critical', color: '#ef4444' },
-    { value: 'high', label: 'High', color: '#f97316' },
-    { value: 'medium', label: 'Medium', color: '#eab308' },
-    { value: 'low', label: 'Low', color: '#22c55e' },
-    { value: 'resolved', label: 'Resolved', color: '#6b7280' },
+    { value: 'critical', label: 'Critical', color: 'var(--error)' },
+    { value: 'high', label: 'High', color: 'var(--degraded)' },
+    { value: 'medium', label: 'Medium', color: 'var(--pending)' },
+    { value: 'low', label: 'Low', color: 'var(--ok)' },
+    { value: 'resolved', label: 'Resolved', color: 'var(--idle)' },
   ];
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Shield style={{ width: 20, height: 20 }} />
+          <Shield weight="bold" style={{ width: 20, height: 20 }} />
           Security Operations Center
         </CardTitle>
       </CardHeader>
@@ -1179,12 +1179,12 @@ function CommandActionsDemo() {
     {
       id: 'actions',
       heading: 'Actions',
-      icon: <Lightning style={{ width: 16, height: 16 }} />,
+      icon: <Lightning weight="bold" style={{ width: 16, height: 16 }} />,
       items: [
         { 
           id: '1', 
           title: 'Toggle Dark Mode', 
-          icon: <Moon style={{ width: 16, height: 16 }} />,
+          icon: <Moon weight="bold" style={{ width: 16, height: 16 }} />,
           description: 'Switch between light and dark',
           onSelect: () => {
             const current = document.documentElement.getAttribute('data-theme');
@@ -1195,7 +1195,7 @@ function CommandActionsDemo() {
         { 
           id: '2', 
           title: 'Copy Current URL', 
-          icon: <Globe style={{ width: 16, height: 16 }} />,
+          icon: <Globe weight="bold" style={{ width: 16, height: 16 }} />,
           description: 'Copy page URL to clipboard',
           onSelect: () => {
             navigator.clipboard.writeText(window.location.href);
@@ -1205,7 +1205,7 @@ function CommandActionsDemo() {
         { 
           id: '3', 
           title: 'Open Documentation', 
-          icon: <FileText style={{ width: 16, height: 16 }} />,
+          icon: <FileText weight="bold" style={{ width: 16, height: 16 }} />,
           description: 'View component docs',
           onSelect: () => {
             toast({ title: 'Opening Docs', description: 'Would open documentation in new tab' });
@@ -1218,7 +1218,7 @@ function CommandActionsDemo() {
   return (
     <div className="flex flex-col gap-4">
       <Button variant="outline" onClick={() => setOpen(true)}>
-        <Lightning style={{ width: 14, height: 14 }} />
+        <Lightning weight="bold" style={{ width: 14, height: 14 }} />
         Open Command Actions
       </Button>
       <CentralizedSearch
@@ -1349,7 +1349,7 @@ function HighlightDemo() {
     <div className="flex flex-col gap-4">
       <div className="flex gap-4 items-center">
         <Button variant="outline" onClick={() => setOpen(true)}>
-          <Eye style={{ width: 14, height: 14 }} />
+          <Eye weight="bold" style={{ width: 14, height: 14 }} />
           Open with Highlighting
         </Button>
         <span className="text-sm text-[var(--muted-foreground)]">

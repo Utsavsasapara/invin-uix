@@ -71,7 +71,7 @@ const GsosLogo = ({ collapsed }) => (
 
 // ─── Sidebar Navigation Items ────────────────────────────────────────────────
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
 const sidebarItems = [
   { 
@@ -200,7 +200,7 @@ export default function GsosApp() {
             {!collapsed && (
               <Tooltip title="Back to demo">
                 <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')}>
-                  <ArrowUpRight style={{ width: 14, height: 14 }} />
+                  <ArrowUpRight weight="bold" style={{ width: 14, height: 14 }} />
                 </Button>
               </Tooltip>
             )}
@@ -229,27 +229,27 @@ export default function GsosApp() {
             <div className="flex items-center gap-2">
               <Tooltip title="Search">
                 <Button variant="ghost" size="icon">
-                  <MagnifyingGlass style={{ width: 16, height: 16 }} />
+                  <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Downloads">
                 <Button variant="ghost" size="icon">
-                  <DownloadSimple style={{ width: 16, height: 16 }} />
+                  <DownloadSimple weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Notifications">
                 <Button variant="ghost" size="icon">
-                  <Bell style={{ width: 16, height: 16 }} />
+                  <Bell weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Settings">
                 <Button variant="ghost" size="icon">
-                  <Gear style={{ width: 16, height: 16 }} />
+                  <Gear weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title={dark ? 'Light mode' : 'Dark mode'}>
                 <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)}>
-                  {dark ? <Sun style={{ width: 16, height: 16 }} /> : <Moon style={{ width: 16, height: 16 }} />}
+                  {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>
 
@@ -263,19 +263,19 @@ export default function GsosApp() {
                       </AvatarFallback>
                     </Avatar>
                     <span className="text-[12px] font-[500]">Nexora Gover...</span>
-                    <CaretDown style={{ width: 12, height: 12 }} />
+                    <CaretDown weight="bold" style={{ width: 12, height: 12 }} />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" style={{ minWidth: '180px' }}>
-                  <DropdownMenuItem icon={<User style={{ width: 14, height: 14 }} />}>
+                  <DropdownMenuItem icon={<User weight="bold" style={{ width: 14, height: 14 }} />}>
                     Profile
                   </DropdownMenuItem>
-                  <DropdownMenuItem icon={<Gear style={{ width: 14, height: 14 }} />}>
+                  <DropdownMenuItem icon={<Gear weight="bold" style={{ width: 14, height: 14 }} />}>
                     Settings
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
-                    icon={<SignOut style={{ width: 14, height: 14 }} />}
+                    icon={<SignOut weight="bold" style={{ width: 14, height: 14 }} />}
                     onClick={() => navigate('/')}
                   >
                     Sign out

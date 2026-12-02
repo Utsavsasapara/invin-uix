@@ -36,8 +36,8 @@ export default function BreadcrumbDemo() {
           <Breadcrumb
             separator={<span style={{ margin: '0 8px', color: 'var(--muted-foreground-faint)' }}>{props.separator}</span>}
             items={[
-              { title: 'Home', href: '#', icon: props.showIcons ? <House style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> : undefined },
-              { title: 'Settings', href: '#', icon: props.showIcons ? <Gear style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> : undefined },
+              { title: 'Home', href: '#', icon: props.showIcons ? <House weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> : undefined },
+              { title: 'Settings', href: '#', icon: props.showIcons ? <Gear weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> : undefined },
               { title: 'Profile' },
             ]}
           />
@@ -61,7 +61,7 @@ export default function BreadcrumbDemo() {
         description="Pass an items array for quick breadcrumb setup."
         code={`<Breadcrumb
   items={[
-    { title: 'House', href: '#' },
+    { title: 'Home', href: '#' },
     { title: 'Components', href: '#' },
     { title: 'Breadcrumb' },
   ]}
@@ -69,7 +69,7 @@ export default function BreadcrumbDemo() {
       >
         <Breadcrumb
           items={[
-            { title: 'House', href: '#' },
+            { title: 'Home', href: '#' },
             { title: 'Components', href: '#' },
             { title: 'Breadcrumb' },
           ]}
@@ -83,16 +83,16 @@ export default function BreadcrumbDemo() {
 
 <Breadcrumb
   items={[
-    { title: 'House', href: '#', icon: <House style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
-    { title: 'Gear', href: '#', icon: <Gear style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
+    { title: 'Home', href: '#', icon: <House weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
+    { title: 'Settings', href: '#', icon: <Gear weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
     { title: 'Profile' },
   ]}
 />`}
       >
         <Breadcrumb
           items={[
-            { title: 'House', href: '#', icon: <House style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
-            { title: 'Gear', href: '#', icon: <Gear style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
+            { title: 'Home', href: '#', icon: <House weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
+            { title: 'Settings', href: '#', icon: <Gear weight="bold" style={{ width: 14, height: 14, marginRight: 4, display: 'inline' }} /> },
             { title: 'Profile' },
           ]}
         />
@@ -149,7 +149,7 @@ export default function BreadcrumbDemo() {
         description="Use sub-components for full control over rendering."
         code={`<Breadcrumb>
   <BreadcrumbList>
-    <BreadcrumbItem><BreadcrumbLink href="#">House</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem><BreadcrumbLink href="#">Library</BreadcrumbLink></BreadcrumbItem>
     <BreadcrumbSeparator />
@@ -159,7 +159,7 @@ export default function BreadcrumbDemo() {
       >
         <Breadcrumb>
           <BreadcrumbList>
-            <BreadcrumbItem><BreadcrumbLink href="#">House</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem><BreadcrumbLink href="#">Library</BreadcrumbLink></BreadcrumbItem>
             <BreadcrumbSeparator />
@@ -173,7 +173,7 @@ export default function BreadcrumbDemo() {
         description="Breadcrumb with multiple levels of navigation."
         code={`<Breadcrumb
   items={[
-    { title: 'House', href: '#' },
+    { title: 'Home', href: '#' },
     { title: 'Projects', href: '#' },
     { title: 'invin-ui', href: '#' },
     { title: 'Components', href: '#' },
@@ -183,7 +183,7 @@ export default function BreadcrumbDemo() {
       >
         <Breadcrumb
           items={[
-            { title: 'House', href: '#' },
+            { title: 'Home', href: '#' },
             { title: 'Projects', href: '#' },
             { title: 'invin-ui', href: '#' },
             { title: 'Components', href: '#' },

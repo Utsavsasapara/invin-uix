@@ -5,7 +5,7 @@ import { Button } from 'invin-uix/ui/button';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
-import { ArrowClockwise } from 'invin-uix/ui/icons';
+import { ArrowClockwise, MagnifyingGlass } from 'invin-uix/ui/icons';
 
 export default function TypingAnimationDemo() {
   const [key, setKey] = useState(0);
@@ -80,7 +80,7 @@ export default function TypingAnimationDemo() {
               Security Operations Center
             </TypingAnimation>
             <Button variant="outline" size="sm" onClick={resetAnimation}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} /> Replay Animation
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} /> Replay Animation
             </Button>
           </div>
         )}
@@ -125,7 +125,7 @@ export default function TypingAnimationDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">line</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor1')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TypingAnimation 
@@ -144,7 +144,7 @@ export default function TypingAnimationDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">block</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor2')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TypingAnimation 
@@ -163,7 +163,7 @@ export default function TypingAnimationDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">underscore</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor3')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TypingAnimation 
@@ -219,7 +219,7 @@ export default function TypingAnimationDemo() {
               Quick response time
             </TypingAnimation>
             <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed1')}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} />
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </div>
           <div className="flex items-center gap-4">
@@ -233,7 +233,7 @@ export default function TypingAnimationDemo() {
               Dramatic reveal
             </TypingAnimation>
             <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed2')}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} />
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </div>
         </div>
@@ -328,7 +328,7 @@ export default function TypingAnimationDemo() {
       >
         <div className="relative">
           <div className="flex items-center border border-[var(--border)] rounded-lg px-4 py-3 bg-[var(--background)]">
-            <span className="text-[var(--muted-foreground)] mr-2">🔍</span>
+            <MagnifyingGlass weight="bold" className="text-[var(--muted-foreground)] mr-2" style={{ width: 14, height: 14 }} />
             <TypingAnimation
               key={`search-${key}`}
               words={['Search assets...', 'Search threats...', 'Search vulnerabilities...', 'Search logs...']}
@@ -355,7 +355,7 @@ export default function TypingAnimationDemo() {
 
       <div className="flex justify-center pt-4">
         <Button onClick={resetAnimation}>
-          <ArrowClockwise style={{ width: 16, height: 16 }} /> Replay All Animations
+          <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} /> Replay All Animations
         </Button>
       </div>
 

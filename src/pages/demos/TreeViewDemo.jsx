@@ -63,7 +63,7 @@ const permissionTree = [
     extra: <Badge variant="destructive" size="sm">Full</Badge>,
     children: [
       { id: 'admin-users', label: 'User Management', icon: <Users weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
-      { id: 'admin-settings', label: 'System Gear', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
+      { id: 'admin-settings', label: 'System Settings', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
       { id: 'admin-security', label: 'Security Config', icon: <Lock weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
     ],
   },
@@ -75,7 +75,7 @@ const permissionTree = [
     children: [
       { id: 'analyst-incidents', label: 'Incidents', icon: <Shield weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="success" size="sm">RW</Badge> },
       { id: 'analyst-reports', label: 'Reports', icon: <FileText weight="bold" style={{ width: 14, height: 14 }} />, extra: <Badge variant="secondary" size="sm">RO</Badge> },
-      { id: 'analyst-settings', label: 'System Gear', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, disabled: true, extra: <Badge variant="outline" size="sm">—</Badge> },
+      { id: 'analyst-settings', label: 'System Settings', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, disabled: true, extra: <Badge variant="outline" size="sm">—</Badge> },
     ],
   },
   {

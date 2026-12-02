@@ -18,7 +18,7 @@ export default function TourDemo() {
       target: '#tour-demo-stats',
       title: 'KPI Overview',
       description: 'These cards show your key metrics at a glance. Click any card to drill down into details.',
-      icon: <Layout style={{ width: 18, height: 18 }} />,
+      icon: <Layout weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'DASHBOARD',
       placement: 'bottom',
     },
@@ -26,7 +26,7 @@ export default function TourDemo() {
       target: '#tour-demo-table',
       title: 'Recent Activity',
       description: 'Track recent events and actions. Badge colours indicate status — green for success, amber for pending.',
-      icon: <Pulse style={{ width: 18, height: 18 }} />,
+      icon: <Pulse weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'DASHBOARD',
       placement: 'top',
     },
@@ -34,7 +34,7 @@ export default function TourDemo() {
       target: '#tour-demo-actions',
       title: 'Quick Actions',
       description: 'Common actions are always accessible here. Export data, create new items, or open settings.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'DASHBOARD',
       placement: 'left',
     },
@@ -47,21 +47,21 @@ export default function TourDemo() {
       target: '#tour-demo-stats',
       title: 'Dashboard Overview',
       description: 'Start with your key performance indicators. Each card updates in real-time.',
-      icon: <Layout style={{ width: 18, height: 18 }} />,
+      icon: <Layout weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'dashboard',
     },
     {
       target: '#tour-demo-table',
       title: 'Activity Feed',
       description: 'Monitor recent system events and user actions in this feed.',
-      icon: <Pulse style={{ width: 18, height: 18 }} />,
+      icon: <Pulse weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'dashboard',
     },
     {
       target: '#tour-demo-actions',
       title: 'Dashboard Actions',
       description: 'Quick access to common dashboard operations.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'dashboard',
     },
     // Analytics section (3-6)
@@ -69,21 +69,21 @@ export default function TourDemo() {
       target: '#tour-demo-stats',
       title: 'Metrics Deep Dive',
       description: 'Click any KPI to see detailed analytics and historical trends.',
-      icon: <ChartBar style={{ width: 18, height: 18 }} />,
+      icon: <ChartBar weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'analytics',
     },
     {
       target: '#tour-demo-table',
       title: 'Event Analytics',
       description: 'Filter and search through events to find patterns.',
-      icon: <ChartBar style={{ width: 18, height: 18 }} />,
+      icon: <ChartBar weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'analytics',
     },
     {
       target: '#tour-demo-actions',
       title: 'Export Reports',
       description: 'Generate and download analytics reports in various formats.',
-      icon: <ChartBar style={{ width: 18, height: 18 }} />,
+      icon: <ChartBar weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'analytics',
     },
     // Settings section (6-9)
@@ -91,21 +91,21 @@ export default function TourDemo() {
       target: '#tour-demo-stats',
       title: 'Configure KPIs',
       description: 'Choose which metrics appear on your dashboard.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'settings',
     },
     {
       target: '#tour-demo-table',
       title: 'Notification Settings',
       description: 'Configure alerts for specific event types.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'settings',
     },
     {
       target: '#tour-demo-actions',
       title: 'Action Permissions',
       description: 'Manage who can perform which actions.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'settings',
     },
     // Advanced section (9-12)
@@ -113,31 +113,31 @@ export default function TourDemo() {
       target: '#tour-demo-stats',
       title: 'Custom Widgets',
       description: 'Create custom KPI widgets with formulas and thresholds.',
-      icon: <Layout style={{ width: 18, height: 18 }} />,
+      icon: <Layout weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'advanced',
     },
     {
       target: '#tour-demo-table',
       title: 'Audit Logs',
       description: 'Review detailed audit trails for compliance.',
-      icon: <Pulse style={{ width: 18, height: 18 }} />,
+      icon: <Pulse weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'advanced',
     },
     {
       target: '#tour-demo-actions',
       title: 'Tour Complete!',
       description: 'You\'ve completed the tour. Use keyboard shortcuts: Escape to close, Arrow keys to navigate.',
-      icon: <Gear style={{ width: 18, height: 18 }} />,
+      icon: <Gear weight="bold" style={{ width: 18, height: 18 }} />,
       section: 'advanced',
     },
   ];
 
   // Sections for chapter navigation
   const tourSections = [
-    { key: 'dashboard', label: 'Dashboard', icon: <Layout style={{ width: 14, height: 14 }} />, startIndex: 0 },
-    { key: 'analytics', label: 'Analytics', icon: <ChartBar style={{ width: 14, height: 14 }} />, startIndex: 3 },
-    { key: 'settings', label: 'Settings', icon: <Gear style={{ width: 14, height: 14 }} />, startIndex: 6 },
-    { key: 'advanced', label: 'Advanced', icon: <Pulse style={{ width: 14, height: 14 }} />, startIndex: 9 },
+    { key: 'dashboard', label: 'Dashboard', icon: <Layout weight="bold" style={{ width: 14, height: 14 }} />, startIndex: 0 },
+    { key: 'analytics', label: 'Analytics', icon: <ChartBar weight="bold" style={{ width: 14, height: 14 }} />, startIndex: 3 },
+    { key: 'settings', label: 'Settings', icon: <Gear weight="bold" style={{ width: 14, height: 14 }} />, startIndex: 6 },
+    { key: 'advanced', label: 'Advanced', icon: <Pulse weight="bold" style={{ width: 14, height: 14 }} />, startIndex: 9 },
   ];
 
   return (
@@ -291,19 +291,19 @@ export default function TourDemo() {
           label="Total Users" 
           value="2,350" 
           trend={{ value: '+12.5%', direction: 'up' }}
-          icon={<Users style={{ width: 14, height: 14 }} />} 
+          icon={<Users weight="bold" style={{ width: 14, height: 14 }} />} 
         />
         <KpiCard 
           label="Active Now" 
           value="573" 
           trend={{ value: '+8%', direction: 'up' }}
-          icon={<Pulse style={{ width: 14, height: 14 }} />} 
+          icon={<Pulse weight="bold" style={{ width: 14, height: 14 }} />} 
         />
         <KpiCard 
           label="Revenue" 
           value="$45,231" 
           trend={{ value: '+20.1%', direction: 'up' }}
-          icon={<CreditCard style={{ width: 14, height: 14 }} />} 
+          icon={<CreditCard weight="bold" style={{ width: 14, height: 14 }} />} 
         />
       </div>
 

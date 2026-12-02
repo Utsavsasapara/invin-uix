@@ -173,12 +173,12 @@ export default function AspectRatioDemo() {
       </PlaygroundSection>
 
       <PlaygroundSection
-        title="VideoCamera Embed"
+        title="Video Embed"
         description="Responsive video container that maintains 16:9 ratio at any viewport width."
         code={`<AspectRatio ratio={16 / 9}>
   <iframe
     src="https://www.youtube.com/embed/..."
-    title="VideoCamera"
+    title="Video"
     className="w-full h-full rounded-lg"
     allow="accelerometer; autoplay; clipboard-write"
     allowFullScreen
@@ -189,7 +189,7 @@ export default function AspectRatioDemo() {
           <AspectRatio ratio={16 / 9}>
             <div className="w-full h-full rounded-lg bg-surface-elevated border border-border flex flex-col items-center justify-center gap-2">
               <VideoCamera weight="bold" style={{ width: 32, height: 32 }} className="text-muted-foreground" />
-              <span className="text-label text-muted-foreground">VideoCamera embed placeholder</span>
+              <span className="text-label text-muted-foreground">Video embed placeholder</span>
               <span className="text-[10px] text-muted-foreground">iframe would go here — always 16:9</span>
             </div>
           </AspectRatio>

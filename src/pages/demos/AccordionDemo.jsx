@@ -359,7 +359,7 @@ export default function AccordionDemo() {
         title="With Subtitles"
         description="Add descriptions below titles for complex settings panels."
         code={`<AccordionTrigger 
-  icon={<Shield />}
+  icon={<Shield weight="bold" />}
   subtitle="Configure 2FA, session timeouts, and IP restrictions"
 >
   Advanced Security

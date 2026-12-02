@@ -387,7 +387,7 @@ export default function HighlighterDemo() {
 
       <div className="flex justify-center pt-4">
         <Button onClick={resetAnimation}>
-          <ArrowClockwise style={{ width: 16, height: 16 }} /> Reset All Animations
+          <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} /> Reset All Animations
         </Button>
       </div>
 

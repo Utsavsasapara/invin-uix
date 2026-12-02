@@ -44,7 +44,7 @@ export default function NumberTickerDemo() {
               className="text-[48px] font-bold text-[var(--foreground)]"
             />
             <Button variant="outline" size="sm" onClick={resetAnimation}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} /> Replay Animation
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} /> Replay Animation
             </Button>
           </div>
         )}
@@ -170,7 +170,7 @@ export default function NumberTickerDemo() {
 
       <div className="flex justify-center pt-4">
         <Button onClick={resetAnimation}>
-          <ArrowClockwise style={{ width: 16, height: 16 }} /> Replay All Animations
+          <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} /> Replay All Animations
         </Button>
       </div>
 

@@ -71,10 +71,10 @@ export default function DropdownDemo() {
               <Button variant="outline">Open Menu</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent side={props.side} align={props.align}>
-              <DropdownMenuItem icon={<User style={{ width: 14, height: 14 }} />}>Profile</DropdownMenuItem>
-              <DropdownMenuItem icon={<Gear style={{ width: 14, height: 14 }} />}>Settings</DropdownMenuItem>
+              <DropdownMenuItem icon={<User weight="bold" style={{ width: 14, height: 14 }} />}>Profile</DropdownMenuItem>
+              <DropdownMenuItem icon={<Gear weight="bold" style={{ width: 14, height: 14 }} />}>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem icon={<SignOut style={{ width: 14, height: 14 }} />} destructive>Log out</DropdownMenuItem>
+              <DropdownMenuItem icon={<SignOut weight="bold" style={{ width: 14, height: 14 }} />} destructive>Log out</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -106,7 +106,7 @@ export default function DropdownDemo() {
   </DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuItem>Profile</DropdownMenuItem>
-    <DropdownMenuItem>Gear</DropdownMenuItem>
+    <DropdownMenuItem>Settings</DropdownMenuItem>
     <DropdownMenuItem>Help</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
@@ -117,7 +117,7 @@ export default function DropdownDemo() {
           </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Gear</DropdownMenuItem>
+            <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Help</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -133,12 +133,12 @@ export default function DropdownDemo() {
   <DropdownMenuContent>
     <DropdownMenuLabel>Account</DropdownMenuLabel>
     <DropdownMenuGroup>
-      <DropdownMenuItem shortcut="⌘P"><User /> Profile</DropdownMenuItem>
-      <DropdownMenuItem shortcut="⌘B"><CreditCard /> Billing</DropdownMenuItem>
-      <DropdownMenuItem shortcut="⌘S"><Gear /> Gear</DropdownMenuItem>
+      <DropdownMenuItem shortcut="⌘P"><User weight="bold" /> Profile</DropdownMenuItem>
+      <DropdownMenuItem shortcut="⌘B"><CreditCard weight="bold" /> Billing</DropdownMenuItem>
+      <DropdownMenuItem shortcut="⌘S"><Gear weight="bold" /> Settings</DropdownMenuItem>
     </DropdownMenuGroup>
     <DropdownMenuSeparator />
-    <DropdownMenuItem destructive><SignOut /> Log out</DropdownMenuItem>
+    <DropdownMenuItem destructive><SignOut weight="bold" /> Log out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
       >
@@ -149,20 +149,20 @@ export default function DropdownDemo() {
           <DropdownMenuContent style={{ minWidth: '220px' }}>
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuGroup>
-              <DropdownMenuItem shortcut="⌘P"><User style={{ width: 14, height: 14 }} />Profile</DropdownMenuItem>
-              <DropdownMenuItem shortcut="⌘B"><CreditCard style={{ width: 14, height: 14 }} />Billing</DropdownMenuItem>
-              <DropdownMenuItem shortcut="⌘S"><Gear style={{ width: 14, height: 14 }} />Gear</DropdownMenuItem>
-              <DropdownMenuItem shortcut="⌘K"><Keyboard style={{ width: 14, height: 14 }} />Shortcuts</DropdownMenuItem>
+              <DropdownMenuItem shortcut="⌘P"><User weight="bold" style={{ width: 14, height: 14 }} />Profile</DropdownMenuItem>
+              <DropdownMenuItem shortcut="⌘B"><CreditCard weight="bold" style={{ width: 14, height: 14 }} />Billing</DropdownMenuItem>
+              <DropdownMenuItem shortcut="⌘S"><Gear weight="bold" style={{ width: 14, height: 14 }} />Settings</DropdownMenuItem>
+              <DropdownMenuItem shortcut="⌘K"><Keyboard weight="bold" style={{ width: 14, height: 14 }} />Shortcuts</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem><Users style={{ width: 14, height: 14 }} />Team</DropdownMenuItem>
-              <DropdownMenuItem><Plus style={{ width: 14, height: 14 }} />New Team</DropdownMenuItem>
+              <DropdownMenuItem><Users weight="bold" style={{ width: 14, height: 14 }} />Team</DropdownMenuItem>
+              <DropdownMenuItem><Plus weight="bold" style={{ width: 14, height: 14 }} />New Team</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem><Cloud style={{ width: 14, height: 14 }} />API</DropdownMenuItem>
+            <DropdownMenuItem><Cloud weight="bold" style={{ width: 14, height: 14 }} />API</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem destructive><SignOut style={{ width: 14, height: 14 }} />Log out</DropdownMenuItem>
+            <DropdownMenuItem destructive><SignOut weight="bold" style={{ width: 14, height: 14 }} />Log out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -171,10 +171,10 @@ export default function DropdownDemo() {
         title="With Description"
         description="Items with descriptive text below the label."
         code={`<DropdownMenuItem description="Create a copy of this item">
-  <Copy /> Duplicate
+  <Copy weight="bold" /> Duplicate
 </DropdownMenuItem>
 <DropdownMenuItem destructive description="This action cannot be undone">
-  <Trash /> Delete
+  <Trash weight="bold" /> Delete
 </DropdownMenuItem>`}
       >
         <DropdownMenu>
@@ -182,11 +182,11 @@ export default function DropdownDemo() {
             <Button variant="outline">Actions</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent style={{ minWidth: '240px' }}>
-            <DropdownMenuItem description="Create a copy of this item"><Copy style={{ width: 14, height: 14 }} />Duplicate</DropdownMenuItem>
-            <DropdownMenuItem description="Share with team members"><ShareNetwork style={{ width: 14, height: 14 }} />Share</DropdownMenuItem>
-            <DropdownMenuItem description="Move to archive folder"><Archive style={{ width: 14, height: 14 }} />Archive</DropdownMenuItem>
+            <DropdownMenuItem description="Create a copy of this item"><Copy weight="bold" style={{ width: 14, height: 14 }} />Duplicate</DropdownMenuItem>
+            <DropdownMenuItem description="Share with team members"><ShareNetwork weight="bold" style={{ width: 14, height: 14 }} />Share</DropdownMenuItem>
+            <DropdownMenuItem description="Move to archive folder"><Archive weight="bold" style={{ width: 14, height: 14 }} />Archive</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem destructive description="This action cannot be undone"><Trash style={{ width: 14, height: 14 }} />Delete</DropdownMenuItem>
+            <DropdownMenuItem destructive description="This action cannot be undone"><Trash weight="bold" style={{ width: 14, height: 14 }} />Delete</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -195,11 +195,11 @@ export default function DropdownDemo() {
         title="Sub-menu"
         description="Nested menus for hierarchical actions. Note: Portal is built-in — do NOT wrap SubContent in DropdownMenuPortal."
         code={`<DropdownMenuSub>
-  <DropdownMenuSubTrigger><Plus /> Invite users</DropdownMenuSubTrigger>
+  <DropdownMenuSubTrigger><Plus weight="bold" /> Invite users</DropdownMenuSubTrigger>
   {/* No Portal needed - built into SubContent */}
   <DropdownMenuSubContent>
-    <DropdownMenuItem><Envelope /> Email</DropdownMenuItem>
-    <DropdownMenuItem><Smiley /> Slack</DropdownMenuItem>
+    <DropdownMenuItem><Envelope weight="bold" /> Email</DropdownMenuItem>
+    <DropdownMenuItem><Smiley weight="bold" /> Slack</DropdownMenuItem>
   </DropdownMenuSubContent>
 </DropdownMenuSub>`}
       >
@@ -208,18 +208,18 @@ export default function DropdownDemo() {
             <Button variant="outline">Options</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem><PencilSimple style={{ width: 14, height: 14 }} />PencilSimple</DropdownMenuItem>
+            <DropdownMenuItem><PencilSimple weight="bold" style={{ width: 14, height: 14 }} />PencilSimple</DropdownMenuItem>
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger><Plus style={{ width: 14, height: 14 }} />Invite users</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger><Plus weight="bold" style={{ width: 14, height: 14 }} />Invite users</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                <DropdownMenuItem><Envelope style={{ width: 14, height: 14 }} />Email</DropdownMenuItem>
-                <DropdownMenuItem><Smiley style={{ width: 14, height: 14 }} />Slack</DropdownMenuItem>
+                <DropdownMenuItem><Envelope weight="bold" style={{ width: 14, height: 14 }} />Email</DropdownMenuItem>
+                <DropdownMenuItem><Smiley weight="bold" style={{ width: 14, height: 14 }} />Slack</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem><Plus style={{ width: 14, height: 14 }} />More...</DropdownMenuItem>
+                <DropdownMenuItem><Plus weight="bold" style={{ width: 14, height: 14 }} />More...</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger><ShareNetwork style={{ width: 14, height: 14 }} />Share</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger><ShareNetwork weight="bold" style={{ width: 14, height: 14 }} />Share</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>Copy link</DropdownMenuItem>
                 <DropdownMenuItem>Twitter</DropdownMenuItem>
@@ -227,7 +227,7 @@ export default function DropdownDemo() {
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
-            <DropdownMenuItem destructive><Trash style={{ width: 14, height: 14 }} />Delete</DropdownMenuItem>
+            <DropdownMenuItem destructive><Trash weight="bold" style={{ width: 14, height: 14 }} />Delete</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -285,18 +285,18 @@ export default function DropdownDemo() {
       <PlaygroundSection
         title="Disabled Items"
         description="Individual items can be disabled."
-        code={`<DropdownMenuItem shortcut="⌘X"><Scissors /> Cut</DropdownMenuItem>
-<DropdownMenuItem shortcut="⌘C"><Copy /> Copy</DropdownMenuItem>
-<DropdownMenuItem shortcut="⌘V" disabled><Clipboard /> Paste (disabled)</DropdownMenuItem>`}
+        code={`<DropdownMenuItem shortcut="⌘X"><Scissors weight="bold" /> Cut</DropdownMenuItem>
+<DropdownMenuItem shortcut="⌘C"><Copy weight="bold" /> Copy</DropdownMenuItem>
+<DropdownMenuItem shortcut="⌘V" disabled><Clipboard weight="bold" /> Paste (disabled)</DropdownMenuItem>`}
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline">PencilSimple</Button>
+            <Button variant="outline">Edit</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem shortcut="⌘X"><Scissors style={{ width: 14, height: 14 }} />Cut</DropdownMenuItem>
-            <DropdownMenuItem shortcut="⌘C"><Copy style={{ width: 14, height: 14 }} />Copy</DropdownMenuItem>
-            <DropdownMenuItem shortcut="⌘V" disabled><Clipboard style={{ width: 14, height: 14 }} />Paste (disabled)</DropdownMenuItem>
+            <DropdownMenuItem shortcut="⌘X"><Scissors weight="bold" style={{ width: 14, height: 14 }} />Cut</DropdownMenuItem>
+            <DropdownMenuItem shortcut="⌘C"><Copy weight="bold" style={{ width: 14, height: 14 }} />Copy</DropdownMenuItem>
+            <DropdownMenuItem shortcut="⌘V" disabled><Clipboard weight="bold" style={{ width: 14, height: 14 }} />Paste (disabled)</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -332,20 +332,20 @@ export default function DropdownDemo() {
       <PlaygroundSection
         title="Icon prop"
         description="Use the icon prop for consistent icon placement instead of passing icons as children."
-        code={`<DropdownMenuItem icon={<User size={14} />}>Profile</DropdownMenuItem>
-<DropdownMenuItem icon={<Gear size={14} />} shortcut="⌘,">Settings</DropdownMenuItem>
-<DropdownMenuItem icon={<Trash size={14} />} destructive>Delete</DropdownMenuItem>`}
+        code={`<DropdownMenuItem icon={<User weight="bold" size={14} />}>Profile</DropdownMenuItem>
+<DropdownMenuItem icon={<Gear weight="bold" size={14} />} shortcut="⌘,">Settings</DropdownMenuItem>
+<DropdownMenuItem icon={<Trash weight="bold" size={14} />} destructive>Delete</DropdownMenuItem>`}
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">Icon Prop Demo</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent style={{ minWidth: '180px' }}>
-            <DropdownMenuItem icon={<User style={{ width: 14, height: 14 }} />}>Profile</DropdownMenuItem>
-            <DropdownMenuItem icon={<Gear style={{ width: 14, height: 14 }} />} shortcut="⌘,">Settings</DropdownMenuItem>
-            <DropdownMenuItem icon={<Envelope style={{ width: 14, height: 14 }} />}>Messages</DropdownMenuItem>
+            <DropdownMenuItem icon={<User weight="bold" style={{ width: 14, height: 14 }} />}>Profile</DropdownMenuItem>
+            <DropdownMenuItem icon={<Gear weight="bold" style={{ width: 14, height: 14 }} />} shortcut="⌘,">Settings</DropdownMenuItem>
+            <DropdownMenuItem icon={<Envelope weight="bold" style={{ width: 14, height: 14 }} />}>Messages</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem icon={<Trash style={{ width: 14, height: 14 }} />} destructive>Delete</DropdownMenuItem>
+            <DropdownMenuItem icon={<Trash weight="bold" style={{ width: 14, height: 14 }} />} destructive>Delete</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -355,18 +355,18 @@ export default function DropdownDemo() {
         description="Show notification counts or status indicators on menu items."
         code={`<DropdownMenuItem icon={<Bell />} badge={3}>Notifications</DropdownMenuItem>
 <DropdownMenuItem icon={<Mail />} badge="New">Messages</DropdownMenuItem>
-<DropdownMenuItem icon={<Trash />} badge={99} destructive>Trash</DropdownMenuItem>`}
+<DropdownMenuItem icon={<Trash weight="bold" />} badge={99} destructive>Trash</DropdownMenuItem>`}
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">Badge Demo</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent style={{ minWidth: '200px' }}>
-            <DropdownMenuItem icon={<Envelope style={{ width: 14, height: 14 }} />} badge={3}>Inbox</DropdownMenuItem>
-            <DropdownMenuItem icon={<Users style={{ width: 14, height: 14 }} />} badge="New">Team Updates</DropdownMenuItem>
-            <DropdownMenuItem icon={<Archive style={{ width: 14, height: 14 }} />}>Archived</DropdownMenuItem>
+            <DropdownMenuItem icon={<Envelope weight="bold" style={{ width: 14, height: 14 }} />} badge={3}>Inbox</DropdownMenuItem>
+            <DropdownMenuItem icon={<Users weight="bold" style={{ width: 14, height: 14 }} />} badge="New">Team Updates</DropdownMenuItem>
+            <DropdownMenuItem icon={<Archive weight="bold" style={{ width: 14, height: 14 }} />}>Archived</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem icon={<Trash style={{ width: 14, height: 14 }} />} badge={12} destructive>Trash</DropdownMenuItem>
+            <DropdownMenuItem icon={<Trash weight="bold" style={{ width: 14, height: 14 }} />} badge={12} destructive>Trash</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </PlaygroundSection>
@@ -374,7 +374,7 @@ export default function DropdownDemo() {
       <PlaygroundSection
         title="Loading state"
         description="Show a spinner while an action is in progress. The item is disabled during loading."
-        code={`<DropdownMenuItem icon={<Cloud />} loading={syncing}>
+        code={`<DropdownMenuItem icon={<Cloud weight="bold" />} loading={syncing}>
   {syncing ? 'Syncing...' : 'Sync Now'}
 </DropdownMenuItem>`}
       >
@@ -399,7 +399,7 @@ export default function DropdownDemo() {
         <AvatarFallback>JD</AvatarFallback>
       </Avatar>
       <span>Workspace...</span>
-      <CaretDown size={12} />
+      <CaretDown weight="bold" size={12} />
     </Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end" style={{ width: '280px' }}>
@@ -414,12 +414,12 @@ export default function DropdownDemo() {
       </div>
     </div>
     <DropdownMenuSeparator />
-    <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
-    <DropdownMenuItem icon={<Gear />}>Settings</DropdownMenuItem>
-    <DropdownMenuItem icon={<Palette />}>Theme</DropdownMenuItem>
+    <DropdownMenuItem icon={<User weight="bold" />}>Profile</DropdownMenuItem>
+    <DropdownMenuItem icon={<Gear weight="bold" />}>Settings</DropdownMenuItem>
+    <DropdownMenuItem icon={<Palette weight="bold" />}>Theme</DropdownMenuItem>
     ...
     <DropdownMenuSeparator />
-    <DropdownMenuItem icon={<SignOut />}>Logout</DropdownMenuItem>
+    <DropdownMenuItem icon={<SignOut weight="bold" />}>Logout</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
       >
@@ -446,12 +446,12 @@ function LoadingDropdownDemo() {
         <Button variant="outline">Loading Demo</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent style={{ minWidth: '180px' }}>
-        <DropdownMenuItem icon={<Cloud style={{ width: 14, height: 14 }} />} loading={syncing} onSelect={handleSync}>
+        <DropdownMenuItem icon={<Cloud weight="bold" style={{ width: 14, height: 14 }} />} loading={syncing} onSelect={handleSync}>
           {syncing ? 'Syncing...' : 'Sync Now'}
         </DropdownMenuItem>
-        <DropdownMenuItem icon={<Gear style={{ width: 14, height: 14 }} />}>Settings</DropdownMenuItem>
+        <DropdownMenuItem icon={<Gear weight="bold" style={{ width: 14, height: 14 }} />}>Settings</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem icon={<SignOut style={{ width: 14, height: 14 }} />}>Log out</DropdownMenuItem>
+        <DropdownMenuItem icon={<SignOut weight="bold" style={{ width: 14, height: 14 }} />}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -468,7 +468,7 @@ function UserProfileDropdown() {
               <AvatarFallback style={{ backgroundColor: 'var(--accent)', color: 'var(--primary-foreground)', fontSize: '12px', fontWeight: 600 }}>JD</AvatarFallback>
             </Avatar>
             <span className="text-sm max-w-[120px] truncate">Workspace...</span>
-            <CaretDown style={{ width: 12, height: 12, opacity: 0.6 }} />
+            <CaretDown weight="bold" style={{ width: 12, height: 12, opacity: 0.6 }} />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" style={{ width: '280px' }}>
@@ -485,18 +485,18 @@ function UserProfileDropdown() {
           
           <DropdownMenuSeparator />
           
-          <DropdownMenuItem icon={<User style={{ width: 16, height: 16 }} />}>Profile</DropdownMenuItem>
-          <DropdownMenuItem icon={<Gear style={{ width: 16, height: 16 }} />}>Settings</DropdownMenuItem>
-          <DropdownMenuItem icon={<Palette style={{ width: 16, height: 16 }} />}>Theme</DropdownMenuItem>
-          <DropdownMenuItem icon={<ChatCircle style={{ width: 16, height: 16 }} />}>Share Your Feedback</DropdownMenuItem>
-          <DropdownMenuItem icon={<Calendar style={{ width: 16, height: 16 }} />}>My Calendar</DropdownMenuItem>
-          <DropdownMenuItem icon={<CheckSquare style={{ width: 16, height: 16 }} />}>Onboarding Checks</DropdownMenuItem>
-          <DropdownMenuItem icon={<Users style={{ width: 16, height: 16 }} />}>Digital Onboarding</DropdownMenuItem>
-          <DropdownMenuItem icon={<Gift style={{ width: 16, height: 16 }} />}>My Rewards</DropdownMenuItem>
+          <DropdownMenuItem icon={<User weight="bold" style={{ width: 16, height: 16 }} />}>Profile</DropdownMenuItem>
+          <DropdownMenuItem icon={<Gear weight="bold" style={{ width: 16, height: 16 }} />}>Settings</DropdownMenuItem>
+          <DropdownMenuItem icon={<Palette weight="bold" style={{ width: 16, height: 16 }} />}>Theme</DropdownMenuItem>
+          <DropdownMenuItem icon={<ChatCircle weight="bold" style={{ width: 16, height: 16 }} />}>Share Your Feedback</DropdownMenuItem>
+          <DropdownMenuItem icon={<Calendar weight="bold" style={{ width: 16, height: 16 }} />}>My Calendar</DropdownMenuItem>
+          <DropdownMenuItem icon={<CheckSquare weight="bold" style={{ width: 16, height: 16 }} />}>Onboarding Checks</DropdownMenuItem>
+          <DropdownMenuItem icon={<Users weight="bold" style={{ width: 16, height: 16 }} />}>Digital Onboarding</DropdownMenuItem>
+          <DropdownMenuItem icon={<Gift weight="bold" style={{ width: 16, height: 16 }} />}>My Rewards</DropdownMenuItem>
           
           <DropdownMenuSeparator />
           
-          <DropdownMenuItem icon={<SignOut style={{ width: 16, height: 16 }} />}>Logout</DropdownMenuItem>
+          <DropdownMenuItem icon={<SignOut weight="bold" style={{ width: 16, height: 16 }} />}>Logout</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

@@ -10,12 +10,12 @@ export default function FileUploadDemo() {
   const [files2, setFiles2] = useState([
     { id: '1', name: 'quarterly-report.pdf', size: 2456000, type: 'application/pdf', status: 'complete', progress: 100 },
     { id: '2', name: 'dashboard-screenshot.png', size: 845000, type: 'image/png', status: 'uploading', progress: 65 },
-    { id: '3', name: 'error-log.csv', size: 12400, type: 'text/csv', status: 'error', error: 'UploadSimple failed — retry' },
+    { id: '3', name: 'error-log.csv', size: 12400, type: 'text/csv', status: 'error', error: 'Upload failed — retry' },
   ]);
 
   return (
     <ComponentPage
-      name="File UploadSimple"
+      name="File Upload"
       description="Drag & drop file upload zone with file list, progress indicators, and validation. Supports accept filters, size limits, and multiple files."
       importCode={`import { FileUpload } from 'invin-uix/ui/file-upload';`}
     >
@@ -119,7 +119,7 @@ export default function FileUploadDemo() {
               <Image weight="bold" style={{ width: 24, height: 24, color: 'var(--accent)' }} />
             </div>
             <div className="text-center">
-              <p className="text-label font-[600]">UploadSimple cover image</p>
+              <p className="text-label font-[600]">Upload cover image</p>
               <p className="text-caption text-[var(--muted-foreground)] mt-1">PNG, JPG or WebP. Recommended 1200×630px.</p>
             </div>
             <Button variant="outline" size="sm">Browse Files</Button>
@@ -149,7 +149,7 @@ export default function FileUploadDemo() {
       {/* ─── Disabled ─────────────────────────────────────────── */}
       <PlaygroundSection
         title="Disabled"
-        description="UploadSimple is not interactive when disabled."
+        description="Upload is not interactive when disabled."
       >
         <FileUpload disabled />
       </PlaygroundSection>

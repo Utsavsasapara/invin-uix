@@ -35,14 +35,14 @@ const countries = [
 ];
 
 const integrations = [
-  { value: 'slack', label: 'Slack', icon: <Cloud style={{ width: 14, height: 14 }} />, description: 'Team messaging' },
-  { value: 'jira', label: 'Jira', icon: <Database style={{ width: 14, height: 14 }} />, description: 'Issue tracking' },
-  { value: 'pagerduty', label: 'PagerDuty', icon: <Shield style={{ width: 14, height: 14 }} />, description: 'Incident management' },
-  { value: 'datadog', label: 'Datadog', icon: <Lightning style={{ width: 14, height: 14 }} />, description: 'Monitoring & analytics' },
-  { value: 'splunk', label: 'Splunk', icon: <Database style={{ width: 14, height: 14 }} />, description: 'Log management' },
-  { value: 'crowdstrike', label: 'CrowdStrike', icon: <Shield style={{ width: 14, height: 14 }} />, description: 'Endpoint protection' },
-  { value: 'okta', label: 'Okta', icon: <Users style={{ width: 14, height: 14 }} />, description: 'Identity provider' },
-  { value: 'github', label: 'GitHub', icon: <Globe style={{ width: 14, height: 14 }} />, description: 'Code hosting' },
+  { value: 'slack', label: 'Slack', icon: <Cloud weight="bold" style={{ width: 14, height: 14 }} />, description: 'Team messaging' },
+  { value: 'jira', label: 'Jira', icon: <Database weight="bold" style={{ width: 14, height: 14 }} />, description: 'Issue tracking' },
+  { value: 'pagerduty', label: 'PagerDuty', icon: <Shield weight="bold" style={{ width: 14, height: 14 }} />, description: 'Incident management' },
+  { value: 'datadog', label: 'Datadog', icon: <Lightning weight="bold" style={{ width: 14, height: 14 }} />, description: 'Monitoring & analytics' },
+  { value: 'splunk', label: 'Splunk', icon: <Database weight="bold" style={{ width: 14, height: 14 }} />, description: 'Log management' },
+  { value: 'crowdstrike', label: 'CrowdStrike', icon: <Shield weight="bold" style={{ width: 14, height: 14 }} />, description: 'Endpoint protection' },
+  { value: 'okta', label: 'Okta', icon: <Users weight="bold" style={{ width: 14, height: 14 }} />, description: 'Identity provider' },
+  { value: 'github', label: 'GitHub', icon: <Globe weight="bold" style={{ width: 14, height: 14 }} />, description: 'Code hosting' },
 ];
 
 const teamMembers = [

@@ -34,7 +34,7 @@ export default function CollapsibleDemo() {
                 <span className="text-label font-[500]">Click to expand</span>
                 <CollapsibleTrigger asChild>
                   <Button variant="ghost" size="icon-sm" disabled={props.disabled}>
-                    <CaretDown style={{ width: 14, height: 14 }} />
+                    <CaretDown weight="bold" style={{ width: 14, height: 14 }} />
                   </Button>
                 </CollapsibleTrigger>
               </div>
@@ -74,7 +74,7 @@ export default function CollapsibleDemo() {
               </div>
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="icon-sm">
-                  <CaretDown style={{ width: 14, height: 14, transition: 'transform 200ms', transform: open1 ? 'rotate(180deg)' : 'rotate(0)' }} />
+                  <CaretDown weight="bold" style={{ width: 14, height: 14, transition: 'transform 200ms', transform: open1 ? 'rotate(180deg)' : 'rotate(0)' }} />
                 </Button>
               </CollapsibleTrigger>
             </div>
@@ -100,8 +100,8 @@ export default function CollapsibleDemo() {
           <Collapsible defaultOpen>
             <CollapsibleTrigger asChild>
               <Button variant="outline" className="w-full justify-between">
-                <span className="flex items-center gap-2"><Gear style={{ width: 14, height: 14 }} /> Advanced Gear</span>
-                <CaretDown style={{ width: 14, height: 14 }} />
+                <span className="flex items-center gap-2"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Advanced Settings</span>
+                <CaretDown weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -140,9 +140,9 @@ export default function CollapsibleDemo() {
             <Collapsible key={section.title}>
               <CollapsibleTrigger asChild>
                 <button className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition-colors cursor-pointer text-left">
-                  <section.icon style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+                  <section.icon weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                   <span className="text-label font-[500] flex-1">{section.title}</span>
-                  <CaretRight style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                  <CaretRight weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
@@ -165,7 +165,7 @@ export default function CollapsibleDemo() {
             <CollapsibleTrigger asChild>
               <Button variant="outline" disabled className="w-full justify-between">
                 <span>Locked section</span>
-                <CaretDown style={{ width: 14, height: 14 }} />
+                <CaretDown weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent>

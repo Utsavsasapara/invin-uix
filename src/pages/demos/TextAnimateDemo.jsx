@@ -98,7 +98,7 @@ export default function TextAnimateDemo() {
               Security Operations Center
             </TextAnimate>
             <Button variant="outline" size="sm" onClick={resetAnimation}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} /> Replay Animation
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} /> Replay Animation
             </Button>
           </div>
         )}
@@ -141,7 +141,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">fadeIn</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('fadeIn')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.fadeIn} animation="fadeIn" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -156,7 +156,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">blurIn</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurIn')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.blurIn} animation="blurIn" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -171,7 +171,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">blurInUp</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurInUp')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.blurInUp} animation="blurInUp" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -186,7 +186,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">slideUp</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideUp')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.slideUp} animation="slideUp" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -201,7 +201,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">slideLeft</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideLeft')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.slideLeft} animation="slideLeft" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -216,7 +216,7 @@ export default function TextAnimateDemo() {
             <div className="flex items-center justify-between">
               <Badge variant="secondary">scaleUp</Badge>
               <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('scaleUp')}>
-                <ArrowClockwise style={{ width: 14, height: 14 }} />
+                <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
             <TextAnimate key={animationKeys.scaleUp} animation="scaleUp" by="word" startOnView={false} className="text-[18px] font-medium">
@@ -380,7 +380,7 @@ export default function TextAnimateDemo() {
 
       <div className="flex justify-center pt-4">
         <Button onClick={resetAnimation}>
-          <ArrowClockwise style={{ width: 16, height: 16 }} /> Replay All Animations
+          <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} /> Replay All Animations
         </Button>
       </div>
 

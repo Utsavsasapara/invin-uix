@@ -34,7 +34,7 @@ const processNodeTypes = { processNode: ProcessNode };
 
 const processNodes = [
   { id: '1', type: 'processNode', position: { x: 50, y: 40 }, data: { title: 'Customer initiates checkout', subtitle: 'POST /create-checkout-session', color: 'var(--ok)' } },
-  { id: '2', type: 'processNode', position: { x: 50, y: 140 }, data: { title: 'Return Checkout Session', subtitle: 'session_id + url', color: 'var(--accent)', icon: <Shield style={{ width: 14, height: 14, color: 'var(--accent)' }} /> } },
+  { id: '2', type: 'processNode', position: { x: 50, y: 140 }, data: { title: 'Return Checkout Session', subtitle: 'session_id + url', color: 'var(--accent)', icon: <Shield weight="bold" style={{ width: 14, height: 14, color: 'var(--accent)' }} /> } },
   { id: '3', type: 'processNode', position: { x: 350, y: 90 }, data: { title: 'Redirect customer to url from Checkout Session', color: 'var(--degraded)' } },
   { id: '4', type: 'processNode', position: { x: 650, y: 90 }, data: { title: 'Customer completes payment', subtitle: 'Stripe handles PCI compliance', color: 'var(--chart-5, #8b5cf6)' } },
   { id: '5', type: 'processNode', position: { x: 350, y: 200 }, data: { title: 'Customer returns to your application', subtitle: 'success_url redirect', color: 'var(--ok)' } },
@@ -135,7 +135,7 @@ function SurveyNode({ data }) {
         className="h-8 w-8 rounded-full flex items-center justify-center shrink-0"
         style={{ backgroundColor: data.iconBg || 'var(--secondary)' }}
       >
-        {data.icon || <ChatCircle style={{ width: 14, height: 14, color: data.iconColor || 'var(--foreground)' }} />}
+        {data.icon || <ChatCircle weight="bold" style={{ width: 14, height: 14, color: data.iconColor || 'var(--foreground)' }} />}
       </div>
 
       {/* Label */}
@@ -159,12 +159,12 @@ function SurveyNode({ data }) {
 const surveyNodeTypes = { surveyNode: SurveyNode };
 
 const surveyNodes = [
-  { id: 's1', type: 'surveyNode', position: { x: 30, y: 100 }, data: { title: 'Starting logic', subtitle: 'based on...', iconBg: '#1f1f1f', icon: <Play style={{ width: 14, height: 14, color: '#fff' }} />, showAdd: true } },
-  { id: 's2', type: 'surveyNode', position: { x: 230, y: 100 }, data: { title: 'WS. Welcome!', iconBg: '#333', icon: <Play style={{ width: 12, height: 12, color: '#fff' }} /> } },
-  { id: 's3', type: 'surveyNode', position: { x: 420, y: 50 }, data: { title: 'S1. Hello', subtitle: 'good to...', iconBg: 'var(--ok)', icon: <ChatCircle style={{ width: 12, height: 12, color: '#fff' }} />, showAdd: true } },
-  { id: 's4', type: 'surveyNode', position: { x: 420, y: 150 }, data: { title: '1. Hello stranger!', subtitle: "What's ...", iconBg: 'var(--accent)', icon: <ChatCircle style={{ width: 12, height: 12, color: '#fff' }} /> } },
-  { id: 's5', type: 'surveyNode', position: { x: 640, y: 100 }, data: { title: '2. How would you', subtitle: 'rate this ...', iconBg: 'var(--degraded)', icon: <Star style={{ width: 12, height: 12, color: '#fff' }} />, showAdd: true } },
-  { id: 's6', type: 'surveyNode', position: { x: 860, y: 100 }, data: { title: 'A. All done!', subtitle: 'Thanks ...', iconBg: '#333', icon: <Play style={{ width: 12, height: 12, color: '#fff' }} /> } },
+  { id: 's1', type: 'surveyNode', position: { x: 30, y: 100 }, data: { title: 'Starting logic', subtitle: 'based on...', iconBg: '#1f1f1f', icon: <Play weight="bold" style={{ width: 14, height: 14, color: '#fff' }} />, showAdd: true } },
+  { id: 's2', type: 'surveyNode', position: { x: 230, y: 100 }, data: { title: 'WS. Welcome!', iconBg: '#333', icon: <Play weight="bold" style={{ width: 12, height: 12, color: '#fff' }} /> } },
+  { id: 's3', type: 'surveyNode', position: { x: 420, y: 50 }, data: { title: 'S1. Hello', subtitle: 'good to...', iconBg: 'var(--ok)', icon: <ChatCircle weight="bold" style={{ width: 12, height: 12, color: '#fff' }} />, showAdd: true } },
+  { id: 's4', type: 'surveyNode', position: { x: 420, y: 150 }, data: { title: '1. Hello stranger!', subtitle: "What's ...", iconBg: 'var(--accent)', icon: <ChatCircle weight="bold" style={{ width: 12, height: 12, color: '#fff' }} /> } },
+  { id: 's5', type: 'surveyNode', position: { x: 640, y: 100 }, data: { title: '2. How would you', subtitle: 'rate this ...', iconBg: 'var(--degraded)', icon: <Star weight="bold" style={{ width: 12, height: 12, color: '#fff' }} />, showAdd: true } },
+  { id: 's6', type: 'surveyNode', position: { x: 860, y: 100 }, data: { title: 'A. All done!', subtitle: 'Thanks ...', iconBg: '#333', icon: <Play weight="bold" style={{ width: 12, height: 12, color: '#fff' }} /> } },
 ];
 
 const surveyEdges = [

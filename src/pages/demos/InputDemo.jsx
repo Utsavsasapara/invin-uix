@@ -220,12 +220,12 @@ export default function InputDemo() {
       <PlaygroundSection
         title="With icons"
         description="Pass leftIcon / rightIcon and the input adds the icon plus the right padding for you — no manual positioning."
-        code={`<Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
+        code={`<Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="Search..." />
 <Input leftIcon={<Envelope weight="bold" style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
 <Input rightIcon={<Check weight="bold" style={{ width: 16, height: 16 }} />} defaultValue="Available" />`}
       >
         <div className="space-y-3 w-full max-w-sm">
-          <Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="MagnifyingGlass..." />
+          <Input leftIcon={<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />} placeholder="Search..." />
           <Input leftIcon={<Envelope weight="bold" style={{ width: 16, height: 16 }} />} type="email" placeholder="Email address" />
           <Input leftIcon={<User weight="bold" style={{ width: 16, height: 16 }} />} placeholder="Username" />
           <Input rightIcon={<Check weight="bold" style={{ width: 16, height: 16, color: 'var(--ok)' }} />} defaultValue="username-available" />
@@ -324,7 +324,7 @@ export default function InputDemo() {
 
       <PlaygroundSection
         title="Input with button"
-        description="MagnifyingGlass bar or email subscribe pattern with inline button."
+        description="Search bar or email subscribe pattern with inline button."
         code={`<div className="flex gap-2">
   <div className="flex-1">
     <Input placeholder="Enter email..." />

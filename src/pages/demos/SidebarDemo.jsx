@@ -13,7 +13,7 @@ import {
 } from 'invin-uix/ui/icons';
 import { useTheme } from '../../useTheme.jsx';
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
 const demoItems = [
   {
@@ -29,7 +29,7 @@ const demoItems = [
     children: [
       { key: 'security', label: 'Security', icon: icon(Shield) },
       { key: 'activity', label: 'Pulse Log', icon: icon(Pulse) },
-      { key: 'settings', label: 'Gear', icon: icon(Gear) },
+      { key: 'settings', label: 'Settings', icon: icon(Gear) },
     ],
   },
 ];
@@ -114,7 +114,7 @@ import { Menu } from 'invin-uix/ui/menu';
 import { Avatar, AvatarFallback } from 'invin-uix/ui/avatar';
 import { SquaresFour, Users, Gear, FileText, Shield, Pulse } from 'invin-uix/ui/icons';
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
 const menuItems = [
   {

@@ -2297,9 +2297,9 @@ const KITCHEN_SINK_COLUMNS = [
     cell: ({ value }) => {
       const color =
         value >= 90
-          ? 'text-red-600 dark:text-red-400 font-bold'
+          ? 'text-[var(--error)] font-bold'
           : value >= 70
-          ? 'text-amber-600 dark:text-amber-400 font-semibold'
+          ? 'text-[var(--degraded)] font-semibold'
           : 'text-[var(--foreground)]';
       return <span className={`font-mono text-xs ${color}`}>{value}</span>;
     },

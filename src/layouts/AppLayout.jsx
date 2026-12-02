@@ -18,7 +18,7 @@ import logoFull from '../assets/main-logo-invinsense-for-darkMode.svg';
 import logoFullLightMode from '../assets/main-logo-invinsense-for-lightMode.svg';
 import logoSmall from '../assets/small-logo-soar.svg';
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
 // ─── Sidebar nav ─────────────────────────────────────────────────────────────
 // Components (/components) is its own full layout — we open it as a normal link
@@ -101,8 +101,8 @@ export default function AppLayout() {
               <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                 <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)}>
                   {dark
-                    ? <Sun  style={{ width: 16, height: 16 }} />
-                    : <Moon style={{ width: 16, height: 16 }} />}
+                    ? <Sun  weight="bold" style={{ width: 16, height: 16 }} />
+                    : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>
             </div>

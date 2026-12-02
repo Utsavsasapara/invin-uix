@@ -29,6 +29,7 @@ import {
   CheckCircle,
   DotsThreeVertical,
   Info,
+  House,
 } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
@@ -48,9 +49,9 @@ const frameworkData = {
     statusDistribution: [
       { name: 'Not Assessed', value: 128, color: 'var(--muted-foreground)' },
       { name: 'Non Compliant', value: 0, color: 'var(--error)' },
-      { name: 'Partially Compliant', value: 0, color: '#eab308' },
+      { name: 'Partially Compliant', value: 0, color: 'var(--pending)' },
       { name: 'Compliant', value: 25, color: 'var(--ok)' },
-      { name: 'Not Applicable', value: 0, color: '#6b7280' },
+      { name: 'Not Applicable', value: 0, color: 'var(--idle)' },
     ],
     domainBreakdown: [
       { name: 'Security Operations', notAssessed: 40, nonCompliant: 0, partial: 0, compliant: 5, notApplicable: 0 },
@@ -143,9 +144,9 @@ function StatusBadge({ status }) {
   const variants = {
     'Not Assessed': { bg: 'var(--secondary)', color: 'var(--muted-foreground)', border: 'var(--border)' },
     'Non Compliant': { bg: 'color-mix(in srgb, var(--error) 15%, transparent)', color: 'var(--error)', border: 'var(--error)' },
-    'Partially Compliant': { bg: 'color-mix(in srgb, #eab308 15%, transparent)', color: '#eab308', border: '#eab308' },
+    'Partially Compliant': { bg: 'color-mix(in srgb, var(--pending) 15%, transparent)', color: 'var(--pending)', border: 'var(--pending)' },
     'Compliant': { bg: 'color-mix(in srgb, var(--ok) 15%, transparent)', color: 'var(--ok)', border: 'var(--ok)' },
-    'Not Applicable': { bg: 'var(--secondary)', color: '#6b7280', border: '#6b7280' },
+    'Not Applicable': { bg: 'var(--secondary)', color: 'var(--idle)', border: 'var(--idle)' },
   };
 
   const style = variants[status] || variants['Not Assessed'];
@@ -197,9 +198,10 @@ function ControlProgressRing({ passed, total }) {
           />
         </svg>
         {isComplete && (
-          <CheckCircle 
-            className="absolute inset-0 m-auto" 
-            style={{ width: 12, height: 12, color: 'var(--ok)' }} 
+          <CheckCircle
+            weight="bold"
+            className="absolute inset-0 m-auto"
+            style={{ width: 12, height: 12, color: 'var(--ok)' }}
           />
         )}
       </div>
@@ -236,7 +238,7 @@ export default function GsosFrameworkInsights() {
       {/* ─── Page Header ──────────────────────────────────────── */}
       <div>
         <p className="text-[12px] text-[var(--muted-foreground)]">
-          <span className="text-[var(--accent)]">🏠 Home</span> › 
+          <span className="text-[var(--accent)] inline-flex items-center gap-1"><House weight="bold" style={{ width: 12, height: 12 }} />Home</span> ›
           <span className="text-[var(--accent)]"> Compliance</span> › 
           <span className="text-[var(--accent)]"> Frameworks</span> › Insights
         </p>
@@ -315,7 +317,7 @@ export default function GsosFrameworkInsights() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-[14px]">Status Distribution</CardTitle>
-                <Info style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <Info weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               </div>
             </CardHeader>
             <CardContent>
@@ -324,12 +326,8 @@ export default function GsosFrameworkInsights() {
                 <div className="relative">
                   <PieChart
                     data={statusChartData}
-                    dataKey="value"
-                    nameKey="name"
-                    innerRadius={50}
-                    outerRadius={70}
+                    donut
                     height={180}
-                    width={180}
                     showLegend={false}
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -397,9 +395,9 @@ export default function GsosFrameworkInsights() {
               <div className="flex flex-wrap gap-3 mt-4 text-[10px] text-[var(--muted-foreground)]">
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--muted-foreground)]"></span> Not Assessed</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--error)]"></span> Non Compliant</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[#eab308]"></span> Partially Compliant</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--pending)]"></span> Partially Compliant</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--ok)]"></span> Compliant</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[#6b7280]"></span> Not Applicable</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-[var(--idle)]"></span> Not Applicable</span>
               </div>
             </CardContent>
           </Card>
@@ -409,9 +407,10 @@ export default function GsosFrameworkInsights() {
       {/* ─── Search & Export Bar ──────────────────────────────── */}
       <div className="flex items-center justify-between gap-4">
         <div className="relative">
-          <MagnifyingGlass 
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" 
-            style={{ width: 16, height: 16 }} 
+          <MagnifyingGlass
+            weight="bold"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+            style={{ width: 16, height: 16 }}
           />
           <Input
             placeholder="Search controls..."
@@ -422,14 +421,14 @@ export default function GsosFrameworkInsights() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm">
-            <Download style={{ width: 14, height: 14 }} />
+            <Download weight="bold" style={{ width: 14, height: 14 }} />
             Export
           </Button>
           <Button variant="ghost" size="icon-sm">
-            <CaretUpDown style={{ width: 16, height: 16 }} />
+            <CaretUpDown weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
           <Button variant="ghost" size="icon-sm">
-            <X style={{ width: 16, height: 16 }} />
+            <X weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
         </div>
       </div>
@@ -487,7 +486,7 @@ export default function GsosFrameworkInsights() {
                       </TableCell>
                       <TableCell>
                         <Button variant="ghost" size="icon-sm">
-                          <DotsThreeVertical style={{ width: 16, height: 16 }} />
+                          <DotsThreeVertical weight="bold" style={{ width: 16, height: 16 }} />
                         </Button>
                       </TableCell>
                     </TableRow>

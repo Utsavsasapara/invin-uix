@@ -10,7 +10,7 @@ import {
   SignOut, Bell, BookmarkSimple, Lightning
 } from 'invin-uix/ui/icons';
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
 export default function MenuDemo() {
   const [hSelected, setHSelected] = useState(['home']);
@@ -65,7 +65,7 @@ export default function MenuDemo() {
   selectedKeys={['home']}
   onClick={({ key }) => setSelected([key])}
   items={[
-    { key: 'home', label: 'Home', icon: <House /> },
+    { key: 'home', label: 'Home', icon: <House weight="bold" /> },
     { key: 'products', label: 'Products' },
     { key: 'about', label: 'About' },
     { key: 'contact', label: 'Contact' },
@@ -94,7 +94,7 @@ export default function MenuDemo() {
   mode="horizontal"
   selectedKeys={['home']}
   items={[
-    { key: 'home', label: 'Home', icon: <House /> },
+    { key: 'home', label: 'Home', icon: <House weight="bold" /> },
     {
       key: 'docs', label: 'Documentation',
       children: [
@@ -197,11 +197,11 @@ export default function MenuDemo() {
   mode="vertical"
   selectedKeys={['dashboard']}
   items={[
-    { key: 'dashboard', label: 'Dashboard', icon: <House />, description: 'Overview & metrics' },
-    { key: 'inbox', label: 'Inbox', icon: <Tray />, extra: <Badge>5</Badge> },
-    { key: 'reports', label: 'Reports', icon: <BarChart />, extra: <Badge variant="success" size="sm">New</Badge> },
+    { key: 'dashboard', label: 'Dashboard', icon: <House weight="bold" />, description: 'Overview & metrics' },
+    { key: 'inbox', label: 'Inbox', icon: <Tray weight="bold" />, extra: <Badge>5</Badge> },
+    { key: 'reports', label: 'Reports', icon: <BarChart weight="bold" />, extra: <Badge variant="success" size="sm">New</Badge> },
     { key: 'divider1', type: 'divider', label: '' },
-    { key: 'logout', label: 'Logout', icon: <SignOut />, danger: true },
+    { key: 'logout', label: 'Logout', icon: <SignOut weight="bold" />, danger: true },
   ]}
 />`}
       >
@@ -212,7 +212,7 @@ export default function MenuDemo() {
             onClick={({ key }) => setVSelected([key])}
             items={[
               { key: 'dashboard', label: 'Dashboard', icon: icon(House), description: 'Overview & metrics' },
-              { key: 'inbox', label: 'Inbox', icon: icon(Tray), extra: <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '18px', height: '18px', padding: '0 5px', borderRadius: '9px', backgroundColor: 'var(--error, #dc2626)', color: '#fff', fontSize: '11px', fontWeight: 600, lineHeight: 1 }}>5</span> },
+              { key: 'inbox', label: 'Inbox', icon: icon(Tray), extra: <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '18px', height: '18px', padding: '0 5px', borderRadius: '9px', backgroundColor: 'var(--error, #dc2626)', color: 'var(--primary-foreground)', fontSize: '11px', fontWeight: 600, lineHeight: 1 }}>5</span> },
               { key: 'calendar', label: 'Calendar', icon: icon(Calendar) },
               { key: 'reports', label: 'Reports', icon: icon(BarChart), extra: <Badge variant="success" size="sm">New</Badge> },
               { key: 'divider1', type: 'divider', label: '' },
@@ -231,9 +231,9 @@ export default function MenuDemo() {
   selectedKeys={['opt1']}
   defaultOpenKeys={['navigation']}
   items={[
-    { key: 'home', label: 'Home', icon: <House /> },
+    { key: 'home', label: 'Home', icon: <House weight="bold" /> },
     {
-      key: 'navigation', label: 'Navigation', icon: <Envelope />,
+      key: 'navigation', label: 'Navigation', icon: <Envelope weight="bold" />,
       children: [
         { key: 'opt1', label: 'Option 1' },
         { key: 'opt2', label: 'Option 2' },
@@ -241,8 +241,8 @@ export default function MenuDemo() {
     },
     { key: 'admin', type: 'group', label: 'Admin',
       children: [
-        { key: 'users', label: 'Users', icon: <Users /> },
-        { key: 'settings', label: 'Settings', icon: <Gear /> },
+        { key: 'users', label: 'Users', icon: <Users weight="bold" /> },
+        { key: 'settings', label: 'Settings', icon: <Gear weight="bold" /> },
       ]
     },
   ]}
@@ -268,7 +268,7 @@ export default function MenuDemo() {
                 key: 'features', label: 'Features', icon: icon(Lightning),
                 children: [
                   { key: 'feature1', label: 'Analytics' },
-                  { key: 'feature2', label: 'Notifications', extra: <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '18px', height: '18px', padding: '0 5px', borderRadius: '9px', backgroundColor: 'var(--error, #dc2626)', color: '#fff', fontSize: '11px', fontWeight: 600, lineHeight: 1 }}>3</span> },
+                  { key: 'feature2', label: 'Notifications', extra: <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '18px', height: '18px', padding: '0 5px', borderRadius: '9px', backgroundColor: 'var(--error, #dc2626)', color: 'var(--primary-foreground)', fontSize: '11px', fontWeight: 600, lineHeight: 1 }}>3</span> },
                   { key: 'feature3', label: 'Integrations' },
                 ]
               },
@@ -357,16 +357,16 @@ export default function MenuDemo() {
   collapsedTooltip={true}
   selectedKeys={['dashboard']}
   items={[
-    { key: 'dashboard', label: 'Dashboard', icon: <House /> },
-    { key: 'inbox', label: 'Inbox', icon: <Tray /> },
+    { key: 'dashboard', label: 'Dashboard', icon: <House weight="bold" /> },
+    { key: 'inbox', label: 'Inbox', icon: <Tray weight="bold" /> },
     {
-      key: 'navigation', label: 'Navigation', icon: <Envelope />,
+      key: 'navigation', label: 'Navigation', icon: <Envelope weight="bold" />,
       children: [
         { key: 'opt1', label: 'Option 1' },
         { key: 'opt2', label: 'Option 2' },
       ]
     },
-    { key: 'settings', label: 'Settings', icon: <Gear /> },
+    { key: 'settings', label: 'Settings', icon: <Gear weight="bold" /> },
   ]}
 />`}
       >
@@ -436,9 +436,9 @@ export default function MenuDemo() {
         code={`<Menu
   mode="vertical"
   items={[
-    { key: 'active', label: 'Active Item', icon: <Bell /> },
-    { key: 'disabled', label: 'Disabled Item', icon: <BookmarkSimple />, disabled: true },
-    { key: 'normal', label: 'Normal Item', icon: <FileText /> },
+    { key: 'active', label: 'Active Item', icon: <Bell weight="bold" /> },
+    { key: 'disabled', label: 'Disabled Item', icon: <BookmarkSimple weight="bold" />, disabled: true },
+    { key: 'normal', label: 'Normal Item', icon: <FileText weight="bold" /> },
   ]}
 />`}
       >

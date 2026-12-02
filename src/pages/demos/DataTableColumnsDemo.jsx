@@ -642,8 +642,8 @@ function CustomMenuTable() {
           {ctx.sortDirection && (
             <DropdownMenuItem
               icon={ctx.sortDirection === 'asc'
-                ? <SortAscending size={16} className="text-[var(--accent)]" />
-                : <SortDescending size={16} className="text-[var(--accent)]" />
+                ? <SortAscending size={16} weight="bold" className="text-[var(--accent)]" />
+                : <SortDescending size={16} weight="bold" className="text-[var(--accent)]" />
               }
               disabled
             >
@@ -653,7 +653,7 @@ function CustomMenuTable() {
 
           {/* col — per-column data, independent of live state */}
           <DropdownMenuItem
-            icon={<Star size={16} weight={starred.includes(col.id) ? 'fill' : 'regular'} />}
+            icon={<Star size={16} weight={starred.includes(col.id) ? 'fill' : 'bold'} />}
             onClick={() =>
               setStarred(prev =>
                 prev.includes(col.id)
@@ -712,8 +712,8 @@ function ColumnHeaderMenuCustomExample() {
             {ctx.sortDirection && (
               <DropdownMenuItem
                 icon={ctx.sortDirection === 'asc'
-                  ? <SortAscending size={16} className="text-[var(--accent)]" />
-                  : <SortDescending size={16} className="text-[var(--accent)]" />
+                  ? <SortAscending size={16} weight="bold" className="text-[var(--accent)]" />
+                  : <SortDescending size={16} weight="bold" className="text-[var(--accent)]" />
                 }
                 disabled
               >
@@ -721,7 +721,7 @@ function ColumnHeaderMenuCustomExample() {
               </DropdownMenuItem>
             )}
             <DropdownMenuItem
-              icon={<Star size={16} weight={starred.includes(col.id) ? 'fill' : 'regular'} className={starred.includes(col.id) ? 'text-[var(--accent)]' : ''} />}
+              icon={<Star size={16} weight={starred.includes(col.id) ? 'fill' : 'bold'} className={starred.includes(col.id) ? 'text-[var(--accent)]' : ''} />}
               onClick={() =>
                 setStarred(prev =>
                   prev.includes(col.id)
@@ -733,7 +733,7 @@ function ColumnHeaderMenuCustomExample() {
               {starred.includes(col.id) ? 'Unstar Column' : 'Star Column'}
             </DropdownMenuItem>
             <DropdownMenuItem
-              icon={<Copy size={16} />}
+              icon={<Copy size={16} weight="bold" />}
               onClick={() => navigator.clipboard?.writeText(col.id)}
             >
               Copy Column ID

@@ -3,10 +3,11 @@ import { Card } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Button } from 'invin-uix/ui/button';
 import { Progress } from 'invin-uix/ui/progress';
-import { 
+import {
   Plus,
   Download,
   ArrowRight,
+  House,
 } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
@@ -174,7 +175,7 @@ function FrameworkCard({ framework, onClick }) {
           </div>
           {/* Download */}
           <Button variant="ghost" size="icon-sm">
-            <Download style={{ width: 14, height: 14 }} />
+            <Download weight="bold" style={{ width: 14, height: 14 }} />
           </Button>
         </div>
 
@@ -205,7 +206,7 @@ function FrameworkCard({ framework, onClick }) {
         {/* Insights Link */}
         <div className="mt-3 pt-3 border-t border-[var(--border)]">
           <button className="text-[12px] text-[var(--accent)] font-medium flex items-center gap-1 hover:underline">
-            Insights <ArrowRight style={{ width: 12, height: 12 }} />
+            Insights <ArrowRight weight="bold" style={{ width: 12, height: 12 }} />
           </button>
         </div>
       </div>
@@ -223,7 +224,7 @@ export default function GsosFrameworks() {
       {/* ─── Page Header ──────────────────────────────────────── */}
       <div>
         <p className="text-[12px] text-[var(--muted-foreground)]">
-          <span className="text-[var(--accent)]">🏠 Home</span> › 
+          <span className="text-[var(--accent)] inline-flex items-center gap-1"><House weight="bold" style={{ width: 12, height: 12 }} />Home</span> ›
           <span className="text-[var(--accent)]"> Compliance</span> › Frameworks
         </p>
         <h1 className="text-[24px] font-bold text-[var(--foreground)] mt-1">
@@ -262,9 +263,9 @@ export default function GsosFrameworks() {
               <span className="text-[12px] font-semibold text-[var(--ok)]">{summaryStats.passed}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#eab308]"></span>
+              <span className="w-2 h-2 rounded-full bg-[var(--pending)]"></span>
               <span className="text-[12px] text-[var(--muted-foreground)]">Pending:</span>
-              <span className="text-[12px] font-semibold text-[#eab308]">{summaryStats.pending}</span>
+              <span className="text-[12px] font-semibold text-[var(--pending)]">{summaryStats.pending}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
@@ -277,7 +278,7 @@ export default function GsosFrameworks() {
         {/* Enroll Button */}
         <div className="mt-4">
           <Button className="bg-[var(--accent)] hover:bg-[var(--accent-hover)]">
-            <Plus style={{ width: 14, height: 14 }} />
+            <Plus weight="bold" style={{ width: 14, height: 14 }} />
             Enroll Framework
           </Button>
         </div>

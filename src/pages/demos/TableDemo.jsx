@@ -1,5 +1,5 @@
-import { useState, useCallback } from 'react';
-import { ComponentPage, PropsTable, PlaygroundControls, PlaygroundPreview, PlaygroundCodeSection } from '../../components/PlaygroundSection.jsx';
+import { useState } from 'react';
+import { ComponentPage, PropsTable, PlaygroundControls, PlaygroundPreview, PlaygroundCodeSection, CodeBlock } from '../../components/PlaygroundSection.jsx';
 import { 
   Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption,
   TableSortableHead, TableSkeleton, TableEmptyState, TableStickyColumn, TableResponsiveWrapper
@@ -11,7 +11,7 @@ import { Button } from 'invin-uix/ui/button';
 import { Checkbox } from 'invin-uix/ui/checkbox';
 import { Separator } from 'invin-uix/ui/separator';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'invin-uix/ui/tabs';
-import { DotsThree, Plus, MagnifyingGlass, Copy, Check, Code } from 'invin-uix/ui/icons';
+import { DotsThree, Plus, MagnifyingGlass, Check } from 'invin-uix/ui/icons';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // MOCK DATA
@@ -48,33 +48,6 @@ const metrics = [
 // UTILITY COMPONENTS
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function CodePreview({ code, title = 'Code' }) {
-  const [copied, setCopied] = useState(false);
-  
-  const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(code.trim());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [code]);
-
-  return (
-    <div className="relative mt-4">
-      <div className="flex items-center justify-between px-4 py-2 bg-[var(--secondary)]/50 border border-[var(--border)] border-b-0 rounded-t-lg">
-        <div className="flex items-center gap-2">
-          <Code style={{ width: 14, height: 14 }} className="text-[var(--muted-foreground)]" />
-          <span className="text-xs font-medium text-[var(--muted-foreground)]">{title}</span>
-        </div>
-        <Button variant="ghost" size="icon-sm" onClick={handleCopy}>
-          {copied ? <Check style={{ width: 14, height: 14 }} className="text-[var(--ok)]" /> : <Copy style={{ width: 14, height: 14 }} />}
-        </Button>
-      </div>
-      <pre className="p-4 text-[13px] font-mono bg-[var(--background)] border border-[var(--border)] rounded-b-lg overflow-x-auto max-h-[400px] overflow-y-auto">
-        <code className="text-[var(--foreground)]">{code.trim()}</code>
-      </pre>
-    </div>
-  );
-}
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // HERO SHOWCASE
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -91,7 +64,7 @@ function HeroShowcase() {
           </p>
         </div>
         <Button size="sm">
-          <Plus style={{ width: 14, height: 14 }} className="mr-1.5" />
+          <Plus weight="bold" style={{ width: 14, height: 14 }} className="mr-1.5" />
           Invite Member
         </Button>
       </div>
@@ -143,7 +116,7 @@ function HeroShowcase() {
               </TableCell>
               <TableCell>
                 <Button variant="ghost" size="icon-sm">
-                  <DotsThree style={{ width: 16, height: 16 }} />
+                  <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </TableCell>
             </TableRow>
@@ -168,7 +141,7 @@ function ToggleControl({ label, checked, onChange }) {
       `}
     >
       <span className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${checked ? 'bg-[var(--accent)]' : 'bg-[var(--secondary)] border border-[var(--border)]'}`}>
-        {checked && <Check style={{ width: 10, height: 10 }} className="text-white" />}
+        {checked && <Check weight="bold" style={{ width: 10, height: 10 }} className="text-white" />}
       </span>
       <span className="font-medium whitespace-nowrap">{label}</span>
     </button>
@@ -338,7 +311,7 @@ function TablePlayground() {
 
         {/* Code */}
         <PlaygroundCodeSection>
-          <CodePreview code={code} title="JSX" />
+          <CodeBlock code={code} />
         </PlaygroundCodeSection>
       </Card>
     </div>
@@ -478,7 +451,7 @@ const handleSort = (column) => {
           {sortColumn ? `${sortColumn} (${sortDirection})` : 'none'}
         </code> — Click headers to sort. Supports keyboard (Enter/Space).
       </p>
-      <CodePreview code={code} title="Sortable Table" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -557,7 +530,7 @@ function StickyHeaderExample() {
       <p className="text-xs text-[var(--muted-foreground)]">
         Scroll the container to see the header remain fixed at the top.
       </p>
-      <CodePreview code={code} title="stickyHeader" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -593,7 +566,7 @@ function SkeletonExample() {
         <p className="text-sm text-[var(--muted-foreground)] mb-3">Custom column widths:</p>
         <TableSkeleton rows={4} columns={5} columnWidths={['10%', '30%', '20%', '20%', '20%']} />
       </div>
-      <CodePreview code={code} title="TableSkeleton" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -609,12 +582,12 @@ function EmptyStateExample() {
 <TableEmptyState 
   title="No results"
   description="Try adjusting your search or filters."
-  action={<Button size="sm"><Plus /> New Invoice</Button>}
+  action={<Button size="sm"><Plus weight="bold" /> New Invoice</Button>}
 />
 
 // Custom icon
 <TableEmptyState 
-  icon={<MagnifyingGlass className="w-12 h-12" />}
+  icon={<MagnifyingGlass weight="bold" className="w-12 h-12" />}
   title="No search results"
   description="Try different keywords."
 />
@@ -649,7 +622,7 @@ function EmptyStateExample() {
           <TableEmptyState 
             title="No results"
             description="Try adjusting your search or filters."
-            action={<Button size="sm"><Plus style={{ width: 14, height: 14 }} className="mr-1" /> New Invoice</Button>}
+            action={<Button size="sm"><Plus weight="bold" style={{ width: 14, height: 14 }} className="mr-1" /> New Invoice</Button>}
           />
         </div>
       </div>
@@ -657,7 +630,7 @@ function EmptyStateExample() {
         <p className="text-sm text-[var(--muted-foreground)] mb-3">Custom icon:</p>
         <div className="border border-[var(--border)] rounded-lg">
           <TableEmptyState 
-            icon={<MagnifyingGlass style={{ width: 48, height: 48 }} className="text-[var(--muted-foreground)]/50" />}
+            icon={<MagnifyingGlass weight="bold" style={{ width: 48, height: 48 }} className="text-[var(--muted-foreground)]/50" />}
             title="No search results"
             description="Try different keywords."
           />
@@ -686,7 +659,7 @@ function EmptyStateExample() {
           </TableBody>
         </Table>
       </div>
-      <CodePreview code={code} title="TableEmptyState" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -762,7 +735,7 @@ function ResponsiveExample() {
       <p className="text-xs text-[var(--muted-foreground)]">
         Resize window to see horizontal scroll on mobile. Gradient indicator shows more content.
       </p>
-      <CodePreview code={code} title="TableResponsiveWrapper" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -858,7 +831,7 @@ const data = [
           <TableStickyColumn position="right">
             <TableCell className="text-center">
               <Button variant="ghost" size="icon-sm">
-                <DotsThree style={{ width: 16, height: 16 }} />
+                <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
               </Button>
             </TableCell>
           </TableStickyColumn>
@@ -957,7 +930,7 @@ const data = [
                   <TableStickyColumn position="right">
                     <TableCell className="text-center">
                       <Button variant="ghost" size="icon-sm">
-                        <DotsThree style={{ width: 16, height: 16 }} />
+                        <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                       </Button>
                     </TableCell>
                   </TableStickyColumn>
@@ -968,7 +941,7 @@ const data = [
         </div>
       </div>
 
-      <CodePreview code={code} title="TableStickyColumn" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -1102,14 +1075,14 @@ const toggleRow = (id) => {
               </TableCell>
               <TableCell>
                 <Button variant="ghost" size="icon-sm">
-                  <DotsThree style={{ width: 16, height: 16 }} />
+                  <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-      <CodePreview code={code} title="Selectable Rows" />
+      <CodeBlock code={code} />
     </div>
   );
 }
@@ -1212,11 +1185,11 @@ export default function TableDemo() {
                   </TableBody>
                 </Table>
               </div>
-              <CodePreview code={`// Default size
+              <CodeBlock code={`// Default size
 <Table size="default">...</Table>
 
 // Dense / compact size
-<Table size="dense">...</Table>`} title="Size Variants" />
+<Table size="dense">...</Table>`} />
             </CardContent>
           </Card>
 
@@ -1250,7 +1223,7 @@ export default function TableDemo() {
                   ))}
                 </TableBody>
               </Table>
-              <CodePreview code={`<Table bordered>
+              <CodeBlock code={`<Table bordered>
   <TableHeader>
     <TableRow>
       <TableHead>Column 1</TableHead>
@@ -1263,7 +1236,7 @@ export default function TableDemo() {
       <TableCell>Cell 2</TableCell>
     </TableRow>
   </TableBody>
-</Table>`} title="Bordered Table" />
+</Table>`} />
             </CardContent>
           </Card>
 
@@ -1293,7 +1266,7 @@ export default function TableDemo() {
                   ))}
                 </TableBody>
               </Table>
-              <CodePreview code={`<Table>
+              <CodeBlock code={`<Table>
   <TableBody striped>
     {data.map(item => (
       <TableRow key={item.id}>
@@ -1301,7 +1274,7 @@ export default function TableDemo() {
       </TableRow>
     ))}
   </TableBody>
-</Table>`} title="Striped Rows" />
+</Table>`} />
             </CardContent>
           </Card>
 
@@ -1337,11 +1310,11 @@ export default function TableDemo() {
                   ))}
                 </TableBody>
               </Table>
-              <CodePreview code={`<Table size="dense" bordered>
+              <CodeBlock code={`<Table size="dense" bordered>
   <TableBody striped>
     {data.map(item => <TableRow>...</TableRow>)}
   </TableBody>
-</Table>`} title="Combined Features" />
+</Table>`} />
             </CardContent>
           </Card>
         </TabsContent>

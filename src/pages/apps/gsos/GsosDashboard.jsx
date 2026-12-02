@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, Fragment } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Button } from 'invin-uix/ui/button';
@@ -20,6 +20,7 @@ import {
   GraduationCap,
   ListChecks,
   House,
+  Calendar,
 } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
@@ -283,13 +284,13 @@ export default function GsosDashboard() {
                 <div className="text-center font-medium text-[var(--ok)]">L</div>
                 
                 {Object.entries(riskData.bySource).map(([source, values]) => (
-                  <>
-                    <div key={`label-${source}`} className="text-[var(--muted-foreground)] py-2">{source}</div>
-                    <div key={`c-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--error) 20%, transparent)', color: 'var(--error)' }}>{values.C}</div>
-                    <div key={`h-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--degraded) 20%, transparent)', color: 'var(--degraded)' }}>{values.H}</div>
-                    <div key={`m-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--pending) 20%, transparent)', color: 'var(--pending)' }}>{values.M}</div>
-                    <div key={`l-${source}`} className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--ok) 20%, transparent)', color: 'var(--ok)' }}>{values.L}</div>
-                  </>
+                  <Fragment key={source}>
+                    <div className="text-[var(--muted-foreground)] py-2">{source}</div>
+                    <div className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--error) 20%, transparent)', color: 'var(--error)' }}>{values.C}</div>
+                    <div className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--degraded) 20%, transparent)', color: 'var(--degraded)' }}>{values.H}</div>
+                    <div className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--pending) 20%, transparent)', color: 'var(--pending)' }}>{values.M}</div>
+                    <div className="text-center py-2 rounded cursor-pointer hover:opacity-80" style={{ backgroundColor: 'color-mix(in srgb, var(--ok) 20%, transparent)', color: 'var(--ok)' }}>{values.L}</div>
+                  </Fragment>
                 ))}
               </div>
 
@@ -343,12 +344,8 @@ export default function GsosDashboard() {
               <div className="relative shrink-0">
                 <PieChart
                   data={projectsChartData}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={45}
-                  outerRadius={65}
+                  donut
                   height={140}
-                  width={140}
                   showLegend={false}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -386,7 +383,7 @@ export default function GsosDashboard() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-[12px] font-medium truncate">{project.name}</p>
-                    <p className="text-[10px] text-[var(--muted-foreground)]">📅 {project.dates}</p>
+                    <p className="text-[10px] text-[var(--muted-foreground)] flex items-center gap-1"><Calendar weight="bold" style={{ width: 10, height: 10 }} /> {project.dates}</p>
                   </div>
                   <span className="text-[10px] text-[var(--muted-foreground)] shrink-0">{project.tasks}</span>
                 </div>
@@ -472,12 +469,8 @@ export default function GsosDashboard() {
               <div className="relative shrink-0">
                 <PieChart
                   data={vendorChartData}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={45}
-                  outerRadius={65}
+                  donut
                   height={140}
-                  width={140}
                   showLegend={false}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -528,12 +521,8 @@ export default function GsosDashboard() {
               <div className="relative shrink-0">
                 <PieChart
                   data={ccmChartData}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={45}
-                  outerRadius={65}
+                  donut
                   height={140}
-                  width={140}
                   showLegend={false}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">

@@ -46,7 +46,7 @@ export default function HyperTextDemo() {
               {props.animateOnHover ? 'Hover over the text to trigger the scramble effect' : 'Animation plays automatically'}
             </p>
             <Button variant="outline" size="sm" onClick={resetAnimation}>
-              <ArrowClockwise style={{ width: 14, height: 14 }} /> Reset
+              <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} /> Reset
             </Button>
           </div>
         )}
@@ -211,7 +211,7 @@ export default function HyperTextDemo() {
 
       <div className="flex justify-center pt-4">
         <Button onClick={resetAnimation}>
-          <ArrowClockwise style={{ width: 16, height: 16 }} /> Replay All Animations
+          <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} /> Replay All Animations
         </Button>
       </div>
 

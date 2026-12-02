@@ -94,7 +94,7 @@ export default function CommandDemo() {
       >
         <Button variant="outline" onClick={() => setDialogOpen(true)}>
           <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
-          MagnifyingGlass commands...
+          Search commands...
           <CommandShortcut>⌘K</CommandShortcut>
         </Button>
 
@@ -151,7 +151,7 @@ export default function CommandDemo() {
         <Card className="max-w-sm">
           <CardContent className="p-0">
             <Command onValueChange={(v) => toast({ title: `Selected: ${v}` })}>
-              <CommandInput placeholder="MagnifyingGlass pages..." />
+              <CommandInput placeholder="Search pages..." />
               <CommandList>
                 <CommandEmpty>Nothing found.</CommandEmpty>
                 <CommandGroup heading="Pages">
@@ -179,7 +179,7 @@ export default function CommandDemo() {
 
       {/* ─── With keywords ────────────────────────────────────── */}
       <PlaygroundSection
-        title="MagnifyingGlass with keywords"
+        title="Search with keywords"
         description="Items have hidden keywords — try searching 'security' or 'money'."
       >
         <Card className="max-w-sm">

@@ -25,7 +25,7 @@ export default function TopbarDemo() {
               left={<span className="text-[var(--foreground)] font-[700]">Invinsense</span>}
               right={
                 <>
-                  <Button variant="ghost" size="icon-sm"><Bell style={{ width: 16, height: 16 }} /></Button>
+                  <Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
                   <Avatar size="sm"><AvatarFallback>U</AvatarFallback></Avatar>
                 </>
               }
@@ -50,15 +50,15 @@ export default function TopbarDemo() {
         title="Basic — Right Slot (default)"
         description="Children go to the right slot by default. Useful for action buttons."
         code={`<Topbar>
-  <Button variant="ghost" size="icon-sm"><MagnifyingGlass /></Button>
-  <Button variant="ghost" size="icon-sm"><Bell /></Button>
+  <Button variant="ghost" size="icon-sm"><MagnifyingGlass weight="bold" /></Button>
+  <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
   <Avatar size="sm"><AvatarFallback>U</AvatarFallback></Avatar>
 </Topbar>`}
       >
         <div className="w-full rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)]">
           <Topbar className="!sticky !relative">
-            <Button variant="ghost" size="icon-sm"><MagnifyingGlass style={{ width: 16, height: 16 }} /></Button>
-            <Button variant="ghost" size="icon-sm"><Bell style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
             <Avatar size="sm"><AvatarImage src="https://i.pravatar.cc/100?u=topbar" /><AvatarFallback>U</AvatarFallback></Avatar>
           </Topbar>
         </div>
@@ -97,12 +97,12 @@ export default function TopbarDemo() {
   left={<span className="font-bold">Invin</span>}
   center={
     <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] text-label">
-      <MagnifyingGlass /> Search...
+      <MagnifyingGlass weight="bold" /> Search...
     </div>
   }
   right={
     <>
-      <Badge count={3}><Button variant="ghost" size="icon-sm"><Bell /></Button></Badge>
+      <Badge count={3}><Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button></Badge>
       <Avatar size="sm"><AvatarFallback>U</AvatarFallback></Avatar>
     </>
   }
@@ -113,13 +113,13 @@ export default function TopbarDemo() {
             left={<span className="text-[var(--foreground)] font-[700]">Invin</span>}
             center={
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] text-[var(--muted-foreground)] cursor-pointer hover:bg-[var(--secondary)]">
-                <MagnifyingGlass style={{ width: 14, height: 14 }} /> Search...
+                <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> Search...
               </div>
             }
             right={
               <>
                 <Badge count={3} size="sm">
-                  <Button variant="ghost" size="icon-sm"><Bell style={{ width: 16, height: 16 }} /></Button>
+                  <Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
                 </Badge>
                 <Avatar size="sm"><AvatarImage src="https://i.pravatar.cc/100?u=topbar2" /><AvatarFallback>U</AvatarFallback></Avatar>
               </>
@@ -134,12 +134,12 @@ export default function TopbarDemo() {
         code={`<Topbar
   left={
     <>
-      <Button variant="ghost" size="icon-sm" className="lg:hidden"><List /></Button>
+      <Button variant="ghost" size="icon-sm" className="lg:hidden"><List weight="bold" /></Button>
       <h1 className="text-page-title">Settings</h1>
     </>
   }
   right={
-    <Button variant="ghost" size="icon-sm"><Gear /></Button>
+    <Button variant="ghost" size="icon-sm"><Gear weight="bold" /></Button>
   }
 />`}
       >
@@ -147,12 +147,12 @@ export default function TopbarDemo() {
           <Topbar className="!sticky !relative"
             left={
               <>
-                <Button variant="ghost" size="icon-sm"><List style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon-sm"><List weight="bold" style={{ width: 16, height: 16 }} /></Button>
                 <h1 className="text-[var(--foreground)] font-[700] tracking-[-0.02em]">Settings</h1>
               </>
             }
             right={
-              <Button variant="ghost" size="icon-sm"><Gear style={{ width: 16, height: 16 }} /></Button>
+              <Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
             }
           />
         </div>

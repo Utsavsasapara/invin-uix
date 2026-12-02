@@ -65,11 +65,11 @@ export default function KitchenSinkDemo() {
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[12px] text-[var(--muted-foreground)]">Total Users</span>
-                <Users style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <Users weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               </div>
               <p className="text-2xl font-semibold text-[var(--foreground)]">24,521</p>
               <div className="flex items-center gap-1 mt-1">
-                <TrendUp style={{ width: 12, height: 12, color: 'var(--ok)' }} />
+                <TrendUp weight="bold" style={{ width: 12, height: 12, color: 'var(--ok)' }} />
                 <span className="text-[11px] text-[var(--ok)]">+12.5%</span>
               </div>
             </CardContent>
@@ -79,11 +79,11 @@ export default function KitchenSinkDemo() {
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[12px] text-[var(--muted-foreground)]">Revenue</span>
-                <ChartLine style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <ChartLine weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               </div>
               <p className="text-2xl font-semibold text-[var(--foreground)]">$48,290</p>
               <div className="flex items-center gap-1 mt-1">
-                <TrendUp style={{ width: 12, height: 12, color: 'var(--ok)' }} />
+                <TrendUp weight="bold" style={{ width: 12, height: 12, color: 'var(--ok)' }} />
                 <span className="text-[11px] text-[var(--ok)]">+8.2%</span>
               </div>
             </CardContent>
@@ -93,11 +93,11 @@ export default function KitchenSinkDemo() {
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[12px] text-[var(--muted-foreground)]">Active Sessions</span>
-                <Shield style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <Shield weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               </div>
               <p className="text-2xl font-semibold text-[var(--foreground)]">1,429</p>
               <div className="flex items-center gap-1 mt-1">
-                <TrendDown style={{ width: 12, height: 12, color: 'var(--warning)' }} />
+                <TrendDown weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />
                 <span className="text-[11px] text-[var(--warning)]">-2.1%</span>
               </div>
             </CardContent>
@@ -107,7 +107,7 @@ export default function KitchenSinkDemo() {
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[12px] text-[var(--muted-foreground)]">Storage</span>
-                <Database style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                <Database weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
               </div>
               <p className="text-2xl font-semibold text-[var(--foreground)]">64.2 GB</p>
               <Progress value={64} className="mt-2 h-1" />
@@ -139,11 +139,11 @@ export default function KitchenSinkDemo() {
             <div>
               <Label className="text-[11px] text-[var(--muted-foreground)] uppercase tracking-wide">With Icons</Label>
               <div className="flex flex-wrap items-center gap-2 mt-2">
-                <Button leftIcon={<Plus style={{ width: 14, height: 14 }} />}>Add New</Button>
-                <Button variant="outline" leftIcon={<DownloadSimple style={{ width: 14, height: 14 }} />}>Export</Button>
-                <Button variant="ghost" size="icon"><Bell style={{ width: 16, height: 16 }} /></Button>
-                <Button variant="ghost" size="icon"><Gear style={{ width: 16, height: 16 }} /></Button>
-                <Button variant="ghost" size="icon"><MagnifyingGlass style={{ width: 16, height: 16 }} /></Button>
+                <Button leftIcon={<Plus weight="bold" style={{ width: 14, height: 14 }} />}>Add New</Button>
+                <Button variant="outline" leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>Export</Button>
+                <Button variant="ghost" size="icon"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
               </div>
             </div>
 
@@ -307,22 +307,22 @@ export default function KitchenSinkDemo() {
           Alerts & Notifications
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <Alert variant="info" icon={<Info style={{ width: 16, height: 16 }} />}>
+          <Alert variant="info" icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Information</AlertTitle>
             <AlertDescription>This is an informational message.</AlertDescription>
           </Alert>
 
-          <Alert variant="success" icon={<CheckCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="success" icon={<CheckCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Success</AlertTitle>
             <AlertDescription>Operation completed successfully.</AlertDescription>
           </Alert>
 
-          <Alert variant="warning" icon={<WarningCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="warning" icon={<WarningCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Warning</AlertTitle>
             <AlertDescription>Please review before proceeding.</AlertDescription>
           </Alert>
 
-          <Alert variant="destructive" icon={<XCircle style={{ width: 16, height: 16 }} />}>
+          <Alert variant="destructive" icon={<XCircle weight="bold" style={{ width: 16, height: 16 }} />}>
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>An error occurred. Please try again.</AlertDescription>
           </Alert>
@@ -460,12 +460,12 @@ export default function KitchenSinkDemo() {
                   <div className="flex gap-1">
                     <Tooltip content="Message">
                       <Button variant="ghost" size="icon-sm">
-                        <PaperPlaneTilt style={{ width: 14, height: 14 }} />
+                        <PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </Tooltip>
                     <Tooltip content="Profile">
                       <Button variant="ghost" size="icon-sm">
-                        <User style={{ width: 14, height: 14 }} />
+                        <User weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </Tooltip>
                   </div>
@@ -483,10 +483,10 @@ export default function KitchenSinkDemo() {
             {libConfig.name} v{libConfig.version} · {libConfig.componentCountDisplay} components
           </p>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" leftIcon={<FileText style={{ width: 12, height: 12 }} />}>
+            <Button variant="outline" size="sm" leftIcon={<FileText weight="bold" style={{ width: 12, height: 12 }} />}>
               Documentation
             </Button>
-            <Button size="sm" leftIcon={<Star style={{ width: 12, height: 12 }} />}>
+            <Button size="sm" leftIcon={<Star weight="bold" style={{ width: 12, height: 12 }} />}>
               GitHub
             </Button>
           </div>

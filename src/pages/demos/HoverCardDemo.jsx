@@ -298,10 +298,10 @@ export default function HoverCardDemo() {
                   <p className="text-caption text-muted-foreground">Senior Software Engineer at Invin</p>
                   <div className="flex items-center gap-3 pt-2 text-caption text-muted-foreground">
                     <span className="flex items-center gap-1">
-                      <MapPin size={12} /> San Francisco
+                      <MapPin weight="bold" size={12} /> San Francisco
                     </span>
                     <span className="flex items-center gap-1">
-                      <Calendar size={12} /> Joined Dec 2023
+                      <Calendar weight="bold" size={12} /> Joined Dec 2023
                     </span>
                   </div>
                   <div className="flex items-center gap-4 pt-2 text-caption">
@@ -339,14 +339,14 @@ export default function HoverCardDemo() {
             <HoverCard>
               <HoverCardTrigger asChild>
                 <a href="#" className="text-primary underline underline-offset-2 inline-flex items-center gap-1">
-                  <Link size={12} />
+                  <Link weight="bold" size={12} />
                   Getting Started Guide
                 </a>
               </HoverCardTrigger>
               <HoverCardContent size="lg" showArrow>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <FileText size={16} className="text-primary" />
+                    <FileText weight="bold" size={16} className="text-primary" />
                     <h4 className="text-label font-semibold">Getting Started</h4>
                   </div>
                   <p className="text-caption text-muted-foreground">
@@ -355,7 +355,7 @@ export default function HoverCardDemo() {
                   <div className="flex items-center gap-2 pt-1">
                     <Badge variant="info" size="sm">Documentation</Badge>
                     <span className="text-caption text-muted-foreground flex items-center gap-1">
-                      <Clock size={12} /> 5 min read
+                      <Clock weight="bold" size={12} /> 5 min read
                     </span>
                   </div>
                 </div>
@@ -369,14 +369,14 @@ export default function HoverCardDemo() {
             <HoverCard>
               <HoverCardTrigger asChild>
                 <a href="#" className="text-primary underline underline-offset-2 inline-flex items-center gap-1">
-                  <Link size={12} />
+                  <Link weight="bold" size={12} />
                   Component Library
                 </a>
               </HoverCardTrigger>
               <HoverCardContent size="lg" showArrow>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Package size={16} className="text-primary" />
+                    <Package weight="bold" size={16} className="text-primary" />
                     <h4 className="text-label font-semibold">Component Library</h4>
                   </div>
                   <p className="text-caption text-muted-foreground">
@@ -439,7 +439,7 @@ export default function HoverCardDemo() {
                   <div className="flex items-center justify-between mt-3">
                     <p className="text-lg font-bold text-primary">$79</p>
                     <div className="flex items-center gap-1 text-caption text-muted-foreground">
-                      <Users size={12} /> 1.2k sales
+                      <Users weight="bold" size={12} /> 1.2k sales
                     </div>
                   </div>
                 </div>
@@ -475,7 +475,7 @@ export default function HoverCardDemo() {
                   <div className="flex items-center justify-between mt-3">
                     <p className="text-lg font-bold text-primary">$149</p>
                     <div className="flex items-center gap-1 text-caption text-muted-foreground">
-                      <Users size={12} /> 3.8k sales
+                      <Users weight="bold" size={12} /> 3.8k sales
                     </div>
                   </div>
                 </div>

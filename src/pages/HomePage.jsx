@@ -158,8 +158,8 @@ const componentCategories = [
     label: 'Data & Charts',
     description: 'Table, DataTable, Calendar, Charts, Timeline',
     icon: ChartLine,
-    color: '#9752d9',
-    bgColor: 'color-mix(in srgb, #9752d9 15%, transparent)',
+    color: 'var(--accent)',
+    bgColor: 'var(--accent-soft)',
     count: 14,
     path: '/components?category=data'
   }
@@ -344,12 +344,12 @@ export default function HomePage() {
               <Link to="/components">
                 <Button>
                   Browse Components
-                  <ArrowRight style={{ width: 14, height: 14 }} />
+                  <ArrowRight weight="bold" style={{ width: 14, height: 14 }} />
                 </Button>
               </Link>
               <Link to="/components?demo=getting-started">
                 <Button variant="outline">
-                  <BookOpen style={{ width: 14, height: 14 }} />
+                  <BookOpen weight="bold" style={{ width: 14, height: 14 }} />
                   Getting Started
                 </Button>
               </Link>
@@ -383,13 +383,13 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Lightning style={{ width: 18, height: 18, color: 'var(--accent)' }} />
+            <Lightning weight="bold" style={{ width: 18, height: 18, color: 'var(--accent)' }} />
             <h2 className="text-label font-semibold text-[var(--foreground)] uppercase tracking-wide">
               Featured Components
             </h2>
           </div>
           <Link to="/components" className="text-caption text-[var(--accent)] hover:underline flex items-center gap-1">
-            View all <ArrowRight style={{ width: 12, height: 12 }} />
+            View all <ArrowRight weight="bold" style={{ width: 12, height: 12 }} />
           </Link>
         </div>
 
@@ -405,7 +405,7 @@ export default function HomePage() {
                   <div className="flex items-center gap-2">
                     <p className="text-body font-semibold text-[var(--foreground)]">{comp.name}</p>
                     {comp.isNew && <Badge variant="info" size="sm" className="text-[9px]">New</Badge>}
-                    {comp.isPopular && <Star style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
+                    {comp.isPopular && <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
                   </div>
                   <p className="text-[11px] text-[var(--muted-foreground)] mt-1">{comp.description}</p>
                 </CardContent>
@@ -433,7 +433,7 @@ export default function HomePage() {
                       className="h-10 w-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0"
                       style={{ background: cat.bgColor }}
                     >
-                      <cat.icon style={{ width: 20, height: 20, color: cat.color }} />
+                      <cat.icon weight="bold" style={{ width: 20, height: 20, color: cat.color }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
@@ -443,6 +443,7 @@ export default function HomePage() {
                       <p className="text-[11px] text-[var(--muted-foreground)] mt-1">{cat.description}</p>
                     </div>
                     <ArrowRight
+                      weight="bold"
                       style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }}
                       className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-1"
                     />
@@ -459,7 +460,7 @@ export default function HomePage() {
       {/* ── Quick Start ─────────────────────────────────────────────────────── */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Terminal style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
+          <Terminal weight="bold" style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
           <h2 className="text-label font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">
             Quick Start
           </h2>
@@ -498,7 +499,7 @@ export default function HomePage() {
               className="p-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] space-y-2"
             >
               <div className="flex items-center gap-2">
-                <feature.icon style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+                <feature.icon weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                 <p className="text-caption font-semibold text-[var(--foreground)]">{feature.title}</p>
               </div>
               <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{feature.description}</p>
@@ -521,7 +522,7 @@ export default function HomePage() {
               <CardContent className="pt-5 pb-5">
                 <div className="flex items-start gap-4">
                   <div className="h-12 w-12 rounded-[var(--radius-md)] bg-[var(--accent-soft)] flex items-center justify-center shrink-0">
-                    <BookOpen style={{ width: 24, height: 24, color: 'var(--accent)' }} />
+                    <BookOpen weight="bold" style={{ width: 24, height: 24, color: 'var(--accent)' }} />
                   </div>
                   <div>
                     <p className="text-body font-semibold text-[var(--foreground)]">UI Guide</p>
@@ -540,7 +541,7 @@ export default function HomePage() {
               <CardContent className="pt-5 pb-5">
                 <div className="flex items-start gap-4">
                   <div className="h-12 w-12 rounded-[var(--radius-md)] bg-[color-mix(in_srgb,var(--info)_15%,transparent)] flex items-center justify-center shrink-0">
-                    <Shield style={{ width: 24, height: 24, color: 'var(--info)' }} />
+                    <Shield weight="bold" style={{ width: 24, height: 24, color: 'var(--info)' }} />
                   </div>
                   <div>
                     <p className="text-body font-semibold text-[var(--foreground)]">SOAR Demo App</p>
@@ -558,8 +559,8 @@ export default function HomePage() {
             <Card hover className="h-full">
               <CardContent className="pt-5 pb-5">
                 <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-[var(--radius-md)] bg-[color-mix(in_srgb,#10b981_15%,transparent)] flex items-center justify-center shrink-0">
-                    <Shield style={{ width: 24, height: 24, color: '#10b981' }} />
+                  <div className="h-12 w-12 rounded-[var(--radius-md)] bg-[var(--ok-wash)] flex items-center justify-center shrink-0">
+                    <Shield weight="bold" style={{ width: 24, height: 24, color: 'var(--ok)' }} />
                   </div>
                   <div>
                     <p className="text-body font-semibold text-[var(--foreground)]">GSOS Demo App</p>
@@ -586,7 +587,7 @@ export default function HomePage() {
             <Link to="/components">
               <Button>
                 Get Started
-                <ArrowRight style={{ width: 14, height: 14 }} />
+                <ArrowRight weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </Link>
           </div>

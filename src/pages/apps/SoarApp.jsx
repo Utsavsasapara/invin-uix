@@ -32,8 +32,8 @@ import logoSmall from '../../assets/small-logo-soar.svg';
 
 // ─── Sidebar Nav Items (matching SOAR screenshot) ────────────────────────────
 
-const icon = (Icon) => <Icon style={{ width: 16, height: 16 }} />;
-const iconKPI = (Icon) => <Icon style={{ width: 14, height: 14 }} />;
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
+const iconKPI = (Icon) => <Icon weight="bold" style={{ width: 14, height: 14 }} />;
 
 const sidebarItems = [
   { key: 'dashboard', label: 'Dashboard', icon: icon(SquaresFour) },
@@ -43,7 +43,7 @@ const sidebarItems = [
       { key: 'workflows', label: 'Workflows', icon: icon(FlowArrow), children: [
         { key: 'my-workflows', label: 'My Workflows' },
         { key: 'execution-history', label: 'Execution History' },
-        { key: 'workflow-builder', label: 'FlowArrow Builder' },
+        { key: 'workflow-builder', label: 'Flow Builder' },
       ]},
       { key: 'integrations', label: 'Integrations', icon: icon(Plug), children: [
         { key: 'connected', label: 'Connected' },
@@ -157,10 +157,10 @@ function DashboardContent({ kpis, chartRange, setChartRange }) {
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkle style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+                <Sparkle weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                 <div>
                   <CardTitle className="text-body">Execution Trends</CardTitle>
-                  <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5">FlowArrow runs, success vs failure</p>
+                  <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5">Flow runs, success vs failure</p>
                 </div>
               </div>
               <div className="flex items-center gap-0.5">
@@ -197,7 +197,7 @@ function DashboardContent({ kpis, chartRange, setChartRange }) {
         <Card>
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <Sparkle style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+              <Sparkle weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
               <CardTitle className="text-body">Most Executed Workflows</CardTitle>
             </div>
           </CardHeader>
@@ -216,7 +216,7 @@ function DashboardContent({ kpis, chartRange, setChartRange }) {
       <Card id="integration-table">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <Sparkle style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+            <Sparkle weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
             <CardTitle className="text-body">Integration Health</CardTitle>
           </div>
         </CardHeader>
@@ -292,7 +292,7 @@ export default function SoarApp() {
     },
     {
       target: '#workflow-stats',
-      title: 'FlowArrow Summary — quick health check',
+      title: 'Flow Summary — quick health check',
       description: 'See how many workflows are Active, Paused, and total runs in the last 30 days. This gives you an instant overview of your automation health.',
       section: 'WORKFLOWS',
       page: '/apps/soar-dashboard/workflows',
@@ -300,7 +300,7 @@ export default function SoarApp() {
     {
       target: '#workflow-table',
       title: 'All Workflows — manage your automation',
-      description: 'Every workflow is listed with its type, status, run count, and last execution time. Click any row to edit, or use the + New FlowArrow button to create one.',
+      description: 'Every workflow is listed with its type, status, run count, and last execution time. Click any row to edit, or use the + New Flow button to create one.',
       section: 'WORKFLOWS',
       placement: 'top',
       page: '/apps/soar-dashboard/workflows',
@@ -338,7 +338,7 @@ export default function SoarApp() {
             {!collapsed && (
               <Tooltip title="Log out">
                 <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')}>
-                  <ArrowUpRight style={{ width: 14, height: 14 }} />
+                  <ArrowUpRight weight="bold" style={{ width: 14, height: 14 }} />
                 </Button>
               </Tooltip>
             )}
@@ -374,27 +374,27 @@ export default function SoarApp() {
             <div className="flex items-center gap-3">
               <Tooltip title="Gear">
                 <Button variant="ghost" size="icon">
-                  <SettingsIcon style={{ width: 16, height: 16 }} />
+                  <SettingsIcon weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Calendar">
                 <Button variant="ghost" size="icon">
-                  <CalendarBlank style={{ width: 16, height: 16 }} />
+                  <CalendarBlank weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Help">
                 <Button variant="ghost" size="icon">
-                  <Question style={{ width: 16, height: 16 }} />
+                  <Question weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                 <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)}>
-                  {dark ? <Sun style={{ width: 16, height: 16 }} /> : <Moon style={{ width: 16, height: 16 }} />}
+                  {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>
               <Tooltip title="Apps">
                 <Button variant="ghost" size="icon">
-                  <SquaresFour style={{ width: 16, height: 16 }} />
+                  <SquaresFour weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
 
@@ -402,21 +402,21 @@ export default function SoarApp() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button className="" variant="outline">
-                    <Sparkle style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+                    <Sparkle weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
                     <span className="text-[12px] font-[500]">Org Administrator</span>
-                    <CaretDown style={{ width: 12, height: 12, color: 'var(--muted-foreground)' }} />
+                    <CaretDown weight="bold" style={{ width: 12, height: 12, color: 'var(--muted-foreground)' }} />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" style={{ minWidth: '200px' }}>
                   <DropdownMenuItem>
-                    <Users style={{ width: 14, height: 14 }} /> Profile
+                    <Users weight="bold" style={{ width: 14, height: 14 }} /> Profile
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <SettingsIcon style={{ width: 14, height: 14 }} /> Organization Gear
+                    <SettingsIcon weight="bold" style={{ width: 14, height: 14 }} /> Organization Gear
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => navigate('/')}>
-                    <SignOut style={{ width: 14, height: 14 }} /> Sign out
+                    <SignOut weight="bold" style={{ width: 14, height: 14 }} /> Sign out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

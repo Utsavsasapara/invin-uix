@@ -128,7 +128,7 @@ export default function SoarIntegrations() {
           </p>
         </div>
         <Button>
-          <Plus style={{ width: 13, height: 13 }} />
+          <Plus weight="bold" style={{ width: 13, height: 13 }} />
           {activeTab === 'connected' ? 'Create Integration' : 'Add MCP Server'}
         </Button>
       </div>
@@ -145,11 +145,11 @@ export default function SoarIntegrations() {
         </TabsList>
       </Tabs>
 
-      {/* MagnifyingGlass */}
+      {/* Search */}
       <div className="relative max-w-[400px]">
-        <MagnifyingGlass style={{ width: 14, height: 14, position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted-foreground-faint)', pointerEvents: 'none' }} />
+        <MagnifyingGlass weight="bold" style={{ width: 14, height: 14, position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted-foreground-faint)', pointerEvents: 'none' }} />
         <Input
-          placeholder={activeTab === 'connected' ? 'MagnifyingGlass Integrations...' : 'MagnifyingGlass MCP Servers...'}
+          placeholder={activeTab === 'connected' ? 'Search Integrations...' : 'Search MCP Servers...'}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="pl-9"

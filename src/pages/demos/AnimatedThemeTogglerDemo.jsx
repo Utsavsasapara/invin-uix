@@ -7,6 +7,7 @@ import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
 import { Label } from 'invin-uix/ui/label';
 import { useTheme } from '../../useTheme.jsx';
+import { Sun, Moon } from 'invin-uix/ui/icons';
 
 export default function AnimatedThemeTogglerDemo() {
   const { dark, toggleDark } = useTheme();
@@ -257,21 +258,21 @@ export default function AnimatedThemeTogglerDemo() {
       <PlaygroundSection
         title="Custom Icons"
         description="Replace the default Sun/Moon icons with custom ones."
-        code={`<AnimatedThemeToggler 
-  lightIcon={<span>☀️</span>}
-  darkIcon={<span>🌙</span>}
+        code={`<AnimatedThemeToggler
+  lightIcon={<Sun weight="bold" />}
+  darkIcon={<Moon weight="bold" />}
 />`}
       >
         <div className="flex items-center gap-8 justify-center py-4">
           <div className="text-center space-y-2">
             <AnimatedThemeToggler
-              lightIcon={<span className="text-2xl">☀️</span>}
-              darkIcon={<span className="text-2xl">🌙</span>}
+              lightIcon={<Sun weight="bold" style={{ width: 24, height: 24 }} />}
+              darkIcon={<Moon weight="bold" style={{ width: 24, height: 24 }} />}
               theme={dark ? 'dark' : 'light'}
               onThemeChange={(t) => toggleDark(t === 'dark')}
               className="p-2"
             />
-            <p className="text-xs text-[var(--muted-foreground)]">Emoji Icons</p>
+            <p className="text-xs text-[var(--muted-foreground)]">Phosphor Icons</p>
           </div>
           <div className="text-center space-y-2">
             <AnimatedThemeToggler

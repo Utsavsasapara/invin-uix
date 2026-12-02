@@ -77,16 +77,16 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
         code={`import { MagnifyingGlass, Bell, Gear } from 'invin-uix/ui/icons';
 
 // Use with inline style (recommended for consistent sizing)
-<MagnifyingGlass style={{ width: 16, height: 16 }} />
+<MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
 
 // Or Tailwind classes
-<Bell className="h-4 w-4" />`}
+<Bell weight="bold" className="h-4 w-4" />`}
       >
         <div className="flex flex-wrap gap-3">
           {commonIcons.map(({ icon: Icon, name }) => (
             <div key={name} className="flex flex-col items-center gap-1 w-14">
               <div className="flex items-center justify-center h-9 w-9 rounded-md border border-[var(--border)] hover:bg-[var(--secondary)] transition-colors">
-                <Icon style={{ width: 16, height: 16 }} />
+                <Icon weight="bold" style={{ width: 16, height: 16 }} />
               </div>
               <span className="text-[9px] text-[var(--muted-foreground-faint)] truncate w-full text-center">{name}</span>
             </div>
@@ -98,16 +98,16 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
       <PlaygroundSection
         title="Sizing"
         description="Icons have no intrinsic size — you control it. Use style or className."
-        code={`<Lightning style={{ width: 12, height: 12 }} />  // 12px
-<Lightning style={{ width: 16, height: 16 }} />  // 16px (common for buttons)
-<Lightning style={{ width: 20, height: 20 }} />  // 20px
-<Lightning style={{ width: 24, height: 24 }} />  // 24px
-<Lightning style={{ width: 32, height: 32 }} />  // 32px`}
+        code={`<Lightning weight="bold" style={{ width: 12, height: 12 }} />  // 12px
+<Lightning weight="bold" style={{ width: 16, height: 16 }} />  // 16px (common for buttons)
+<Lightning weight="bold" style={{ width: 20, height: 20 }} />  // 20px
+<Lightning weight="bold" style={{ width: 24, height: 24 }} />  // 24px
+<Lightning weight="bold" style={{ width: 32, height: 32 }} />  // 32px`}
       >
         <div className="flex items-end gap-6">
           {[12, 16, 20, 24, 32].map(s => (
             <div key={s} className="flex flex-col items-center gap-2">
-              <Lightning style={{ width: s, height: s }} />
+              <Lightning weight="bold" style={{ width: s, height: s }} />
               <span className="text-[10px] text-[var(--muted-foreground-faint)]">{s}px</span>
             </div>
           ))}
@@ -118,18 +118,18 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
       <PlaygroundSection
         title="Colours"
         description="Icons inherit currentColor by default. Override with style or token variables."
-        code={`<Heart style={{ width: 20, height: 20, color: 'var(--error)' }} />
-<Star style={{ width: 20, height: 20, color: 'var(--degraded)' }} />
-<Check style={{ width: 20, height: 20, color: 'var(--ok)' }} />
-<Shield style={{ width: 20, height: 20, color: 'var(--accent)' }} />
-<Info style={{ width: 20, height: 20, color: 'var(--info)' }} />`}
+        code={`<Heart weight="bold" style={{ width: 20, height: 20, color: 'var(--error)' }} />
+<Star weight="bold" style={{ width: 20, height: 20, color: 'var(--degraded)' }} />
+<Check weight="bold" style={{ width: 20, height: 20, color: 'var(--ok)' }} />
+<Shield weight="bold" style={{ width: 20, height: 20, color: 'var(--accent)' }} />
+<Info weight="bold" style={{ width: 20, height: 20, color: 'var(--info)' }} />`}
       >
         <div className="flex items-center gap-5">
-          <Heart style={{ width: 20, height: 20, color: 'var(--error)' }} />
-          <Star style={{ width: 20, height: 20, color: 'var(--degraded)' }} />
-          <Check style={{ width: 20, height: 20, color: 'var(--ok)' }} />
-          <Shield style={{ width: 20, height: 20, color: 'var(--accent)' }} />
-          <Info style={{ width: 20, height: 20, color: 'var(--info)' }} />
+          <Heart weight="bold" style={{ width: 20, height: 20, color: 'var(--error)' }} />
+          <Star weight="bold" style={{ width: 20, height: 20, color: 'var(--degraded)' }} />
+          <Check weight="bold" style={{ width: 20, height: 20, color: 'var(--ok)' }} />
+          <Shield weight="bold" style={{ width: 20, height: 20, color: 'var(--accent)' }} />
+          <Info weight="bold" style={{ width: 20, height: 20, color: 'var(--info)' }} />
         </div>
       </PlaygroundSection>
 
@@ -188,15 +188,15 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
       <PlaygroundSection
         title="In buttons"
         description="Icons as children inside buttons. The button gap handles spacing."
-        code={`<Button><DownloadSimple style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
-<Button variant="ghost" size="icon-sm"><Gear style={{ width: 14, height: 14 }} /></Button>`}
+        code={`<Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
+<Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button><DownloadSimple style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
-          <Button variant="outline"><MagnifyingGlass style={{ width: 14, height: 14 }} /> MagnifyingGlass</Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Gear"><Gear style={{ width: 14, height: 14 }} /></Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Bell"><Bell style={{ width: 14, height: 14 }} /></Button>
-          <Button variant="ghost" size="icon-sm" aria-label="More"><DotsThree style={{ width: 14, height: 14 }} /></Button>
+          <Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
+          <Button variant="outline"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> MagnifyingGlass</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Gear"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Bell"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="More"><DotsThree weight="bold" style={{ width: 14, height: 14 }} /></Button>
         </div>
       </PlaygroundSection>
 
@@ -204,7 +204,7 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
         title="Navigation items"
         description="Icons paired with text in sidebar or menu items."
         code={`<div className="flex items-center gap-2">
-  <House style={{ width: 16, height: 16 }} />
+  <House weight="bold" style={{ width: 16, height: 16 }} />
   <span>Dashboard</span>
 </div>`}
       >
@@ -218,7 +218,7 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
                 { icon: Gear, label: 'Gear', active: false },
               ].map(item => (
                 <div key={item.label} className={`flex items-center gap-2 px-2 py-2 rounded-md ${item.active ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]'}`}>
-                  <item.icon style={{ width: 16, height: 16 }} />
+                  <item.icon weight="bold" style={{ width: 16, height: 16 }} />
                   <span className="text-[var(--foreground)] font-[500]">{item.label}</span>
                 </div>
               ))}

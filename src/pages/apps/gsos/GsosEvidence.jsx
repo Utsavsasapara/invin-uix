@@ -40,49 +40,50 @@ import {
   XCircle,
   Info,
   CloudArrowUp,
+  House,
 } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
 
 const kpiStats = [
-  { 
-    key: 'total',
-    label: 'Total Evidence', 
-    value: 14, 
+  {
+    id: 'total',
+    label: 'Total Evidence',
+    value: 14,
     icon: File,
     color: 'var(--muted-foreground)',
     bgColor: 'var(--secondary)',
   },
-  { 
-    key: 'approved',
-    label: 'Approved', 
-    value: 0, 
+  {
+    id: 'approved',
+    label: 'Approved',
+    value: 0,
     suffix: '0%',
     icon: CheckCircle,
     color: 'var(--ok)',
     bgColor: 'color-mix(in srgb, var(--ok) 15%, transparent)',
   },
-  { 
-    key: 'review',
-    label: 'Needs Review', 
-    value: 1, 
+  {
+    id: 'review',
+    label: 'Needs Review',
+    value: 1,
     icon: Eye,
-    color: '#eab308',
-    bgColor: 'color-mix(in srgb, #eab308 15%, transparent)',
+    color: 'var(--pending)',
+    bgColor: 'color-mix(in srgb, var(--pending) 15%, transparent)',
   },
-  { 
-    key: 'expiring',
-    label: 'Expiring Soon', 
-    value: 3, 
+  {
+    id: 'expiring',
+    label: 'Expiring Soon',
+    value: 3,
     suffix: '45 days',
     icon: Clock,
-    color: '#f97316',
-    bgColor: 'color-mix(in srgb, #f97316 15%, transparent)',
+    color: 'var(--degraded)',
+    bgColor: 'color-mix(in srgb, var(--degraded) 15%, transparent)',
   },
-  { 
-    key: 'gaps',
-    label: 'Evidence Gaps', 
-    value: 2281, 
+  {
+    id: 'gaps',
+    label: 'Evidence Gaps',
+    value: 2281,
     suffix: 'controls',
     icon: Warning,
     color: 'var(--error)',
@@ -93,8 +94,8 @@ const kpiStats = [
 const healthData = {
   healthy: 0,
   stats: [
-    { label: 'Needs Review', value: 1, color: '#eab308' },
-    { label: 'Expiring Soon', value: 3, color: '#f97316' },
+    { label: 'Needs Review', value: 1, color: 'var(--pending)' },
+    { label: 'Expiring Soon', value: 3, color: 'var(--degraded)' },
     { label: 'Expired', value: 5, color: 'var(--error)' },
     { label: 'Others', value: 5, color: 'var(--muted-foreground)' },
   ],
@@ -142,7 +143,7 @@ function KpiStatCard({ label, value, suffix, icon: Icon, color, bgColor }) {
         className="w-10 h-10 rounded-lg flex items-center justify-center"
         style={{ backgroundColor: color + '20' }}
       >
-        <Icon style={{ width: 20, height: 20, color: color }} />
+        <Icon weight="bold" style={{ width: 20, height: 20, color: color }} />
       </div>
       <div className="flex-1">
         <p className="text-[11px] text-[var(--muted-foreground)] uppercase tracking-wide">{label}</p>
@@ -174,7 +175,7 @@ export default function GsosEvidence() {
       {/* ─── Page Header ──────────────────────────────────────── */}
       <div>
         <p className="text-[12px] text-[var(--muted-foreground)]">
-          <span className="text-[var(--accent)]">🏠 Home</span> › Evidence Library
+          <span className="text-[var(--accent)] inline-flex items-center gap-1"><House weight="bold" style={{ width: 12, height: 12 }} />Home</span> › Evidence Library
         </p>
         <h1 className="text-[24px] font-bold text-[var(--foreground)] mt-1">
           Evidence Library
@@ -184,7 +185,7 @@ export default function GsosEvidence() {
       {/* ─── KPI Stats Row ────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {kpiStats.map((stat) => (
-          <KpiStatCard key={stat.key} {...stat} />
+          <KpiStatCard key={stat.id} {...stat} />
         ))}
       </div>
 
@@ -195,7 +196,7 @@ export default function GsosEvidence() {
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <CardTitle className="text-[14px]">Evidence Health</CardTitle>
-              <Info style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+              <Info weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
             </div>
           </CardHeader>
           <CardContent>
@@ -204,12 +205,8 @@ export default function GsosEvidence() {
               <div className="relative w-32 h-32">
                 <PieChart
                   data={healthChartData}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={40}
-                  outerRadius={55}
+                  donut
                   height={128}
-                  width={128}
                   showLegend={false}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -242,7 +239,7 @@ export default function GsosEvidence() {
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <CardTitle className="text-[14px]">Evidence Coverage</CardTitle>
-              <Info style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
+              <Info weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
             </div>
           </CardHeader>
           <CardContent>
@@ -263,7 +260,7 @@ export default function GsosEvidence() {
                     cy="18"
                     r="14"
                     fill="none"
-                    stroke="#f97316"
+                    stroke="var(--degraded)"
                     strokeWidth="3"
                     strokeDasharray={`${coverageData.percentage} 100`}
                     strokeLinecap="round"
@@ -271,7 +268,7 @@ export default function GsosEvidence() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[16px] font-bold text-[#f97316]">{coverageData.percentage}%</span>
+                  <span className="text-[16px] font-bold text-[var(--degraded)]">{coverageData.percentage}%</span>
                   <span className="text-[9px] text-[var(--muted-foreground)]">COVERAGE</span>
                 </div>
               </div>
@@ -311,7 +308,7 @@ export default function GsosEvidence() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded bg-[var(--accent)]/10 flex items-center justify-center">
-                      <source.icon style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+                      <source.icon weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                     </div>
                     <div>
                       <p className="text-[12px] font-medium">{source.name}</p>
@@ -330,9 +327,10 @@ export default function GsosEvidence() {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <div className="relative">
-            <MagnifyingGlass 
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" 
-              style={{ width: 16, height: 16 }} 
+            <MagnifyingGlass
+              weight="bold"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+              style={{ width: 16, height: 16 }}
             />
             <Input
               placeholder="Search"
@@ -342,20 +340,20 @@ export default function GsosEvidence() {
             />
           </div>
           <Button variant="outline" size="sm">
-            <FunnelSimple style={{ width: 14, height: 14 }} />
+            <FunnelSimple weight="bold" style={{ width: 14, height: 14 }} />
             Sort & Filter
           </Button>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon-sm">
-            <ArrowClockwise style={{ width: 16, height: 16 }} />
+            <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
           <div className="flex border border-[var(--border)] rounded-md">
             <Button variant="ghost" size="icon-sm" className="rounded-r-none border-r border-[var(--border)]">
-              <Rows style={{ width: 16, height: 16 }} />
+              <Rows weight="bold" style={{ width: 16, height: 16 }} />
             </Button>
             <Button variant="ghost" size="icon-sm" className="rounded-l-none">
-              <SquaresFour style={{ width: 16, height: 16 }} />
+              <SquaresFour weight="bold" style={{ width: 16, height: 16 }} />
             </Button>
           </div>
         </div>
@@ -404,7 +402,7 @@ export default function GsosEvidence() {
                   <TableCell className="text-[var(--muted-foreground)]">{folder.id}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Folder style={{ width: 16, height: 16, color: '#eab308' }} />
+                      <Folder weight="bold" style={{ width: 16, height: 16, color: 'var(--pending)' }} />
                       <span className="font-medium">{folder.name}</span>
                     </div>
                   </TableCell>
@@ -414,10 +412,10 @@ export default function GsosEvidence() {
                   <TableCell>
                     <div className="flex items-center gap-1">
                       <Button variant="ghost" size="icon-sm">
-                        <Pencil style={{ width: 14, height: 14 }} />
+                        <Pencil weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                       <Button variant="ghost" size="icon-sm">
-                        <Trash style={{ width: 14, height: 14 }} />
+                        <Trash weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </div>
                   </TableCell>
@@ -475,7 +473,7 @@ export default function GsosEvidence() {
                   <TableCell className="text-[var(--muted-foreground)]">{evidence.id}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <File style={{ width: 16, height: 16, color: 'var(--error)' }} />
+                      <File weight="bold" style={{ width: 16, height: 16, color: 'var(--error)' }} />
                       <span className="font-medium truncate max-w-[200px]">{evidence.name}</span>
                     </div>
                   </TableCell>
@@ -486,23 +484,23 @@ export default function GsosEvidence() {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" size="sm" className="bg-[#f97316]/10 text-[#f97316] border-[#f97316]/30">
+                    <Badge variant="outline" size="sm" className="bg-[var(--pending)]/10 text-[var(--pending)] border-[var(--pending)]/30">
                       {evidence.approval}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
                       <Button variant="ghost" size="icon-sm">
-                        <Pencil style={{ width: 14, height: 14 }} />
+                        <Pencil weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                       <Button variant="ghost" size="icon-sm">
-                        <Folder style={{ width: 14, height: 14 }} />
+                        <Folder weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                       <Button variant="ghost" size="icon-sm">
-                        <Download style={{ width: 14, height: 14 }} />
+                        <Download weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                       <Button variant="ghost" size="icon-sm">
-                        <Trash style={{ width: 14, height: 14 }} />
+                        <Trash weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </div>
                   </TableCell>

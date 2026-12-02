@@ -6,6 +6,7 @@ import { Input } from 'invin-uix/ui/input';
 import { Separator } from 'invin-uix/ui/separator';
 import { Switch } from 'invin-uix/ui/switch';
 import { Badge } from 'invin-uix/ui/badge';
+import { Clipboard, Check } from 'invin-uix/ui/icons';
 
 const SNIPPET = `import { CopyButton } from 'invin-uix/ui/copy-button';
 
@@ -18,17 +19,9 @@ const simulateFetch = async () => {
   return `https://signed-url.example.com/file?token=${Date.now()}`;
 };
 
-const ClipboardSvg = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <rect x="9" y="2" width="6" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-  </svg>
-);
+const ClipboardSvg = () => <Clipboard weight="bold" style={{ width: 16, height: 16 }} />;
 
-const CheckSvg = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
-);
+const CheckSvg = () => <Check weight="bold" style={{ width: 16, height: 16 }} />;
 
 /**
  * While `active`, makes the Clipboard API reject so the error state can be seen on demand.
@@ -230,17 +223,8 @@ export default function CopyButtonDemo() {
         title="Custom icons"
         description="Replace the default Phosphor icons with any icon set. Pass ReactNode for each state. Useful when the host project uses a different icon library."
         code={`// Define your own icons — any ReactNode works (Lucide, HeroIcons, inline SVG…)
-const ClipboardSvg = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <rect x="9" y="2" width="6" height="4" rx="1"/>
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-  </svg>
-);
-const CheckSvg = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
-);
+const ClipboardSvg = () => <Clipboard weight="bold" style={{ width: 16, height: 16 }} />;
+const CheckSvg = () => <Check weight="bold" style={{ width: 16, height: 16 }} />;
 
 <CopyButton
   value="custom icons example"

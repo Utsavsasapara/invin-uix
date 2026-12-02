@@ -83,7 +83,7 @@ export function ComponentShowcase({ components, title = "Components" }) {
             aria-label="Grid view"
             className={viewMode === 'grid' ? 'bg-[var(--background)]' : ''}
           >
-            <GridFour style={{ width: 14, height: 14 }} />
+            <GridFour weight="bold" style={{ width: 14, height: 14 }} />
           </Button>
           <Button
             variant={viewMode === 'list' ? 'secondary' : 'ghost'}
@@ -92,7 +92,7 @@ export function ComponentShowcase({ components, title = "Components" }) {
             aria-label="List view"
             className={viewMode === 'list' ? 'bg-[var(--background)]' : ''}
           >
-            <List style={{ width: 14, height: 14 }} />
+            <List weight="bold" style={{ width: 14, height: 14 }} />
           </Button>
         </div>
       </div>
@@ -100,8 +100,9 @@ export function ComponentShowcase({ components, title = "Components" }) {
       {/* Search and filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-md">
-          <MagnifyingGlass 
-            style={{ 
+          <MagnifyingGlass
+            weight="bold"
+            style={{
               width: 16, 
               height: 16, 
               position: 'absolute', 
@@ -181,7 +182,7 @@ function ComponentCard({ component }) {
               {preview}
             </div>
           ) : (
-            <Package style={{ width: 32, height: 32, color: 'var(--muted-foreground-faint)' }} />
+            <Package weight="bold" style={{ width: 32, height: 32, color: 'var(--muted-foreground-faint)' }} />
           )}
         </div>
 
@@ -196,7 +197,7 @@ function ComponentCard({ component }) {
                   <Badge variant="info" size="sm" className="text-[9px]">New</Badge>
                 )}
                 {isPopular && (
-                  <Star style={{ width: 12, height: 12, color: 'var(--warning)' }} />
+                  <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />
                 )}
               </div>
               {description && (
@@ -205,8 +206,9 @@ function ComponentCard({ component }) {
                 </p>
               )}
             </div>
-            <ArrowRight 
-              style={{ 
+            <ArrowRight
+              weight="bold"
+              style={{
                 width: 14, 
                 height: 14, 
                 color: 'var(--muted-foreground)',
@@ -246,14 +248,14 @@ function ComponentListItem({ component }) {
     <Link to={path} className="block no-underline group">
       <div className="flex items-center gap-4 p-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)] transition-colors">
         <div className="h-10 w-10 rounded-[var(--radius-md)] bg-[var(--secondary)] flex items-center justify-center shrink-0">
-          <Package style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
+          <Package weight="bold" style={{ width: 18, height: 18, color: 'var(--muted-foreground)' }} />
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <p className="text-body font-semibold text-[var(--foreground)]">{name}</p>
             {isNew && <Badge variant="info" size="sm" className="text-[9px]">New</Badge>}
-            {isPopular && <Star style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
+            {isPopular && <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
           </div>
           {description && (
             <p className="text-caption text-[var(--muted-foreground)] truncate">{description}</p>
@@ -270,7 +272,8 @@ function ComponentListItem({ component }) {
           </div>
         )}
 
-        <ArrowRight 
+        <ArrowRight
+          weight="bold"
           style={{ width: 16, height: 16, color: 'var(--muted-foreground)' }}
           className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
         />
@@ -286,7 +289,7 @@ function EmptyState({ search }) {
   return (
     <div className="text-center py-12">
       <div className="h-16 w-16 mx-auto rounded-full bg-[var(--secondary)] flex items-center justify-center mb-4">
-        <MagnifyingGlass style={{ width: 24, height: 24, color: 'var(--muted-foreground)' }} />
+        <MagnifyingGlass weight="bold" style={{ width: 24, height: 24, color: 'var(--muted-foreground)' }} />
       </div>
       <p className="text-body font-semibold text-[var(--foreground)]">No components found</p>
       <p className="text-caption text-[var(--muted-foreground)] mt-1">
@@ -304,7 +307,7 @@ export function FeaturedComponents({ components, title = "Featured" }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Lightning style={{ width: 18, height: 18, color: 'var(--accent)' }} />
+          <Lightning weight="bold" style={{ width: 18, height: 18, color: 'var(--accent)' }} />
           <h3 className="text-label font-semibold text-[var(--foreground)]">{title}</h3>
         </div>
         <Link to="/components" className="text-caption text-[var(--accent)] hover:underline">
@@ -336,7 +339,7 @@ function FeaturedCard({ component }) {
               {preview}
             </div>
           ) : (
-            <Package style={{ width: 40, height: 40, color: 'var(--accent)' }} />
+            <Package weight="bold" style={{ width: 40, height: 40, color: 'var(--accent)' }} />
           )}
         </div>
         <CardContent className="pt-3 pb-3">
@@ -369,7 +372,7 @@ export function QuickActions({ actions }) {
                 className="h-10 w-10 mx-auto rounded-full flex items-center justify-center mb-2"
                 style={{ background: action.color || 'var(--accent-soft)' }}
               >
-                {action.icon && <action.icon style={{ width: 18, height: 18, color: action.iconColor || 'var(--accent)' }} />}
+                {action.icon && <action.icon weight="bold" style={{ width: 18, height: 18, color: action.iconColor || 'var(--accent)' }} />}
               </div>
               <p className="text-caption font-semibold text-[var(--foreground)]">{action.label}</p>
               {action.description && (
@@ -424,7 +427,7 @@ export function LivePlayground({
       {title && (
         <div className="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Eye style={{ width: 16, height: 16, color: 'var(--accent)' }} />
+            <Eye weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
             <span className="text-label font-semibold text-[var(--foreground)]">{title}</span>
           </div>
           <Badge variant="info" size="sm">Interactive</Badge>
