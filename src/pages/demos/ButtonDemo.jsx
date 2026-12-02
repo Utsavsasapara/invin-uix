@@ -157,8 +157,8 @@ export default function ButtonDemo() {
         <div className="flex flex-wrap items-center gap-3 mt-3">
           <Button variant="outline" size="md">Medium</Button>
           <Button variant="outline" size="sm">Small</Button>
-          <Button variant="outline" size="icon" aria-label="Gear"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
-          <Button variant="outline" size="icon-sm" aria-label="Gear"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="outline" size="icon" aria-label="Settings"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
         </div>
       </PlaygroundSection>
 
@@ -167,8 +167,8 @@ export default function ButtonDemo() {
         title="With Icons"
         description="Icons are placed as children alongside text. The gap-[8px] is built-in."
         code={`// Icon + text
-<Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
-<Button variant="outline"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> MagnifyingGlass</Button>
+<Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> Download</Button>
+<Button variant="outline"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> Search</Button>
 <Button variant="ghost"><Plus weight="bold" style={{ width: 14, height: 14 }} /> New</Button>
 <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete</Button>
 
@@ -176,24 +176,24 @@ export default function ButtonDemo() {
 <Button>Next <ArrowRight weight="bold" style={{ width: 14, height: 14 }} /></Button>
 
 // Icon-only buttons (use aria-label for accessibility)
-<Button size="icon" aria-label="DownloadSimple"><DownloadSimple weight="bold" style={{ width: 16, height: 16 }} /></Button>
+<Button size="icon" aria-label="Download"><DownloadSimple weight="bold" style={{ width: 16, height: 16 }} /></Button>
 <Button variant="outline" size="icon-sm" aria-label="Bell"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
-          <Button variant="outline"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> MagnifyingGlass</Button>
+          <Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> Download</Button>
+          <Button variant="outline"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /> Search</Button>
           <Button variant="ghost"><Plus weight="bold" style={{ width: 14, height: 14 }} /> New</Button>
           <Button variant="destructive"><Trash weight="bold" style={{ width: 14, height: 14 }} /> Delete</Button>
         </div>
         <div className="flex flex-wrap items-center gap-3 mt-3">
           <Button>Next <ArrowRight weight="bold" style={{ width: 14, height: 14 }} /></Button>
-          <Button variant="outline">PaperPlaneTilt <PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="outline">Send <PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} /></Button>
         </div>
         <div className="flex flex-wrap items-center gap-3 mt-3">
-          <Button size="icon" aria-label="DownloadSimple"><DownloadSimple weight="bold" style={{ width: 16, height: 16 }} /></Button>
-          <Button variant="outline" size="icon" aria-label="MagnifyingGlass"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
+          <Button size="icon" aria-label="Download"><DownloadSimple weight="bold" style={{ width: 16, height: 16 }} /></Button>
+          <Button variant="outline" size="icon" aria-label="Search"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
           <Button variant="ghost" size="icon" aria-label="Bell"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
-          <Button variant="outline" size="icon-sm" aria-label="Gear"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
           <Button variant="ghost" size="icon-sm" aria-label="Plus"><Plus weight="bold" style={{ width: 14, height: 14 }} /></Button>
         </div>
       </PlaygroundSection>
@@ -202,30 +202,30 @@ export default function ButtonDemo() {
       <PlaygroundSection
         title="Icon slots"
         description="Pass leftIcon / rightIcon instead of placing icons in children. The left slot doubles as the loading slot, so the button width stays stable when a spinner appears."
-        code={`<Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>DownloadSimple</Button>
+        code={`<Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>Download</Button>
 <Button variant="outline" rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
 <Button
   leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
   rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
 >
-  PaperPlaneTilt
+  Send
 </Button>
 
 // While loading, leftIcon is swapped for the spinner — no width jump
-<Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />} loading>DownloadSimple</Button>`}
+<Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />} loading>Download</Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>DownloadSimple</Button>
+          <Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>Download</Button>
           <Button variant="outline" rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
           <Button
             leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
             rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
           >
-            PaperPlaneTilt
+            Send
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3 mt-3">
-          <Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />} loading>DownloadSimple</Button>
+          <Button leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />} loading>Download</Button>
           <Button variant="outline" leftIcon={<Gear weight="bold" style={{ width: 14, height: 14 }} />} loading>Saving</Button>
         </div>
       </PlaygroundSection>
@@ -470,9 +470,9 @@ export default function ButtonDemo() {
 </div>`}
       >
         <div className="flex items-center gap-1 p-1 rounded-[8px] border border-[var(--border)] w-fit">
-          <Button variant="ghost" size="icon-sm" aria-label="MagnifyingGlass"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Search"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button>
           <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Gear"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
         </div>
       </PlaygroundSection>
 
@@ -548,7 +548,7 @@ export default function ButtonDemo() {
 // Ghost link with icon
 <Button variant="ghost" size="sm" asChild>
   <a href="/settings">
-    <Gear weight="bold" style={{ width: 14, height: 14 }} /> Gear
+    <Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings
   </a>
 </Button>
 
@@ -567,7 +567,7 @@ import { Link } from 'react-router-dom';
             <a href="#aschild-demo">Read Docs</a>
           </Button>
           <Button variant="ghost" size="md" asChild>
-            <a href="#aschild-demo"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Gear</a>
+            <a href="#aschild-demo"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings</a>
           </Button>
           <Button variant="outline" shape="pill" asChild>
             <a href="#aschild-demo"><ArrowRight weight="bold" style={{ width: 14, height: 14 }} /> Learn more</a>
