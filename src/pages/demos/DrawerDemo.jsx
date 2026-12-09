@@ -271,7 +271,7 @@ export default function DrawerDemo() {
         description="Slides from left. Common for mobile navigation and sidebars."
         code={`<Drawer>
   <DrawerTrigger asChild>
-    <Button variant="ghost" size="icon"><List weight="bold" /></Button>
+    <Button variant="ghost" size="icon" aria-label="Open navigation"><List weight="bold" /></Button>
   </DrawerTrigger>
   <DrawerContent side="left">
     <DrawerHeader>
@@ -283,7 +283,7 @@ export default function DrawerDemo() {
       >
         <Drawer>
           <DrawerTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><List weight="bold" style={{ width: 16, height: 16 }} /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Open navigation"><List weight="bold" style={{ width: 16, height: 16 }} /></Button>
           </DrawerTrigger>
           <DrawerContent side="left">
             <DrawerHeader>

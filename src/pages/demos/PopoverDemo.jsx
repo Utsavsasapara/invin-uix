@@ -160,7 +160,7 @@ export default function PopoverDemo() {
         description="Compact settings form in a popover — no need for a full dialog."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="ghost" size="icon-sm"><Gear weight="bold" /></Button>
+    <Button variant="ghost" size="icon-sm" aria-label="Display settings"><Gear weight="bold" /></Button>
   </PopoverTrigger>
   <PopoverContent align="end">
     <Label>Font size</Label>
@@ -170,7 +170,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Display settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
           </PopoverTrigger>
           <PopoverContent align="start">
             <div className="space-y-3">
@@ -198,7 +198,7 @@ export default function PopoverDemo() {
         description="Bell icon trigger with notification list inside."
         code={`<Popover>
   <PopoverTrigger asChild>
-    <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
+    <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" /></Button>
   </PopoverTrigger>
   <PopoverContent align="end">
     {/* notification list */}
@@ -207,7 +207,7 @@ export default function PopoverDemo() {
       >
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>
+            <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-80">
             <div className="space-y-3">

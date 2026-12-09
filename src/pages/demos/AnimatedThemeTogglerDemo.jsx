@@ -170,8 +170,8 @@ export default function AnimatedThemeTogglerDemo() {
           { name: 'fromCenter', type: 'boolean', default: 'false', description: 'Expand from viewport center instead of button' },
           { name: 'theme', type: "'light' | 'dark'", default: '—', description: 'Controlled theme value' },
           { name: 'onThemeChange', type: '(theme) => void', default: '—', description: 'Called when theme is toggled' },
-          { name: 'lightIcon', type: 'ReactNode', default: '<Sun />', description: 'Icon shown when in dark mode' },
-          { name: 'darkIcon', type: 'ReactNode', default: '<Moon />', description: 'Icon shown when in light mode' },
+          { name: 'lightIcon', type: 'ReactNode', default: '<Sun weight="bold" />', description: 'Icon shown when in dark mode' },
+          { name: 'darkIcon', type: 'ReactNode', default: '<Moon weight="bold" />', description: 'Icon shown when in light mode' },
           { name: 'iconSize', type: 'number', default: '20', description: 'Size of default icons in pixels' },
           { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes' },
         ]}

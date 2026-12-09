@@ -429,7 +429,7 @@ export default function HoverCardDemo() {
                   <div className="flex items-center justify-between">
                     <h4 className="text-label font-semibold">Pro Dashboard Template</h4>
                     <div className="flex items-center gap-1 text-amber-500">
-                      <Star size={12} weight="fill" />
+                      <Star size={12} weight="bold" />
                       <span className="text-caption">4.9</span>
                     </div>
                   </div>
@@ -465,7 +465,7 @@ export default function HoverCardDemo() {
                   <div className="flex items-center justify-between">
                     <h4 className="text-label font-semibold">Complete UI Kit</h4>
                     <div className="flex items-center gap-1 text-amber-500">
-                      <Star size={12} weight="fill" />
+                      <Star size={12} weight="bold" />
                       <span className="text-caption">4.8</span>
                     </div>
                   </div>

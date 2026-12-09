@@ -257,7 +257,7 @@ export default function BadgeDemo() {
         title="Notification Count"
         description="NotificationBadge wraps any element (button, avatar, icon) to show a count bubble in the top-right corner."
         code={`<NotificationBadge count={5}>
-  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
+  <Button size="icon" variant="outline" aria-label="Notifications"><Bell weight="bold" /></Button>
 </NotificationBadge>
 
 // Overflow (shows "99+")
@@ -267,7 +267,7 @@ export default function BadgeDemo() {
 
 // With pulse animation
 <NotificationBadge count={3} pulse>
-  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
+  <Button size="icon" variant="outline" aria-label="Alerts"><Bell weight="bold" /></Button>
 </NotificationBadge>`}
       >
         <div className="flex flex-wrap items-center gap-5">
@@ -293,7 +293,7 @@ export default function BadgeDemo() {
         title="Dot Mode"
         description="Minimal dot indicator without a number. Shows a 7px circle in the top-right corner. Supports pulse."
         code={`<NotificationBadge dot>
-  <Button size="icon" variant="outline"><Bell weight="bold" /></Button>
+  <Button size="icon" variant="outline" aria-label="Notifications"><Bell weight="bold" /></Button>
 </NotificationBadge>
 
 // With pulse
@@ -618,7 +618,7 @@ services.map(s => <StatusBadge status={s.status} />)`}
         title="Notification header"
         description="Topbar notification bell with unread count and pulse for urgency."
         code={`<NotificationBadge count={3} size="sm" pulse>
-  <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" /></Button>
 </NotificationBadge>`}
       >
         <div className="flex items-center gap-1 p-1 rounded-[8px] border border-[var(--border)] w-fit">

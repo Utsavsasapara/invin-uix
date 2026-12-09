@@ -1,6 +1,7 @@
 import { ComponentPage, PlaygroundSection } from '../../components/PlaygroundSection.jsx';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
+import { Check, X } from 'invin-uix/ui/icons';
 
 /**
  * v2 type scale — 8 fixed steps, guide names (UI Guide v2.0 §06).
@@ -174,18 +175,20 @@ import '@fontsource-variable/geist-mono';
       <PlaygroundSection
         title="Do & Don't"
         description="Rules that keep type consistent across every product."
-        code={`/* ✓ Do — use a scale utility + weight */
+        code={`/* Do — use a scale utility + weight */
 <h1 className="text-title font-semibold">Dashboard</h1>
 <p  className="text-body">Content here.</p>
 
-/* ✗ Don't — invent sizes off the scale */
+/* Don't — invent sizes off the scale */
 <h1 className="text-[22px] font-bold">Dashboard</h1>
 <p  className="text-[15px]">Content here.</p>`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
           <Card>
             <CardContent>
-              <p className="text-label font-semibold text-[var(--ok)] mb-2">✓ Do</p>
+              <p className="text-label font-semibold text-[var(--ok)] mb-2 flex items-center gap-1.5">
+                <Check size={14} weight="bold" aria-hidden="true" /> Do
+              </p>
               <ul className="space-y-1.5 text-body text-[var(--muted-foreground)]">
                 <li>• Use one of the 8 scale utilities</li>
                 <li>• Pair it with the recommended weight</li>
@@ -196,7 +199,9 @@ import '@fontsource-variable/geist-mono';
           </Card>
           <Card>
             <CardContent>
-              <p className="text-label font-semibold text-[var(--error)] mb-2">✗ Don't</p>
+              <p className="text-label font-semibold text-[var(--error)] mb-2 flex items-center gap-1.5">
+                <X size={14} weight="bold" aria-hidden="true" /> Don&apos;t
+              </p>
               <ul className="space-y-1.5 text-body text-[var(--muted-foreground)]">
                 <li>• Invent sizes outside the scale (<code className="text-data">text-[15px]</code>)</li>
                 <li>• Go below 12px</li>

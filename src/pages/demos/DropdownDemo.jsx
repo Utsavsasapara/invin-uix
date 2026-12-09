@@ -353,8 +353,8 @@ export default function DropdownDemo() {
       <PlaygroundSection
         title="Badge prop"
         description="Show notification counts or status indicators on menu items."
-        code={`<DropdownMenuItem icon={<Bell />} badge={3}>Notifications</DropdownMenuItem>
-<DropdownMenuItem icon={<Mail />} badge="New">Messages</DropdownMenuItem>
+        code={`<DropdownMenuItem icon={<Bell weight="bold" />} badge={3}>Notifications</DropdownMenuItem>
+<DropdownMenuItem icon={<Envelope weight="bold" />} badge="New">Messages</DropdownMenuItem>
 <DropdownMenuItem icon={<Trash weight="bold" />} badge={99} destructive>Trash</DropdownMenuItem>`}
       >
         <DropdownMenu>

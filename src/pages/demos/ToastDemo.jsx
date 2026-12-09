@@ -3,6 +3,7 @@ import { Toaster, toast, useToast } from 'invin-uix/ui/toast';
 import { Button } from 'invin-uix/ui/button';
 import { Separator } from 'invin-uix/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from 'invin-uix/ui/card';
+import { Check, X } from 'invin-uix/ui/icons';
 import { useState } from 'react';
 
 // Demo component for action buttons - UI Guide: toasts with actions never auto-dismiss
@@ -207,12 +208,12 @@ toast({ title: 'Connection failed', description: 'Check your network.', variant:
       <PlaygroundSection
         title="Content Guidelines"
         description="UI Guide v2.0: Success uses past tense, no exclamation marks. Errors say what to do next."
-        code={`// ✓ Good success message (past tense, no !)
+        code={`// Good success message (past tense, no !)
 toast({ title: 'Profile updated', variant: 'success' });
 
-// ✗ Avoid: "Profile updated!" or "Updating profile..."
+// Avoid: "Profile updated!" or "Updating profile..."
 
-// ✓ Good error message (says what to do)
+// Good error message (says what to do)
 toast({ 
   title: 'Upload failed', 
   description: 'File too large. Try a file under 10MB.',
@@ -222,7 +223,9 @@ toast({
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
             <CardContent className="py-3">
-              <p className="text-xs font-[600] text-[var(--ok)] uppercase tracking-wider mb-3">✓ Correct Examples</p>
+              <p className="text-xs font-[600] text-[var(--ok)] uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <Check size={14} weight="bold" aria-hidden="true" /> Correct Examples
+              </p>
               <div className="space-y-2">
                 <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => toast({ title: 'Profile updated', variant: 'success' })}>
                   "Profile updated"
@@ -238,7 +241,9 @@ toast({
           </Card>
           <Card>
             <CardContent className="py-3">
-              <p className="text-xs font-[600] text-[var(--error)] uppercase tracking-wider mb-3">✗ Avoid</p>
+              <p className="text-xs font-[600] text-[var(--error)] uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <X size={14} weight="bold" aria-hidden="true" /> Avoid
+              </p>
               <div className="space-y-2 text-sm text-[var(--muted-foreground)]">
                 <div className="p-2 bg-[var(--muted)]/50 rounded line-through decoration-[var(--error)]">"Profile updated!"</div>
                 <div className="p-2 bg-[var(--muted)]/50 rounded line-through decoration-[var(--error)]">"Success! Your file was uploaded!"</div>
@@ -348,7 +353,7 @@ toast({
       >
         <div className="flex gap-2">
           <Button variant="default" size="sm" onClick={() => toast({ title: 'Profile saved', description: 'Your changes are now live.', variant: 'success' })}>
-            Save Profile ✓
+            <Check size={14} weight="bold" aria-hidden="true" /> Save Profile
           </Button>
           <Button variant="outline" size="sm" onClick={() => toast({ title: 'Save failed', description: 'Check your connection and try again.', variant: 'destructive' })}>
             Save (Error)

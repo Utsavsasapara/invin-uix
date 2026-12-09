@@ -124,12 +124,12 @@ function WorkflowCard({ workflow }) {
         </h3>
         <div className="flex items-center gap-0.5 shrink-0">
           <Tooltip title="Favorite">
-            <Button variant="ghost" size="icon-sm">
+            <Button variant="ghost" size="icon-sm" aria-label={`Favorite ${workflow.name}`}>
               <Star weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </Tooltip>
           <Tooltip title="More actions">
-            <Button variant="ghost" size="icon-sm">
+            <Button variant="ghost" size="icon-sm" aria-label={`More actions for ${workflow.name}`}>
               <DotsThreeVertical weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </Tooltip>
@@ -167,17 +167,17 @@ function WorkflowCard({ workflow }) {
           <Play weight="bold" style={{ width: 12, height: 12 }} /> Run
         </Button>
         <Tooltip title="Edit">
-          <Button variant="outline" size="icon-sm">
+          <Button variant="outline" size="icon-sm" aria-label={`Edit ${workflow.name}`}>
             <PencilSimple weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
         <Tooltip title="Clone">
-          <Button variant="outline" size="icon-sm">
+          <Button variant="outline" size="icon-sm" aria-label={`Clone ${workflow.name}`}>
             <Copy weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
         <Tooltip title="Delete">
-          <Button variant="destructive" size="icon-sm" className="text-[var(--error)] hover:text-[var(--error)]">
+          <Button variant="destructive" size="icon-sm" className="text-[var(--error)] hover:text-[var(--error)]" aria-label={`Delete ${workflow.name}`}>
             <Trash weight="bold" style={{ width: 13, height: 13 }} />
           </Button>
         </Tooltip>
@@ -254,7 +254,7 @@ function ExecutionHistory() {
               </TableCell>
               <TableCell>
                 <Tooltip title="View details">
-                  <Button variant="ghost" size="icon-sm">
+                  <Button variant="ghost" size="icon-sm" aria-label={`View execution details for ${row.workflow}`}>
                     <Eye weight="bold" style={{ width: 14, height: 14 }} />
                   </Button>
                 </Tooltip>

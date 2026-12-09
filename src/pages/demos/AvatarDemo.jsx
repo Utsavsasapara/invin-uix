@@ -3,6 +3,7 @@ import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from 'invin-uix/ui/a
 import { NotificationBadge } from 'invin-uix/ui/badge';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
+import { Confetti } from 'invin-uix/ui/icons';
 
 export default function AvatarDemo() {
   return (
@@ -241,8 +242,8 @@ export default function AvatarDemo() {
 // Custom color
 <Avatar><AvatarFallback color="var(--accent)">AB</AvatarFallback></Avatar>
 
-// Emoji
-<Avatar><AvatarFallback>🎉</AvatarFallback></Avatar>`}
+// Icon
+<Avatar><AvatarFallback><Confetti size={16} weight="bold" aria-hidden="true" /></AvatarFallback></Avatar>`}
       >
         <div className="flex items-center gap-4">
           <Avatar><AvatarFallback>JD</AvatarFallback></Avatar>
@@ -251,7 +252,7 @@ export default function AvatarDemo() {
           <Avatar><AvatarFallback color="var(--ok)">EF</AvatarFallback></Avatar>
           <Avatar><AvatarFallback color="var(--error)">GH</AvatarFallback></Avatar>
           <Avatar><AvatarFallback color="var(--info)">IJ</AvatarFallback></Avatar>
-          <Avatar size="lg"><AvatarFallback>🎉</AvatarFallback></Avatar>
+          <Avatar size="lg"><AvatarFallback><Confetti size={20} weight="bold" aria-hidden="true" /></AvatarFallback></Avatar>
         </div>
       </PlaygroundSection>
 

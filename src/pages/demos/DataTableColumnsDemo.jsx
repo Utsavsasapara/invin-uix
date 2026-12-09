@@ -681,12 +681,12 @@ function ColumnHeaderMenuCustomExample() {
     assignee: { sortable: true },
   }), []);
 
-  // Augment column headers to show a ⭐ badge when starred
+  // Augment column headers to show a Star badge when starred
   const columnsWithBadges = useMemo(() =>
     columns.map(col => ({
       ...col,
       header: starred.includes(col.id)
-        ? <span className="flex items-center gap-1">{col.header}<Star size={12} weight="fill" className="text-[var(--accent)]" /></span>
+        ? <span className="flex items-center gap-1">{col.header}<Star size={12} weight="bold" className="text-[var(--accent)]" /></span>
         : col.header,
     })),
   [columns, starred]);

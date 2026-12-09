@@ -174,7 +174,7 @@ function FrameworkCard({ framework, onClick }) {
             </div>
           </div>
           {/* Download */}
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" aria-label={`Download ${framework.name}`}>
             <Download weight="bold" style={{ width: 14, height: 14 }} />
           </Button>
         </div>

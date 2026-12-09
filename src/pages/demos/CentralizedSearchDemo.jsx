@@ -592,7 +592,7 @@ const handleSearchChange = async (query) => {
 </Button>
 
 // Minimal icon-only trigger
-<Button variant="ghost" size="icon" onClick={() => setOpen(true)}>
+<Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Open search">
   <MagnifyingGlass weight="bold" style={{ width: 18, height: 18 }} />
 </Button>`}
       >

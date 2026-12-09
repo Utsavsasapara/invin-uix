@@ -5,7 +5,7 @@ import { Button } from 'invin-uix/ui/button';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
-import { ArrowClockwise } from 'invin-uix/ui/icons';
+import { ArrowClockwise, Check } from 'invin-uix/ui/icons';
 
 export default function TextAnimateDemo() {
   const [key, setKey] = useState(0);
@@ -140,7 +140,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">fadeIn</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('fadeIn')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('fadeIn')} aria-label="Replay fadeIn animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -155,7 +155,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">blurIn</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurIn')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurIn')} aria-label="Replay blurIn animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -170,7 +170,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">blurInUp</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurInUp')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('blurInUp')} aria-label="Replay blurInUp animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -185,7 +185,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">slideUp</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideUp')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideUp')} aria-label="Replay slideUp animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -200,7 +200,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">slideLeft</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideLeft')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('slideLeft')} aria-label="Replay slideLeft animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -215,7 +215,7 @@ export default function TextAnimateDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">scaleUp</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('scaleUp')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetSingleAnimation('scaleUp')} aria-label="Replay scaleUp animation">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -345,11 +345,15 @@ export default function TextAnimateDemo() {
       <PlaygroundSection
         title="Status Message"
         description="Animated status updates and notifications."
-        code={`<TextAnimate animation="scaleUp" by="word">
-  ✓ All systems operational
-</TextAnimate>`}
+        code={`<div className="flex items-center gap-2 text-[var(--ok)]">
+  <Check size={16} weight="bold" aria-hidden="true" />
+  <TextAnimate animation="scaleUp" by="word">
+    All systems operational
+  </TextAnimate>
+</div>`}
       >
-        <div className="flex items-center justify-center py-4">
+        <div className="flex items-center justify-center gap-2 py-4">
+          <Check size={18} weight="bold" className="text-[var(--ok)]" aria-hidden="true" />
           <TextAnimate 
             key={`status-${key}`}
             animation="scaleUp" 
@@ -357,7 +361,7 @@ export default function TextAnimateDemo() {
             startOnView={false}
             className="text-[18px] font-medium text-[var(--ok)]"
           >
-            ✓ All systems operational
+            All systems operational
           </TextAnimate>
         </div>
       </PlaygroundSection>

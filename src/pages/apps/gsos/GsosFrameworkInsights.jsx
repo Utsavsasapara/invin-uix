@@ -424,10 +424,10 @@ export default function GsosFrameworkInsights() {
             <Download weight="bold" style={{ width: 14, height: 14 }} />
             Export
           </Button>
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" aria-label="Expand or collapse all controls">
             <CaretUpDown weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" aria-label="Close insights">
             <X weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
         </div>
@@ -485,7 +485,7 @@ export default function GsosFrameworkInsights() {
                         {child.owner}
                       </TableCell>
                       <TableCell>
-                        <Button variant="ghost" size="icon-sm">
+                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${child.id}`}>
                           <DotsThreeVertical weight="bold" style={{ width: 16, height: 16 }} />
                         </Button>
                       </TableCell>

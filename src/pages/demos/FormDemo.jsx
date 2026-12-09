@@ -20,6 +20,7 @@ import { Label } from 'invin-uix/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
 import { Badge } from 'invin-uix/ui/badge';
+import { Check, X } from 'invin-uix/ui/icons';
 
 export default function FormDemo() {
   const [submitResult, setSubmitResult] = useState(null);
@@ -291,24 +292,24 @@ export default function FormDemo() {
       <PlaygroundSection
         title="Error Prop Usage"
         description="When using FormField, pass error to FormField only — not to the child component. This avoids duplicate error messages."
-        code={`{/* ✅ CORRECT - error goes to FormField */}
+        code={`{/* CORRECT - error goes to FormField */}
 <FormField name="email" label="Email" error={errors.email}>
   <Input type="email" />
 </FormField>
 
-{/* ❌ WRONG - duplicate error messages! */}
+{/* WRONG - duplicate error messages! */}
 <FormField name="email" label="Email" error={errors.email}>
   <Input type="email" error={errors.email} />
 </FormField>
 
-{/* ✅ Standalone usage (without FormField) */}
+{/* Standalone usage (without FormField) */}
 <Label>Email</Label>
 <Input type="email" error={errors.email} />`}
       >
         <div className="grid grid-cols-2 gap-6">
           <Card>
             <CardContent className="pt-4">
-              <Badge variant="success" className="mb-3">✓ Correct</Badge>
+              <Badge variant="success" className="mb-3 gap-1"><Check size={12} weight="bold" aria-hidden="true" /> Correct</Badge>
               <Form>
                 <FormField name="email" label="Email" error="Invalid email address">
                   <Input type="email" placeholder="you@example.com" />
@@ -319,7 +320,7 @@ export default function FormDemo() {
           </Card>
           <Card>
             <CardContent className="pt-4">
-              <Badge variant="destructive" className="mb-3">✗ Wrong</Badge>
+              <Badge variant="destructive" className="mb-3 gap-1"><X size={12} weight="bold" aria-hidden="true" /> Wrong</Badge>
               <Form>
                 <FormField name="email2" label="Email" error="Invalid email address">
                   <Input type="email" placeholder="you@example.com" error="Invalid email address" />

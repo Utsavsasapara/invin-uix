@@ -88,16 +88,16 @@ export default function TooltipDemo() {
       <PlaygroundSection
         title="Basic"
         description="Wrap any element. Tooltip shows on hover with a short delay."
-        code={`<Tooltip title="MagnifyingGlass your workspace">
-  <Button variant="outline" size="icon-sm">
+        code={`<Tooltip title="Search your workspace">
+  <Button variant="outline" size="icon-sm" aria-label="Search workspace">
     <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
   </Button>
 </Tooltip>`}
       >
         <div className="flex items-center gap-3">
-          <Tooltip title="MagnifyingGlass"><Button variant="outline" size="icon-sm"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="Notifications"><Button variant="outline" size="icon-sm"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="Gear"><Button variant="outline" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Search"><Button variant="outline" size="icon-sm" aria-label="Search"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Notifications"><Button variant="outline" size="icon-sm" aria-label="Notifications"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Settings"><Button variant="outline" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
           <Tooltip title="This is a text tooltip"><Button variant="outline">Hover me</Button></Tooltip>
         </div>
       </PlaygroundSection>
@@ -185,15 +185,15 @@ export default function TooltipDemo() {
         title="Icon button toolbar"
         description="Tooltips on icon-only buttons explain what each action does."
         code={`<div className="flex items-center gap-1">
-  <Tooltip title="Copy"><Button variant="ghost" size="icon-sm"><Copy weight="bold" /></Button></Tooltip>
-  <Tooltip title="DownloadSimple"><Button variant="ghost" size="icon-sm"><DownloadSimple weight="bold" /></Button></Tooltip>
-  <Tooltip title="Delete"><Button variant="ghost" size="icon-sm"><Trash weight="bold" /></Button></Tooltip>
+  <Tooltip title="Copy"><Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy weight="bold" /></Button></Tooltip>
+  <Tooltip title="Download"><Button variant="ghost" size="icon-sm" aria-label="Download"><DownloadSimple weight="bold" /></Button></Tooltip>
+  <Tooltip title="Delete"><Button variant="ghost" size="icon-sm" aria-label="Delete"><Trash weight="bold" /></Button></Tooltip>
 </div>`}
       >
         <div className="flex items-center gap-1 p-1.5 rounded-[8px] border border-[var(--border)] w-fit">
-          <Tooltip title="Copy to clipboard"><Button variant="ghost" size="icon-sm"><Copy weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="DownloadSimple file"><Button variant="ghost" size="icon-sm"><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="Delete item"><Button variant="ghost" size="icon-sm"><Trash weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Copy to clipboard"><Button variant="ghost" size="icon-sm" aria-label="Copy to clipboard"><Copy weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Download file"><Button variant="ghost" size="icon-sm" aria-label="Download file"><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Delete item"><Button variant="ghost" size="icon-sm" aria-label="Delete item"><Trash weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
         </div>
       </PlaygroundSection>
 
@@ -218,14 +218,14 @@ export default function TooltipDemo() {
       <PlaygroundSection
         title="Keyboard shortcut hint"
         description="Show keyboard shortcuts in tooltips for power users."
-        code={`<Tooltip title="MagnifyingGlass (⌘K)">
-  <Button variant="ghost" size="icon-sm"><MagnifyingGlass weight="bold" /></Button>
+        code={`<Tooltip title="Search (⌘K)">
+  <Button variant="ghost" size="icon-sm" aria-label="Search"><MagnifyingGlass weight="bold" /></Button>
 </Tooltip>`}
       >
         <div className="flex items-center gap-2">
-          <Tooltip title="MagnifyingGlass (⌘K)"><Button variant="ghost" size="icon-sm"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="Notifications (⌘N)"><Button variant="ghost" size="icon-sm"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
-          <Tooltip title="Gear (⌘,)"><Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Search (⌘K)"><Button variant="ghost" size="icon-sm" aria-label="Search"><MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Notifications (⌘N)"><Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
+          <Tooltip title="Settings (⌘,)"><Button variant="ghost" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button></Tooltip>
         </div>
       </PlaygroundSection>
 

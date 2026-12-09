@@ -199,7 +199,7 @@ export default function GsosApp() {
             )}
             {!collapsed && (
               <Tooltip title="Back to demo">
-                <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')}>
+                <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')} aria-label="Back to demo">
                   <ArrowUpRight weight="bold" style={{ width: 14, height: 14 }} />
                 </Button>
               </Tooltip>
@@ -228,27 +228,27 @@ export default function GsosApp() {
           right={
             <div className="flex items-center gap-2">
               <Tooltip title="Search">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Search">
                   <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Downloads">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Downloads">
                   <DownloadSimple weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Notifications">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Notifications">
                   <Bell weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Settings">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Settings">
                   <Gear weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title={dark ? 'Light mode' : 'Dark mode'}>
-                <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)}>
+                <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                   {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>

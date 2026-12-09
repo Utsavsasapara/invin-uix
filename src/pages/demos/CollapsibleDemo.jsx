@@ -33,7 +33,7 @@ export default function CollapsibleDemo() {
               <div className="flex items-center justify-between px-3 py-2 rounded-lg border border-[var(--border)]">
                 <span className="text-label font-[500]">Click to expand</span>
                 <CollapsibleTrigger asChild>
-                  <Button variant="ghost" size="icon-sm" disabled={props.disabled}>
+                  <Button variant="ghost" size="icon-sm" disabled={props.disabled} aria-label="Toggle collapsible content">
                     <CaretDown weight="bold" style={{ width: 14, height: 14 }} />
                   </Button>
                 </CollapsibleTrigger>
@@ -73,7 +73,7 @@ export default function CollapsibleDemo() {
                 <Badge variant="secondary" size="sm">{open1 ? 'Open' : 'Closed'}</Badge>
               </div>
               <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="icon-sm">
+                <Button variant="ghost" size="icon-sm" aria-label={open1 ? 'Collapse starred repositories' : 'Expand starred repositories'}>
                   <CaretDown weight="bold" style={{ width: 14, height: 14, transition: 'transform 200ms', transform: open1 ? 'rotate(180deg)' : 'rotate(0)' }} />
                 </Button>
               </CollapsibleTrigger>

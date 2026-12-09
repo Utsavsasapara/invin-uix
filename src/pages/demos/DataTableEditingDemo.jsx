@@ -3,6 +3,7 @@ import { ComponentPage, PlaygroundSection, PropsTable } from '../../components/P
 import { DataTable } from 'invin-uix/ui/data-table';
 import { Button } from 'invin-uix/ui/button';
 import { Toaster, toast } from 'invin-uix/ui/toast';
+import { Pencil } from 'invin-uix/ui/icons';
 import { incidents, incidentColumns, StatusBadge } from './dataTableShared.jsx';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -131,13 +132,13 @@ function InlineEditingExample() {
           Single-click
         </Button>
         <Button size="sm" variant={mode === 'button' ? 'secondary' : 'ghost'} onClick={() => setMode('button')}>
-          Button (✏ icon)
+          <Pencil size={12} weight="bold" aria-hidden="true" /> Button (edit icon)
         </Button>
       </div>
       <p className="text-caption text-[var(--muted-foreground)]">
         {mode === 'doubleClick' && 'Double-click a cell in the Title, Status, or Assignee column to edit it.'}
         {mode === 'click' && 'Single-click any editable cell to start editing immediately.'}
-        {mode === 'button' && 'Hover a cell to reveal the ✏ edit icon. Click it to start editing.'}
+        {mode === 'button' && 'Hover a cell to reveal the edit icon. Click it to start editing.'}
       </p>
       <DataTable columns={columns} data={data} rowKey="id" editable editMode={mode} onCellEdit={handleCellEdit} paginated={false} />
     </div>
@@ -266,7 +267,7 @@ export default function DataTableEditingDemo() {
           props={[
             { name: 'editable', type: 'boolean', default: 'false', description: 'Enable inline cell editing' },
             { name: 'onCellEdit', type: '(rowKey, columnId, newValue, oldValue, row) => void | Promise<void>', default: '—', description: 'Fires on edit save' },
-            { name: 'editMode', type: "'click' | 'doubleClick' | 'button'", default: "'doubleClick'", description: "'click' — single click starts editing. 'doubleClick' — double click (default, avoids accidental edits). 'button' — shows a ✏ icon on hover, click it to start editing." },
+            { name: 'editMode', type: "'click' | 'doubleClick' | 'button'", default: "'doubleClick'", description: "'click' — single click starts editing. 'doubleClick' — double click (default, avoids accidental edits). 'button' — shows a pencil icon on hover, click it to start editing." },
             { name: 'editingCell', type: '{ rowKey, columnId } | null', default: '—', description: 'Controlled editing cell' },
             { name: 'onEditingCellChange', type: '(cell) => void', default: '—', description: 'Editing cell change callback' },
             { name: 'ColumnDef.editable', type: 'boolean', default: 'false', description: 'Enable editing for this column. Requires table-level editable=true.' },

@@ -345,14 +345,14 @@ export default function GsosEvidence() {
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" aria-label="Refresh">
             <ArrowClockwise weight="bold" style={{ width: 16, height: 16 }} />
           </Button>
           <div className="flex border border-[var(--border)] rounded-md">
-            <Button variant="ghost" size="icon-sm" className="rounded-r-none border-r border-[var(--border)]">
+            <Button variant="ghost" size="icon-sm" className="rounded-r-none border-r border-[var(--border)]" aria-label="List view">
               <Rows weight="bold" style={{ width: 16, height: 16 }} />
             </Button>
-            <Button variant="ghost" size="icon-sm" className="rounded-l-none">
+            <Button variant="ghost" size="icon-sm" className="rounded-l-none" aria-label="Grid view">
               <SquaresFour weight="bold" style={{ width: 16, height: 16 }} />
             </Button>
           </div>
@@ -411,10 +411,10 @@ export default function GsosEvidence() {
                   <TableCell className="text-[var(--muted-foreground)]">{folder.size}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Edit ${folder.name}`}>
                         <Pencil weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Delete ${folder.name}`}>
                         <Trash weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </div>
@@ -490,16 +490,16 @@ export default function GsosEvidence() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Edit ${evidence.name}`}>
                         <Pencil weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Move ${evidence.name} to folder`}>
                         <Folder weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Download ${evidence.name}`}>
                         <Download weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Delete ${evidence.name}`}>
                         <Trash weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </div>

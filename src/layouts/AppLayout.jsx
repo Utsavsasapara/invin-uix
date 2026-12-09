@@ -99,7 +99,7 @@ export default function AppLayout() {
             <div className="flex items-center gap-1">
               <AppSwitcher />
               <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-                <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)}>
+                <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                   {dark
                     ? <Sun  weight="bold" style={{ width: 16, height: 16 }} />
                     : <Moon weight="bold" style={{ width: 16, height: 16 }} />}

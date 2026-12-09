@@ -189,7 +189,7 @@ import { ProductIcon } from 'invin-uix/ui/icons';`}
         title="In buttons"
         description="Icons as children inside buttons. The button gap handles spacing."
         code={`<Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>
-<Button variant="ghost" size="icon-sm"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
+<Button variant="ghost" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button><DownloadSimple weight="bold" style={{ width: 14, height: 14 }} /> DownloadSimple</Button>

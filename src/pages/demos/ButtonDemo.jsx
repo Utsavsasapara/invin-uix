@@ -145,8 +145,8 @@ export default function ButtonDemo() {
         description="md (default 16px padding), sm (compact 11px padding), icon (34px square), icon-sm (28px square)."
         code={`<Button size="md">Medium (default)</Button>
 <Button size="sm">Small</Button>
-<Button size="icon"><Plus weight="bold" style={{ width: 16, height: 16 }} /></Button>
-<Button size="icon-sm"><Plus weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
+<Button size="icon" aria-label="Add"><Plus weight="bold" style={{ width: 16, height: 16 }} /></Button>
+<Button size="icon-sm" aria-label="Add"><Plus weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button size="md">Medium</Button>
@@ -464,9 +464,9 @@ export default function ButtonDemo() {
         title="Toolbar buttons"
         description="Ghost icon buttons for toolbars and action bars."
         code={`<div className="flex items-center gap-1 p-1 rounded-[8px] border border-[var(--border)]">
-  <Button variant="ghost" size="icon-sm"><MagnifyingGlass weight="bold" /></Button>
-  <Button variant="ghost" size="icon-sm"><Bell weight="bold" /></Button>
-  <Button variant="ghost" size="icon-sm"><Gear weight="bold" /></Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Search"><MagnifyingGlass weight="bold" /></Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell weight="bold" /></Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Settings"><Gear weight="bold" /></Button>
 </div>`}
       >
         <div className="flex items-center gap-1 p-1 rounded-[8px] border border-[var(--border)] w-fit">

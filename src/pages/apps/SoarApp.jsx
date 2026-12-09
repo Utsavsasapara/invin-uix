@@ -337,7 +337,7 @@ export default function SoarApp() {
             )}
             {!collapsed && (
               <Tooltip title="Log out">
-                <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')}>
+                <Button variant="ghost" size="icon-sm" onClick={() => navigate('/')} aria-label="Log out">
                   <ArrowUpRight weight="bold" style={{ width: 14, height: 14 }} />
                 </Button>
               </Tooltip>
@@ -373,27 +373,27 @@ export default function SoarApp() {
           right={
             <div className="flex items-center gap-3">
               <Tooltip title="Gear">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Settings">
                   <SettingsIcon weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Calendar">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Calendar">
                   <CalendarBlank weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title="Help">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Help">
                   <Question weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-                <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)}>
+                <Button variant="ghost" size="icon" onClick={() => toggleDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                   {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>
               <Tooltip title="Apps">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Apps">
                   <SquaresFour weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>

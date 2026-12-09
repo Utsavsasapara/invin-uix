@@ -124,7 +124,7 @@ export default function TypingAnimationDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">line</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor1')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor1')} aria-label="Replay line cursor demo">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -143,7 +143,7 @@ export default function TypingAnimationDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">block</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor2')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor2')} aria-label="Replay block cursor demo">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -162,7 +162,7 @@ export default function TypingAnimationDemo() {
           <CardContent className="pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <Badge variant="secondary">underscore</Badge>
-              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor3')}>
+              <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('cursor3')} aria-label="Replay underscore cursor demo">
                 <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
               </Button>
             </div>
@@ -218,7 +218,7 @@ export default function TypingAnimationDemo() {
             >
               Quick response time
             </TypingAnimation>
-            <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed1')}>
+            <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed1')} aria-label="Replay fast typing demo">
               <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </div>
@@ -232,7 +232,7 @@ export default function TypingAnimationDemo() {
             >
               Dramatic reveal
             </TypingAnimation>
-            <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed2')}>
+            <Button variant="ghost" size="icon-sm" onClick={() => resetDemo('speed2')} aria-label="Replay slow typing demo">
               <ArrowClockwise weight="bold" style={{ width: 14, height: 14 }} />
             </Button>
           </div>
@@ -307,7 +307,7 @@ export default function TypingAnimationDemo() {
             <p className="text-[14px] text-[var(--muted-foreground)] mb-2">System Status</p>
             <TypingAnimation
               key={`status-${key}`}
-              words={['Scanning network...', 'Analyzing threats...', 'System secure ✓']}
+              words={['Scanning network...', 'Analyzing threats...', 'System secure']}
               startOnView={false}
               loop
               pauseDelay={1500}

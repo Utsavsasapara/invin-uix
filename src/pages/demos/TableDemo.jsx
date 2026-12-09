@@ -115,7 +115,7 @@ function HeroShowcase() {
                 </div>
               </TableCell>
               <TableCell>
-                <Button variant="ghost" size="icon-sm">
+                <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${user.name}`}>
                   <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </TableCell>
@@ -830,7 +830,7 @@ const data = [
           <TableCell className="text-right font-medium">\${row.amount}.00</TableCell>
           <TableStickyColumn position="right">
             <TableCell className="text-center">
-              <Button variant="ghost" size="icon-sm">
+              <Button variant="ghost" size="icon-sm" aria-label="Row actions">
                 <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
               </Button>
             </TableCell>
@@ -929,7 +929,7 @@ const data = [
                   <TableCell className="text-right font-medium">${inv.amount}.00</TableCell>
                   <TableStickyColumn position="right">
                     <TableCell className="text-center">
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${inv.id}`}>
                         <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                       </Button>
                     </TableCell>
@@ -1074,7 +1074,7 @@ const toggleRow = (id) => {
                 </Badge>
               </TableCell>
               <TableCell>
-                <Button variant="ghost" size="icon-sm">
+                <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${user.name}`}>
                   <DotsThree weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </TableCell>

@@ -1,7 +1,8 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable } from '../../components/PlaygroundSection.jsx';
 import { NotificationPanel, NotificationPanelContent } from 'invin-uix/ui/notification-panel';
 import { Button } from 'invin-uix/ui/button';
+import { Confetti } from 'invin-uix/ui/icons';
 
 /**
  * Wraps NotificationPanelContent in a card frame for demo display.
@@ -637,7 +638,7 @@ const CUSTOMIZATION_CODE = `import { NotificationPanel, NotificationPanelContent
   items={[]}
   renderEmpty={(filter) => (
     <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-      <span className="text-4xl">🎉</span>
+      <Confetti size={36} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
       <p className="font-semibold text-[var(--foreground)]">
         {filter === 'unread' ? 'All caught up!' : 'Nothing here yet'}
       </p>
@@ -677,7 +678,7 @@ function CustomizationExample() {
           items={[]}
           renderEmpty={(filter) => (
             <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-              <span className="text-4xl" role="img" aria-label="party popper">🎉</span>
+              <Confetti size={36} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
               <p className="font-semibold text-[var(--foreground)]">
                 {filter === 'unread' ? 'All caught up!' : 'Nothing here yet'}
               </p>

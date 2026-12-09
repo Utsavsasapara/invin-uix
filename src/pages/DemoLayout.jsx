@@ -592,18 +592,19 @@ export default function DemoLayout() {
               />
               {/* Mobile search button */}
               <Tooltip title="Search components (Ctrl+K)">
-                <Button 
-                  variant="ghost" 
-                  size="icon-sm" 
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
                   onClick={() => setSearchOpen(true)}
                   className="sm:hidden"
+                  aria-label="Search components"
                 >
                   <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
                 </Button>
               </Tooltip>
               <AppSwitcher />
               <Tooltip title={dark ? "Switch to light mode" : "Switch to dark mode"}>
-                <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)}>
+                <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
                   {dark ? <Sun weight="bold" style={{ width: 16, height: 16 }} /> : <Moon weight="bold" style={{ width: 16, height: 16 }} />}
                 </Button>
               </Tooltip>

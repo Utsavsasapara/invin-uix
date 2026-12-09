@@ -237,22 +237,22 @@ export default function SeparatorDemo() {
         title="Toolbar with vertical separators"
         description="Group related actions in a toolbar."
         code={`<div className="flex items-center gap-1">
-  <Button variant="ghost" size="icon-sm">...</Button>
-  <Button variant="ghost" size="icon-sm">...</Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Bold">B</Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Italic">I</Button>
   <Separator orientation="vertical" />
-  <Button variant="ghost" size="icon-sm">...</Button>
+  <Button variant="ghost" size="icon-sm" aria-label="Align left">L</Button>
   <Separator orientation="vertical" />
   <Badge variant="outline" size="sm">Saved</Badge>
 </div>`}
       >
         <div className="flex items-center gap-1 p-1.5 rounded-[8px] border border-[var(--border)] w-fit">
-          <Button variant="ghost" size="icon-sm">B</Button>
-          <Button variant="ghost" size="icon-sm">I</Button>
-          <Button variant="ghost" size="icon-sm">U</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Bold">B</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Italic">I</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Underline">U</Button>
           <Separator orientation="vertical" />
-          <Button variant="ghost" size="icon-sm">L</Button>
-          <Button variant="ghost" size="icon-sm">C</Button>
-          <Button variant="ghost" size="icon-sm">R</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Align left">L</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Align center">C</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Align right">R</Button>
           <Separator orientation="vertical" />
           <Badge variant="outline" size="sm">Saved</Badge>
         </div>

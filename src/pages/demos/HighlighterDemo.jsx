@@ -1,11 +1,11 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
 import { Highlighter } from 'invin-uix/ui/highlighter';
 import { Button } from 'invin-uix/ui/button';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
-import { ArrowClockwise } from 'invin-uix/ui/icons';
+import { ArrowClockwise, Check, Circle } from 'invin-uix/ui/icons';
 
 export default function HighlighterDemo() {
   const [key, setKey] = useState(0);
@@ -317,19 +317,19 @@ export default function HighlighterDemo() {
         <div className="py-4">
           <ul className="text-[18px] space-y-2 text-left max-w-xs mx-auto">
             <li className="flex items-center gap-2">
-              <span className="text-[var(--muted-foreground)]">✓</span>
+              <Check size={16} weight="bold" className="text-[var(--muted-foreground)] shrink-0" aria-hidden="true" />
               <Highlighter key={'task1-' + key} action="strike-through" color="#81c784">
                 Setup project
               </Highlighter>
             </li>
             <li className="flex items-center gap-2">
-              <span className="text-[var(--muted-foreground)]">✓</span>
+              <Check size={16} weight="bold" className="text-[var(--muted-foreground)] shrink-0" aria-hidden="true" />
               <Highlighter key={'task2-' + key} action="crossed-off" color="#81c784">
                 Write tests
               </Highlighter>
             </li>
             <li className="flex items-center gap-2 text-[var(--foreground)]">
-              <span className="text-[var(--muted-foreground)]">○</span>
+              <Circle size={16} weight="bold" className="text-[var(--muted-foreground)] shrink-0" aria-hidden="true" />
               Deploy to production
             </li>
           </ul>

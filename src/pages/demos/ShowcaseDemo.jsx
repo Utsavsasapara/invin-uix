@@ -141,9 +141,9 @@ export default function KitchenSinkDemo() {
               <div className="flex flex-wrap items-center gap-2 mt-2">
                 <Button leftIcon={<Plus weight="bold" style={{ width: 14, height: 14 }} />}>Add New</Button>
                 <Button variant="outline" leftIcon={<DownloadSimple weight="bold" style={{ width: 14, height: 14 }} />}>Export</Button>
-                <Button variant="ghost" size="icon"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
-                <Button variant="ghost" size="icon"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
-                <Button variant="ghost" size="icon"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon" aria-label="Notifications"><Bell weight="bold" style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon" aria-label="Settings"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
+                <Button variant="ghost" size="icon" aria-label="Search"><MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} /></Button>
               </div>
             </div>
 
@@ -459,12 +459,12 @@ export default function KitchenSinkDemo() {
                   </Badge>
                   <div className="flex gap-1">
                     <Tooltip content="Message">
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Message ${user.name}`}>
                         <PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </Tooltip>
                     <Tooltip content="Profile">
-                      <Button variant="ghost" size="icon-sm">
+                      <Button variant="ghost" size="icon-sm" aria-label={`View ${user.name}'s profile`}>
                         <User weight="bold" style={{ width: 14, height: 14 }} />
                       </Button>
                     </Tooltip>

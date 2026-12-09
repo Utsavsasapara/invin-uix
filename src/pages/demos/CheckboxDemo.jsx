@@ -60,8 +60,8 @@ export default function CheckboxDemo() {
             default: 'checked',
             options: [
               { value: 'unchecked', label: 'Unchecked' },
-              { value: 'checked', label: 'Checked (✓)' },
-              { value: 'indeterminate', label: 'Indeterminate (—)' },
+              { value: 'checked', label: 'Checked' },
+              { value: 'indeterminate', label: 'Indeterminate' },
             ],
           },
           { name: 'disabled', type: 'boolean', label: 'Disabled', default: false },
@@ -236,11 +236,11 @@ const someChecked = items.some(i => i.checked) && !allChecked;
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="indet-checked" defaultChecked />
-            <Label htmlFor="indet-checked">Checked (✓)</Label>
+            <Label htmlFor="indet-checked">Checked</Label>
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="indet-indet" checked="indeterminate" />
-            <Label htmlFor="indet-indet">Indeterminate (—)</Label>
+            <Label htmlFor="indet-indet">Indeterminate</Label>
           </div>
         </div>
       </PlaygroundSection>
