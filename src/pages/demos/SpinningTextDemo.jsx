@@ -155,7 +155,7 @@ export default function SpinningTextDemo() {
   <SpinningText radius={80} duration={15} fontSize={11}>
     CERTIFIED SECURE • PROTECTED •
   </SpinningText>
-  <Shield className="absolute" size={32} weight="fill" />
+  <Shield className="absolute" size={32} weight="bold" />
 </div>`}
       >
         <div className="flex justify-center py-8">
@@ -168,10 +168,10 @@ export default function SpinningTextDemo() {
             >
               CERTIFIED SECURE • PROTECTED •
             </SpinningText>
-            <Shield 
-              className="absolute text-[var(--accent)]" 
-              size={32} 
-              weight="fill" 
+            <Shield
+              className="absolute text-[var(--accent)]"
+              size={32}
+              weight="bold"
             />
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function SpinningTextDemo() {
   <SpinningText radius={75} duration={12} fontSize={10} reverse>
     PREMIUM • EXCLUSIVE • VIP •
   </SpinningText>
-  <Star className="absolute" size={28} weight="fill" />
+  <Star className="absolute" size={28} weight="bold" />
 </div>`}
       >
         <div className="flex justify-center py-8">
@@ -200,10 +200,10 @@ export default function SpinningTextDemo() {
             >
               PREMIUM • EXCLUSIVE • VIP •
             </SpinningText>
-            <Star 
-              className="absolute text-[var(--warning)]" 
-              size={28} 
-              weight="fill" 
+            <Star
+              className="absolute text-[var(--warning)]"
+              size={28}
+              weight="bold"
             />
           </div>
         </div>
@@ -218,7 +218,7 @@ export default function SpinningTextDemo() {
   <SpinningText radius={70} duration={6} fontSize={10}>
     HIGH PERFORMANCE • FAST •
   </SpinningText>
-  <Lightning className="absolute" size={26} weight="fill" />
+  <Lightning className="absolute" size={26} weight="bold" />
 </div>`}
       >
         <div className="flex justify-center py-8">
@@ -231,10 +231,10 @@ export default function SpinningTextDemo() {
             >
               HIGH PERFORMANCE • FAST •
             </SpinningText>
-            <Lightning 
-              className="absolute text-[var(--warning)]" 
-              size={26} 
-              weight="fill" 
+            <Lightning
+              className="absolute text-[var(--warning)]"
+              size={26}
+              weight="bold"
             />
           </div>
         </div>

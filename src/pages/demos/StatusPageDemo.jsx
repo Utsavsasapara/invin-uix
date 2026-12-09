@@ -140,7 +140,7 @@ export default function StatusPageDemo() {
   compact
   title="Restricted report"
   description="Only members of the SOC Admin group can open this report."
-  icon={<ShieldWarning size={32} weight="duotone" />}
+  icon={<ShieldWarning size={32} weight="bold" />}
   actions={[
     { label: 'Request access', onClick: () => { /* wire up */ }, variant: 'default' },
     { label: 'Browse reports', href: '/reports', variant: 'outline' },
@@ -151,7 +151,7 @@ export default function StatusPageDemo() {
 <StatusPage
   variant="500"
   compact
-  icon={<Bug size={32} weight="duotone" />}
+  icon={<Bug size={32} weight="bold" />}
   actions={[
     { label: 'Retrying…', onClick: () => { /* retry */ }, disabled: true, variant: 'default' },
     { label: 'Go home', href: '/', variant: 'outline' },
@@ -172,7 +172,7 @@ export default function StatusPageDemo() {
                 compact
                 title="Restricted report"
                 description="Only members of the SOC Admin group can open this report."
-                icon={<ShieldWarning size={32} weight="duotone" />}
+                icon={<ShieldWarning size={32} weight="bold" />}
                 actions={[
                   { label: 'Request access', onClick: () => setLastAction('Request access'), variant: 'default' },
                   { label: 'Browse reports', href: '#reports', onClick: () => setLastAction('Browse reports'), variant: 'outline' },
@@ -185,7 +185,7 @@ export default function StatusPageDemo() {
               <StatusPage
                 variant="500"
                 compact
-                icon={<Bug size={32} weight="duotone" />}
+                icon={<Bug size={32} weight="bold" />}
                 actions={[
                   { label: 'Retrying…', onClick: () => {}, disabled: true, variant: 'default' },
                   { label: 'Go home', href: '#home', variant: 'outline' },
