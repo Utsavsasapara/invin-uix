@@ -80,7 +80,7 @@ const byPredicate = (predicate) => ROWS.filter(predicate).length;
 function ControlSelect({ id, label, value, onChange, options }) {
   return (
     <div className="min-w-[140px] space-y-1">
-      <Label htmlFor={id} className="text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">{label}</Label>
+      <Label htmlFor={id} className="text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">{label}</Label>
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger id={id} size="sm" className="w-full" aria-label={label}>
           <SelectValue />
@@ -268,14 +268,14 @@ function EngineSection() {
 
               {validation.errors.length > 0 && (
                 <div className="mt-2.5 rounded-[var(--radius-sm)] border border-[var(--error)]/30 bg-[var(--error-wash)] p-2.5">
-                  <p className="text-[11px] font-semibold text-[var(--error)] uppercase tracking-wide mb-1.5">
+                  <p className="text-[12px] font-semibold text-[var(--error)] uppercase tracking-wide mb-1.5">
                     Validation Diagnostics ({validation.errors.length})
                   </p>
                   <ul className="list-disc space-y-1 pl-4 text-[12px] text-[var(--foreground)]">
                     {validation.errors.map((e, i) => (
                       <li key={`${e.conditionId}-${i}`}>
                         <span className="font-medium text-[var(--error)]">{e.message}</span>{' '}
-                        <span className="text-[var(--muted-foreground)] font-mono text-[11px]">
+                        <span className="text-[var(--muted-foreground)] font-mono text-[12px]">
                           ({e.conditionId || 'no field'})
                         </span>
                       </li>
@@ -408,8 +408,8 @@ function FieldTypesSection() {
                 <tr key={f.name} className="border-b border-[var(--border)] last:border-0 align-top">
                   <td className="px-2 py-1.5 font-mono">{f.name}</td>
                   <td className="px-2 py-1.5"><Badge variant="outline" size="sm">{f.type}</Badge></td>
-                  <td className="px-2 py-1.5 font-mono text-[11px]">{JSON.stringify(f.metadata)}</td>
-                  <td className="px-2 py-1.5 text-[11px]">{(f.operators ?? builtInOperatorsFor(f.type)).join(', ')}</td>
+                  <td className="px-2 py-1.5 font-mono text-[12px]">{JSON.stringify(f.metadata)}</td>
+                  <td className="px-2 py-1.5 text-[12px]">{(f.operators ?? builtInOperatorsFor(f.type)).join(', ')}</td>
                 </tr>
               ))}
             </tbody>
@@ -550,7 +550,7 @@ function OperatorsSection() {
                 <td className="px-2 py-1.5">{r.op.label}</td>
                 <td className="px-2 py-1.5 font-mono">{r.op.valueArity}</td>
                 <td className="px-2 py-1.5">{r.op.fieldTypes.length ? r.op.fieldTypes.join(', ') : 'all'}</td>
-                <td className="px-2 py-1.5 font-mono text-[11px]">{r.sample.field} {r.op.id}{r.sample.value === null ? '' : ` ${JSON.stringify(r.sample.value)}`}</td>
+                <td className="px-2 py-1.5 font-mono text-[12px]">{r.sample.field} {r.op.id}{r.sample.value === null ? '' : ` ${JSON.stringify(r.sample.value)}`}</td>
                 <td className="px-2 py-1.5"><CheckBadge compact expected={r.expected} actual={r.actual} /></td>
               </tr>
             ))}
@@ -719,7 +719,7 @@ function CustomOperatorsSection() {
               aria-label="Custom operator filter"
             />
           </BuilderFrame>
-          <EventLog events={events} counts={counts} onClear={clear} label="Custom operator events" />
+          <EventLog events={events} counts={counts} onClear={clear} label="Custom operator events" className="h-full" />
         </div>
         <ResultTable rows={rows} expected={expectedCount(committed)} label={`Committed — ${describeGroup(committed)}`} />
 
@@ -731,7 +731,7 @@ function CustomOperatorsSection() {
                   <span>{v.label}</span>
                   <CheckBadge expected={v.expected.join(' | ')} actual={v.matches ? v.expected.join(' | ') : v.messages.join(' | ')} label="Messages" />
                 </div>
-                <p className="font-mono text-[11px] text-[var(--muted-foreground)]">{v.messages.join(' | ') || '(no errors)'}</p>
+                <p className="font-mono text-[12px] text-[var(--muted-foreground)]">{v.messages.join(' | ') || '(no errors)'}</p>
               </li>
             ))}
           </ul>
@@ -896,7 +896,7 @@ function VisualBuilderSection() {
               aria-label="Visual builder filter"
             />
           </BuilderFrame>
-          <EventLog events={events} counts={counts} onClear={clear} label="Visual builder events" />
+          <EventLog events={events} counts={counts} onClear={clear} label="Visual builder events" className="h-full" />
         </div>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <JsonBlock label="Committed (from onApply / onReset)" value={describeGroup(committed)} maxHeight={120} />
@@ -995,7 +995,7 @@ function TextQuerySection() {
               aria-label="Text query filter"
             />
           </BuilderFrame>
-          <EventLog events={events} counts={counts} onClear={clear} label="Text query events" />
+          <EventLog events={events} counts={counts} onClear={clear} label="Text query events" className="h-full" />
         </div>
         <ResultTable rows={rows} expected={expectedCount(committed)} label={`Committed — ${describeGroup(committed)}`} />
       </div>
@@ -1370,7 +1370,7 @@ function DataTableSection() {
     >
       <div className="space-y-4" data-section="datatable">
         <div className="flex flex-wrap items-end gap-4">
-          <ControlSelect id="dt-mode" label="advancedFilterMode" value={mode} onChange={(m) => { remount(); setMode(m); }} options={['popover', 'sheet', 'inline'].map((v) => ({ value: v, label: v }))} />
+          <ControlSelect id="dt-mode" label="Advanced Filter Mode" value={mode} onChange={(m) => { remount(); setMode(m); }} options={['popover', 'sheet', 'inline'].map((v) => ({ value: v, label: v }))} />
           <ControlSwitch id="dt-controlled" label="Controlled (advancedFilterValue)" checked={controlled} onChange={(c) => { remount(); setControlled(c); }} />
           <ControlSwitch id="dt-paginated" label="paginated (pageSize 5)" checked={paginated} onChange={setPaginated} />
           {controlled && (
@@ -1380,7 +1380,7 @@ function DataTableSection() {
             </div>
           )}
         </div>
-        <div ref={ref} className="min-w-0 overflow-x-auto" data-table-under-test="section-9">
+        <div ref={ref} className="min-w-0" data-table-under-test="section-9">
           <DataTable
             key={`${mode}-${controlled}`}
             columns={COLUMNS}
@@ -1583,7 +1583,7 @@ function ServerSection() {
     >
       <div className="space-y-6" data-section="server">
         <Panel title="Client-side (DataTable filters locally)">
-          <div ref={clientRef} className="min-w-0 overflow-x-auto" data-table-under-test="section-10-client">
+          <div ref={clientRef} className="min-w-0" data-table-under-test="section-10-client">
             <DataTable
               columns={COLUMNS}
               data={ROWS}
@@ -1607,7 +1607,7 @@ function ServerSection() {
             <ControlSelect id="srv-delay" label="Simulated server delay" value={delay} onChange={setDelay} options={[{ value: '400', label: '400 ms' }, { value: '3000', label: '3 s' }]} />
             <ControlSelect id="srv-adapter" label="Query adapter mode" value={adapterKind} onChange={(v) => { setAdapterKind(v); setAdapterCalls([]); }} options={[{ value: 'spy', label: 'Recording DQL adapter' }, { value: 'throwing', label: 'Adapter that throws' }]} />
           </div>
-          <div ref={serverRef} className="min-w-0 overflow-x-auto" data-table-under-test="section-10-server">
+          <div ref={serverRef} className="min-w-0" data-table-under-test="section-10-server">
             <DataTable
               columns={COLUMNS}
               data={serverRows}
@@ -1634,7 +1634,7 @@ function ServerSection() {
           )}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <JsonBlock label="Request payload built in onAdvancedFilterChange" value={payload ?? '— apply a filter —'} />
-            <EventLog events={events} counts={counts} onClear={clear} label="Server events" />
+            <EventLog events={events} counts={counts} onClear={clear} label="Server events" className="h-full" />
           </div>
           <KnownLimitation title="Query adapter handling in DataTable integration">
             <p>DataTable passes the adapter to its embedded AdvancedFilter, while <code>onAdvancedFilterChange</code> receives two arguments: <code>(value: FilterGroup, serialized?: unknown)</code>. When <code>advancedFilterQueryAdapter</code> is configured and its <code>serialize()</code> succeeds, the serialized query is passed as the second argument. If serialization throws, the error is handled internally and <code>serialized</code> is <code>undefined</code>. If your application requires customized query serialization or specific error handling for server requests, you can also perform transformations directly inside your <code>onAdvancedFilterChange</code> handler.</p>
@@ -1930,7 +1930,7 @@ function ScenarioDataTable({ value, useDefault, onCount }) {
     if (count !== null) onCount(count);
   }, [count, onCount]);
   return (
-    <div ref={ref} className="min-w-0 overflow-x-auto">
+    <div ref={ref} className="min-w-0">
       <DataTable
         columns={COLUMNS}
         data={ROWS}
@@ -2036,7 +2036,7 @@ function EmptyGroupsSection() {
               {scenarios.map((s) => (
                 <tr key={s.key} className="border-b border-[var(--border)] last:border-0 align-top" data-scenario={s.key}>
                   <td className="px-2 py-1.5 font-mono">{s.key}</td>
-                  <td className="px-2 py-1.5 font-mono text-[11px]">{describeGroup(s.group)}<br /><span className="text-[var(--muted-foreground)]">→ {s.normalizedDesc}</span></td>
+                  <td className="px-2 py-1.5 font-mono text-[12px]">{describeGroup(s.group)}<br /><span className="text-[var(--muted-foreground)]">→ {s.normalizedDesc}</span></td>
                   <td className="px-2 py-1.5">{s.intent} ({s.expected})</td>
                   <td className="px-2 py-1.5"><CheckBadge compact expected={s.expected} actual={s.raw} knownLimitation="Unnormalized" /></td>
                   <td className="px-2 py-1.5"><CheckBadge compact expected={s.expected} actual={s.normalizedCount} /></td>
@@ -2046,7 +2046,7 @@ function EmptyGroupsSection() {
               ))}
               <tr className="align-top" data-scenario="D-default">
                 <td className="px-2 py-1.5 font-mono">D′</td>
-                <td className="px-2 py-1.5 font-mono text-[11px]">Scenario D via defaultAdvancedFilterValue</td>
+                <td className="px-2 py-1.5 font-mono text-[12px]">Scenario D via defaultAdvancedFilterValue</td>
                 <td className="px-2 py-1.5">status = open ({scenarios[3].expected})</td>
                 <td className="px-2 py-1.5">—</td>
                 <td className="px-2 py-1.5">—</td>
@@ -2570,7 +2570,7 @@ function KitchenSinkIntegrationSection() {
               <span className="font-semibold text-[var(--foreground)]">Tier 1: Global Search</span>
               <Badge variant="outline" size="sm">Built-in</Badge>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)]">Case-insensitive substring match across all visible columns (OR logic across columns).</p>
+            <p className="text-[12px] text-[var(--muted-foreground)]">Case-insensitive substring match across all visible columns (OR logic across columns).</p>
           </div>
 
           <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
@@ -2578,7 +2578,7 @@ function KitchenSinkIntegrationSection() {
               <span className="font-semibold text-[var(--foreground)]">Tier 2: Column Filters</span>
               <Badge variant="outline" size="sm">Built-in</Badge>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)]">Targeted header dropdowns (Severity, Status, Assignee, Risk) with per-column predicates.</p>
+            <p className="text-[12px] text-[var(--muted-foreground)]">Targeted header dropdowns (Severity, Status, Assignee, Risk) with per-column predicates.</p>
           </div>
 
           <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
@@ -2586,7 +2586,7 @@ function KitchenSinkIntegrationSection() {
               <span className="font-semibold text-[var(--foreground)]">Tier 3: Quick Filters</span>
               <Badge variant="secondary" size="sm">Configurable</Badge>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)]">Predefined infobar chips with live matching counts. Combines with AND logic.</p>
+            <p className="text-[12px] text-[var(--muted-foreground)]">Predefined infobar chips with live matching counts. Combines with AND logic.</p>
           </div>
 
           <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
@@ -2594,7 +2594,7 @@ function KitchenSinkIntegrationSection() {
               <span className="font-semibold text-[var(--foreground)]">Tier 4: AdvancedFilter</span>
               <Badge variant="default" size="sm">Extensible</Badge>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)]">Toolbar visual builder with 26 operators, nested AND/OR groups, and custom operators.</p>
+            <p className="text-[12px] text-[var(--muted-foreground)]">Toolbar visual builder with 26 operators, nested AND/OR groups, and custom operators.</p>
           </div>
         </div>
 
@@ -2654,7 +2654,7 @@ function KitchenSinkIntegrationSection() {
                 </button>
               </span>
             ) : (
-              <span className="text-[11px] text-[var(--muted-foreground)]">Search: Inactive</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">Search: Inactive</span>
             )}
 
             <span className="text-[var(--border)] select-none">|</span>
@@ -2673,7 +2673,7 @@ function KitchenSinkIntegrationSection() {
                 </button>
               </span>
             ) : (
-              <span className="text-[11px] text-[var(--muted-foreground)]">Column Filters: None</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">Column Filters: None</span>
             )}
 
             <span className="text-[var(--border)] select-none">|</span>
@@ -2692,7 +2692,7 @@ function KitchenSinkIntegrationSection() {
                 </button>
               </span>
             ) : (
-              <span className="text-[11px] text-[var(--muted-foreground)]">Quick Filters: None</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">Quick Filters: None</span>
             )}
 
             <span className="text-[var(--border)] select-none">|</span>
@@ -2712,26 +2712,26 @@ function KitchenSinkIntegrationSection() {
                 </button>
               </span>
             ) : (
-              <span className="text-[11px] text-[var(--muted-foreground)]">AdvancedFilter: None</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">AdvancedFilter: None</span>
             )}
           </div>
 
           {/* Quick Combination Presets */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] font-semibold text-[var(--muted-foreground)] uppercase mr-1">
+            <span className="text-[12px] font-semibold text-[var(--muted-foreground)] uppercase mr-1">
               Test Presets:
             </span>
-            <Button size="sm" variant="outline" onClick={applyScenario1} className="h-6 text-[11px] px-2">
+            <Button size="sm" variant="outline" onClick={applyScenario1} className="h-6 text-[12px] px-2">
               1: Ransomware + Critical (Search + Quick)
             </Button>
-            <Button size="sm" variant="outline" onClick={applyScenario2} className="h-6 text-[11px] px-2">
+            <Button size="sm" variant="outline" onClick={applyScenario2} className="h-6 text-[12px] px-2">
               2: Investigating Status (Column + Quick)
             </Button>
-            <Button size="sm" variant="outline" onClick={applyScenario3} className="h-6 text-[11px] px-2">
+            <Button size="sm" variant="outline" onClick={applyScenario3} className="h-6 text-[12px] px-2">
               3: Beacon + Open + Critical + Quarantined (All 4 Tiers)
             </Button>
             {isAnyFilterActive && (
-              <Button size="sm" variant="ghost" onClick={handleResetAll} className="h-6 text-[11px] px-2 text-destructive">
+              <Button size="sm" variant="ghost" onClick={handleResetAll} className="h-6 text-[12px] px-2 text-destructive">
                 Clear All
               </Button>
             )}
@@ -2739,7 +2739,7 @@ function KitchenSinkIntegrationSection() {
         </div>
 
         {/* The Flagship Interactive DataTable */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--background)] p-1 overflow-hidden">
+        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--background)] p-2 overflow-hidden">
           <DataTable
             columns={KITCHEN_SINK_COLUMNS}
             data={SECURITY_ALERTS}
@@ -2843,7 +2843,7 @@ function FourTierArchitectureSection() {
           <h3 className="text-base font-semibold tracking-tight text-[var(--foreground)]">
             Four-Tier Filtering Architecture &amp; Execution Pipeline
           </h3>
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-medium bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">
             Sequential AND Intersection
           </span>
         </div>
@@ -2854,7 +2854,7 @@ function FourTierArchitectureSection() {
 
       {/* Visual Execution Pipeline Flow */}
       <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--secondary)]/30 p-3">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">
+        <p className="text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">
           Verified Execution Pipeline Order
         </p>
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono">
@@ -2894,16 +2894,16 @@ function FourTierArchitectureSection() {
           <div key={t.tier} className="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{t.tier}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]">
+                <span className="text-[12px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{t.tier}</span>
+                <span className="text-[12px] px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]">
                   {t.classification}
                 </span>
               </div>
               <h4 className="text-sm font-semibold text-[var(--foreground)]">{t.name}</h4>
-              <code className="text-[11px] text-[var(--accent)] font-mono block break-all">{t.prop}</code>
+              <code className="text-[12px] text-[var(--accent)] font-mono block break-all">{t.prop}</code>
               <p className="text-[12px] text-[var(--muted-foreground)] leading-relaxed">{t.useCase}</p>
             </div>
-            <div className="pt-2 border-t border-[var(--border)]/60 text-[11px] text-[var(--muted-foreground)]">
+            <div className="pt-2 border-t border-[var(--border)]/60 text-[12px] text-[var(--muted-foreground)]">
               {t.mechanism}
             </div>
           </div>

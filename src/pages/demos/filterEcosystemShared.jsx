@@ -343,7 +343,7 @@ export function JsonBlock({ value, label, maxHeight = 220 }) {
   const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
   return (
     <div className="min-w-0 space-y-1">
-      {label && <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">{label}</p>}
+      {label && <p className="text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">{label}</p>}
       <pre
         className="overflow-auto rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[12px] leading-relaxed text-[var(--foreground)]"
         style={{ maxHeight }}
@@ -406,7 +406,7 @@ export function ResultTable({ rows, total = SECURITY_ALERTS.length, expected, la
         </table>
       </div>
       {rows.length > maxRows && (
-        <p className="text-[11px] text-[var(--muted-foreground)]">+ {rows.length - maxRows} more (IDs: {idList(rows.slice(maxRows))})</p>
+        <p className="text-[12px] text-[var(--muted-foreground)]">+ {rows.length - maxRows} more (IDs: {idList(rows.slice(maxRows))})</p>
       )}
     </div>
   );
@@ -427,15 +427,15 @@ export function useEventLog() {
   return { events: state.events, counts: state.counts, log, clear };
 }
 
-export function EventLog({ events, counts = {}, onClear, label = 'Event log' }) {
+export function EventLog({ events, counts = {}, onClear, label = 'Event log', className = '' }) {
   const totalCount = Object.values(counts).reduce((a, b) => a + b, 0);
   return (
-    <div className="min-w-0 space-y-1.5 flex flex-col h-full" data-event-counts={JSON.stringify(counts)}>
+    <div className={`min-w-0 space-y-1.5 flex flex-col ${className}`} data-event-counts={JSON.stringify(counts)}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">{label}</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">{label}</p>
           {totalCount > 0 && (
-            <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-[var(--primary)]/15 text-[var(--primary)]">
+            <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[12px] font-mono bg-[var(--primary)]/15 text-[var(--primary)]">
               {totalCount}
             </span>
           )}
@@ -444,7 +444,7 @@ export function EventLog({ events, counts = {}, onClear, label = 'Event log' }) 
           <button
             type="button"
             onClick={onClear}
-            className="rounded-[var(--radius-sm)] px-1 text-[11px] text-[var(--accent)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+            className="rounded-[var(--radius-sm)] px-1 text-[12px] text-[var(--accent)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
             Clear log
           </button>
@@ -456,12 +456,12 @@ export function EventLog({ events, counts = {}, onClear, label = 'Event log' }) 
         className="flex-1 min-h-[120px] max-h-56 overflow-auto rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] p-2.5 font-mono text-[12px] space-y-1"
       >
         {events.length === 0 ? (
-          <li className="text-[var(--muted-foreground)] italic text-center py-6 text-[11px]">
+          <li className="text-[var(--muted-foreground)] italic text-center py-6 text-[12px]">
             No events captured yet. Interacting with the builder will log callbacks here.
           </li>
         ) : (
           events.map((e) => (
-            <li key={e.key} data-event={e.name} className="break-all text-[11.5px] leading-tight pb-1 border-b border-[var(--border)]/40 last:border-0 last:pb-0">
+            <li key={e.key} data-event={e.name} className="break-all text-[12px] leading-tight pb-1 border-b border-[var(--border)]/40 last:border-0 last:pb-0">
               <span className="text-[var(--muted-foreground)]">{e.at}</span>{' '}
               <strong className="text-[var(--primary)]">{e.name}</strong>
               {e.detail ? <span className="text-[var(--foreground)] opacity-90"> {e.detail}</span> : null}
