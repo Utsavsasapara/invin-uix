@@ -194,14 +194,14 @@ function ComponentCard({ component }) {
                   {name}
                 </p>
                 {isNew && (
-                  <Badge variant="info" size="sm" className="text-[9px]">New</Badge>
+                  <Badge variant="info" size="sm" className="text-[12px]">New</Badge>
                 )}
                 {isPopular && (
                   <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />
                 )}
               </div>
               {description && (
-                <p className="text-[11px] text-[var(--muted-foreground)] mt-1 line-clamp-2">
+                <p className="text-[12px] text-[var(--muted-foreground)] mt-1 line-clamp-2">
                   {description}
                 </p>
               )}
@@ -225,7 +225,7 @@ function ComponentCard({ component }) {
               {tags.slice(0, 3).map(tag => (
                 <span 
                   key={tag}
-                  className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]"
+                  className="text-[12px] px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]"
                 >
                   {tag}
                 </span>
@@ -254,7 +254,7 @@ function ComponentListItem({ component }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <p className="text-body font-semibold text-[var(--foreground)]">{name}</p>
-            {isNew && <Badge variant="info" size="sm" className="text-[9px]">New</Badge>}
+            {isNew && <Badge variant="info" size="sm" className="text-[12px]">New</Badge>}
             {isPopular && <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
           </div>
           {description && (
@@ -265,7 +265,7 @@ function ComponentListItem({ component }) {
         {tags && tags.length > 0 && (
           <div className="hidden sm:flex flex-wrap gap-1">
             {tags.slice(0, 2).map(tag => (
-              <Badge key={tag} variant="secondary" size="sm" className="text-[9px]">
+              <Badge key={tag} variant="secondary" size="sm" className="text-[12px]">
                 {tag}
               </Badge>
             ))}
@@ -345,7 +345,7 @@ function FeaturedCard({ component }) {
         <CardContent className="pt-3 pb-3">
           <p className="text-body font-semibold text-[var(--foreground)]">{name}</p>
           {description && (
-            <p className="text-[11px] text-[var(--muted-foreground)] mt-1 line-clamp-2">
+            <p className="text-[12px] text-[var(--muted-foreground)] mt-1 line-clamp-2">
               {description}
             </p>
           )}
@@ -376,7 +376,7 @@ export function QuickActions({ actions }) {
               </div>
               <p className="text-caption font-semibold text-[var(--foreground)]">{action.label}</p>
               {action.description && (
-                <p className="text-[10px] text-[var(--muted-foreground)] mt-0.5">{action.description}</p>
+                <p className="text-[12px] text-[var(--muted-foreground)] mt-0.5">{action.description}</p>
               )}
             </CardContent>
           </Card>
@@ -442,7 +442,7 @@ export function LivePlayground({
 
         {/* Controls */}
         <div className="p-4 space-y-4 bg-[var(--card)]">
-          <p className="text-[11px] font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">
+          <p className="text-[12px] font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">
             Props
           </p>
           
@@ -451,7 +451,7 @@ export function LivePlayground({
               <label className="text-caption font-medium text-[var(--foreground)] flex items-center justify-between">
                 <span>{control.label || control.name}</span>
                 {control.type === 'boolean' && (
-                  <span className="text-[10px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {props[control.name] ? 'true' : 'false'}
                   </span>
                 )}

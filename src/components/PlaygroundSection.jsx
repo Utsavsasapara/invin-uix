@@ -47,7 +47,7 @@ function CodeBlock({ code, language = 'jsx', showLineNumbers = false }) {
       <Badge 
         variant="secondary" 
         size="sm" 
-        className="absolute top-2 left-3 text-[10px] uppercase tracking-wider"
+        className="absolute top-2 left-3 text-[12px] uppercase tracking-wider"
       >
         {language}
       </Badge>
@@ -148,7 +148,7 @@ export function PlaygroundSection({
           <Card className="h-full">
             <div className="px-4 py-2 border-b border-[var(--border)] flex items-center gap-2">
               <Eye weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
-              <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
+              <span className="text-[12px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                 Preview
               </span>
             </div>
@@ -162,7 +162,7 @@ export function PlaygroundSection({
             <div className="px-4 py-2 border-b border-[var(--border)] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Code weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
-                <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
+                <span className="text-[12px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                   Code
                 </span>
               </div>
@@ -208,7 +208,7 @@ export function PlaygroundSection({
                 variant={activeView === 'preview' ? 'secondary' : 'ghost'}
                 size="sm"
                 onClick={() => setActiveView('preview')}
-                className="h-7 text-[11px] gap-1.5"
+                className="h-7 text-[12px] gap-1.5"
               >
                 <Eye weight="bold" style={{ width: 12, height: 12 }} />
                 Preview
@@ -217,7 +217,7 @@ export function PlaygroundSection({
                 variant={activeView === 'code' ? 'secondary' : 'ghost'}
                 size="sm"
                 onClick={() => setActiveView('code')}
-                className="h-7 text-[11px] gap-1.5"
+                className="h-7 text-[12px] gap-1.5"
               >
                 <Code weight="bold" style={{ width: 12, height: 12 }} />
                 Code
@@ -336,11 +336,11 @@ export function PropsTable({ props: propsList, title = "Props" }) {
                       {p.name}
                     </code>
                     {p.required && (
-                      <Badge variant="destructive" size="sm" className="ml-2 text-[9px]">Required</Badge>
+                      <Badge variant="destructive" size="sm" className="ml-2 text-[12px]">Required</Badge>
                     )}
                   </td>
                   <td className="py-3 px-4">
-                    <code className="font-mono text-[11px] text-[var(--muted-foreground)] bg-[var(--secondary)] px-1.5 py-0.5 rounded">
+                    <code className="font-mono text-[12px] text-[var(--muted-foreground)] bg-[var(--secondary)] px-1.5 py-0.5 rounded">
                       {p.type}
                     </code>
                   </td>
@@ -404,7 +404,7 @@ export function ComponentPage({ name, description, importCode, badges = [], chil
           <div className="px-4 py-2 border-b border-[var(--border)] flex items-center justify-between bg-[var(--secondary)]/30">
             <div className="flex items-center gap-2">
               <Terminal weight="bold" style={{ width: 14, height: 14, color: 'var(--muted-foreground)' }} />
-              <span className="text-[11px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
+              <span className="text-[12px] text-[var(--muted-foreground)] font-medium uppercase tracking-wide">
                 Import
               </span>
             </div>
@@ -499,7 +499,7 @@ export function InteractiveDemo({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[var(--ok)]" />
-              <span className="text-[10px] text-[var(--muted-foreground)]">Live</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">Live</span>
             </div>
           </div>
           
@@ -536,7 +536,7 @@ export function InteractiveDemo({
                   Controls
                 </span>
               </div>
-              <Badge variant="secondary" size="sm" className="text-[10px]">
+              <Badge variant="secondary" size="sm" className="text-[12px]">
                 {controls.length}
               </Badge>
             </div>
@@ -598,7 +598,7 @@ export function InteractiveDemo({
 function SelectControl({ name, label, value, options, onChange }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
+      <label className="text-[12px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
         {label || name}
       </label>
       <Select value={value} onValueChange={onChange}>
@@ -671,7 +671,7 @@ function ControlInput({ control, value, onChange }) {
   if (type === 'text') {
     return (
       <div className="space-y-1.5">
-        <label className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
+        <label className="text-[12px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
           {label || name}
         </label>
         <input
@@ -689,7 +689,7 @@ function ControlInput({ control, value, onChange }) {
   if (type === 'number') {
     return (
       <div className="space-y-1.5">
-        <label className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide flex items-center justify-between">
+        <label className="text-[12px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide flex items-center justify-between">
           {label || name}
           <span className="text-[var(--accent)] font-mono">{value}</span>
         </label>
@@ -708,7 +708,7 @@ function ControlInput({ control, value, onChange }) {
   if (type === 'color') {
     return (
       <div className="space-y-1.5">
-        <label className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
+        <label className="text-[12px] font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
           {label || name}
         </label>
         <div className="flex gap-2">
@@ -763,7 +763,7 @@ export function DemoCard({ title, description, children }) {
           {children}
         </div>
         {description && (
-          <p className="text-[11px] text-[var(--muted-foreground)]">{description}</p>
+          <p className="text-[12px] text-[var(--muted-foreground)]">{description}</p>
         )}
       </CardContent>
     </Card>
