@@ -18,10 +18,10 @@ import { useLibConfig } from '../LibConfigContext.jsx';
 const ButtonPreview = () => (
   <div className="flex gap-2">
     <div className="h-7 px-3 rounded-[var(--radius-md)] bg-[var(--accent)] flex items-center">
-      <span className="text-[10px] font-medium text-white">Primary</span>
+      <span className="text-[12px] font-medium text-white">Primary</span>
     </div>
     <div className="h-7 px-3 rounded-[var(--radius-md)] border border-[var(--border)] flex items-center">
-      <span className="text-[10px] font-medium text-[var(--foreground)]">Outline</span>
+      <span className="text-[12px] font-medium text-[var(--foreground)]">Outline</span>
     </div>
   </div>
 );
@@ -245,7 +245,7 @@ function MiniShellPreview() {
       >
         <div className="flex items-center gap-2">
           <div className="h-5 w-5 rounded bg-[var(--accent)]" />
-          <span className="text-[10px] font-semibold text-[var(--foreground)]">Product</span>
+          <span className="text-[12px] font-semibold text-[var(--foreground)]">Product</span>
         </div>
         <div className="flex items-center gap-1">
           {[1, 2, 3].map(i => (
@@ -292,7 +292,7 @@ function MiniShellPreview() {
 
       {/* Accent dots */}
       <div className="flex items-center gap-2 px-3 py-2 border-t border-[var(--border)]">
-        <span className="text-[9px] text-[var(--muted-foreground)]">Accents:</span>
+        <span className="text-[12px] text-[var(--muted-foreground)]">Accents:</span>
         {ACCENTS.slice(0, 7).map(a => (
           <span
             key={a.key}
@@ -404,10 +404,10 @@ export default function HomePage() {
                 <CardContent className="pt-3 pb-3">
                   <div className="flex items-center gap-2">
                     <p className="text-body font-semibold text-[var(--foreground)]">{comp.name}</p>
-                    {comp.isNew && <Badge variant="info" size="sm" className="text-[9px]">New</Badge>}
+                    {comp.isNew && <Badge variant="info" size="sm" className="text-[12px]">New</Badge>}
                     {comp.isPopular && <Star weight="bold" style={{ width: 12, height: 12, color: 'var(--warning)' }} />}
                   </div>
-                  <p className="text-[11px] text-[var(--muted-foreground)] mt-1">{comp.description}</p>
+                  <p className="text-[12px] text-[var(--muted-foreground)] mt-1">{comp.description}</p>
                 </CardContent>
               </Card>
             </Link>
@@ -440,7 +440,7 @@ export default function HomePage() {
                         <p className="text-body font-semibold text-[var(--foreground)]">{cat.label}</p>
                         <Badge variant="secondary" size="sm">{cat.count}</Badge>
                       </div>
-                      <p className="text-[11px] text-[var(--muted-foreground)] mt-1">{cat.description}</p>
+                      <p className="text-[12px] text-[var(--muted-foreground)] mt-1">{cat.description}</p>
                     </div>
                     <ArrowRight
                       weight="bold"
@@ -474,10 +474,10 @@ export default function HomePage() {
               </div>
               <CardContent className="pt-4 pb-4 pr-12">
                 <p className="text-caption font-semibold text-[var(--foreground)] mb-2">{step.title}</p>
-                <pre className="text-[11px] font-mono text-[var(--muted-foreground)] whitespace-pre-wrap break-all bg-[var(--secondary)]/50 rounded-[var(--radius-md)] p-2">
+                <pre className="text-[12px] font-mono text-[var(--muted-foreground)] whitespace-pre-wrap break-words bg-[var(--secondary)]/50 rounded-[var(--radius-md)] p-2">
                   {step.code}
                 </pre>
-                <p className="text-[10px] text-[var(--muted-foreground)] mt-2">{step.description}</p>
+                <p className="text-[12px] text-[var(--muted-foreground)] mt-2">{step.description}</p>
               </CardContent>
             </Card>
           ))}
@@ -502,7 +502,7 @@ export default function HomePage() {
                 <feature.icon weight="bold" style={{ width: 16, height: 16, color: 'var(--accent)' }} />
                 <p className="text-caption font-semibold text-[var(--foreground)]">{feature.title}</p>
               </div>
-              <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{feature.description}</p>
+              <p className="text-[12px] text-[var(--muted-foreground)] leading-relaxed">{feature.description}</p>
             </div>
           ))}
         </div>
