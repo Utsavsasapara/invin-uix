@@ -53,6 +53,17 @@ export default function AlertDemo() {
           { name: 'showIcon', label: 'Show Icon', type: 'boolean', default: true },
           { name: 'loading', label: 'Loading', type: 'boolean', default: false },
           { name: 'closable', label: 'Closable', type: 'boolean', default: false },
+          {
+            name: 'layout',
+            label: 'Layout',
+            type: 'select',
+            default: 'default',
+            options: [
+              { value: 'default', label: 'Default (card)' },
+              { value: 'banner', label: 'Banner (full-bleed)' },
+            ],
+          },
+          { name: 'sticky', label: 'Sticky', type: 'boolean', default: false },
         ]}
       >
         {(props) => {
@@ -66,10 +77,12 @@ export default function AlertDemo() {
           };
           const IconComponent = iconMap[baseVariant];
           return (
-            <div className="w-full max-w-md">
-              <Alert 
-                variant={props.variant} 
+            <div className={props.layout === 'banner' ? 'w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)]' : 'w-full max-w-md'}>
+              <Alert
+                variant={props.variant}
                 size={props.size}
+                layout={props.layout}
+                sticky={props.sticky}
                 icon={props.showIcon && !props.loading ? <IconComponent weight="bold" style={{ width: 16, height: 16 }} /> : undefined}
                 loading={props.loading}
                 closable={props.closable}
@@ -78,6 +91,11 @@ export default function AlertDemo() {
                 <AlertTitle>{props.title}</AlertTitle>
                 <AlertDescription>{props.description}</AlertDescription>
               </Alert>
+              {props.layout === 'banner' && (
+                <div className="p-4 text-[length:var(--text-caption)] text-[var(--muted-foreground)]">
+                  Page content renders directly beneath the flush banner seam.
+                </div>
+              )}
             </div>
           );
         }}
@@ -90,6 +108,8 @@ export default function AlertDemo() {
         props={[
           { name: 'variant', type: "'default' | 'info' | 'success' | 'warning' | 'destructive' | '*-bordered'", default: "'default'", description: 'Semantic colour variant. Add -bordered for outline style' },
           { name: 'size', type: "'default' | 'compact'", default: "'default'", description: 'Alert size (compact has reduced padding)' },
+          { name: 'layout', type: "'default' | 'banner'", default: "'default'", description: 'Layout mode — rounded card (default) or full-bleed edge-to-edge strip (banner), for workspace-wide announcements' },
+          { name: 'sticky', type: 'boolean', default: 'false', description: "Pin the alert/banner to the top of its scroll container (sticky top-0 z-30)" },
           { name: 'icon', type: 'ReactNode', default: '—', description: 'Icon auto-positioned top-left and coloured to match the variant' },
           { name: 'loading', type: 'boolean', default: 'false', description: 'Show spinner instead of icon' },
           { name: 'closable', type: 'boolean', default: 'false', description: 'Shows a dismiss (X) button in top-right corner' },
@@ -372,6 +392,33 @@ export default function AlertDemo() {
             The system will be unavailable on Sunday, 2am–4am UTC for database migration.
           </AlertDescription>
         </Alert>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Full-Bleed Shell Banner (layout='banner')"
+        description="Edge-to-edge full-width strip (`layout='banner'` + optional `sticky`) for workspace-wide announcements."
+        code={`<Alert layout="banner" variant="info" size="compact" closable onClose={() => {}} icon={<Info weight="bold" />}>
+  <AlertDescription>Telemetry ingest cluster v2.4 rolling out across EU-Central.</AlertDescription>
+</Alert>`}
+      >
+        <div className="w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)]">
+          <Alert
+            layout="banner"
+            variant="info"
+            size="compact"
+            closable
+            onClose={() => {}}
+            icon={<Info weight="bold" style={{ width: 16, height: 16 }} />}
+            action={<Button variant="outline" size="sm">Release notes</Button>}
+          >
+            <AlertDescription>
+              Telemetry ingest cluster v2.4 is rolling out across EU-Central with zero expected downtime.
+            </AlertDescription>
+          </Alert>
+          <div className="p-4 text-[length:var(--text-caption)] text-[var(--muted-foreground)]">
+            Main application shell content renders directly beneath the flush banner seam.
+          </div>
+        </div>
       </PlaygroundSection>
 
     </ComponentPage>

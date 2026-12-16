@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
-import { Progress, CircularProgress, SemiCircleProgress } from 'invin-uix/ui/progress';
-import { Label } from 'invin-uix/ui/label';
+import { Progress, CircularProgress, SemiCircleProgress, SegmentedProgress } from 'invin-uix/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
 import { Button } from 'invin-uix/ui/button';
@@ -42,7 +41,7 @@ export default function ProgressDemo() {
     <ComponentPage
       name="Progress"
       description="Linear, circular, and semi-circle progress indicators with indeterminate mode, value labels, stripes, and buffer support. Built on Radix UI Progress primitive."
-      importCode={`import { Progress, CircularProgress, SemiCircleProgress } from 'invin-uix/ui/progress';`}
+      importCode={`import { Progress, CircularProgress, SemiCircleProgress, SegmentedProgress } from 'invin-uix/ui/progress';`}
     >
       {/* ─── Interactive Playground ─────────────────────────────── */}
       <InteractiveDemo
@@ -660,6 +659,79 @@ export default function ProgressDemo() {
               <p className="text-[length:var(--text-caption)] text-[var(--muted-foreground)] mt-1">Network</p>
             </CardContent>
           </Card>
+        </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      {/* ─── Segmented Progress Section ─────────────────────────── */}
+      <div className="space-y-3">
+        <h3 className="text-[var(--foreground)] font-[700]">Segmented Progress</h3>
+        <p className="text-[var(--muted-foreground)]">Multi-tier capacity bar with a warning threshold marker, for quota and seat-allocation breakdowns.</p>
+      </div>
+
+      <div className="mt-4">
+        <h4 className="text-[var(--foreground)] font-[600] text-sm mb-2">SegmentedProgress Props</h4>
+        <PropsTable
+          props={[
+            { name: 'segments', type: 'ProgressSegment[]', default: '—', description: "Ordered tiers stacked into one bar — each has label, value, and an optional variant (default | success | warning | destructive | info) or color" },
+            { name: 'max', type: 'number', default: '100', description: 'Total capacity the segments are measured against (raised automatically if the segment sum exceeds it)' },
+            { name: 'threshold', type: 'number', default: '—', description: 'Draws a marker line at this value on the bar to flag an approaching limit' },
+            { name: 'label', type: 'string', default: '—', description: 'Heading shown above the bar' },
+            { name: 'showLegend', type: 'boolean', default: 'true', description: 'Show the per-segment colour/label legend below the bar' },
+            { name: 'showSummary', type: 'boolean', default: 'true', description: 'Show the total-vs-max summary value beside the label' },
+            { name: 'formatValue', type: '(value, max) => string', default: 'v + " / " + m', description: 'Custom formatter for the summary value' },
+            { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Bar height' },
+          ]}
+        />
+      </div>
+
+      <PlaygroundSection
+        title="Segmented Quota Breakdown"
+        description="Multi-segment capacity bar (SegmentedProgress) with warning threshold marker and per-tier legend."
+        code={`<SegmentedProgress
+  label="Monthly Ingestion Quota (GB)"
+  max={100}
+  threshold={85}
+  segments={[
+    { label: 'Logs', value: 46, variant: 'default' },
+    { label: 'Metrics', value: 24, variant: 'info' },
+    { label: 'Alerts', value: 12, variant: 'warning' },
+  ]}
+/>`}
+      >
+        <div className="w-full max-w-lg space-y-5">
+          <SegmentedProgress
+            label="Monthly Ingestion Quota (GB)"
+            max={100}
+            threshold={85}
+            segments={[
+              { label: 'Logs', value: 46, variant: 'default' },
+              { label: 'Metrics', value: 24, variant: 'info' },
+              { label: 'Alerts', value: 12, variant: 'warning' },
+            ]}
+          />
+          <SegmentedProgress
+            label="License Seat Allocation"
+            size="lg"
+            max={50}
+            threshold={45}
+            formatValue={(v, m) => `${v} / ${m} seats`}
+            segments={[
+              { label: 'Active Analysts', value: 38, variant: 'success' },
+              { label: 'Pending Invites', value: 9, variant: 'warning' },
+            ]}
+          />
+          <SegmentedProgress
+            label="Daily Log Spike (Over-Quota Alert)"
+            max={100}
+            threshold={90}
+            formatValue={(v, m) => `${v} / ${m} GB`}
+            segments={[
+              { label: 'Firewall Logs', value: 78, variant: 'default' },
+              { label: 'EDR Telemetry', value: 40, variant: 'destructive' },
+            ]}
+          />
         </div>
       </PlaygroundSection>
 

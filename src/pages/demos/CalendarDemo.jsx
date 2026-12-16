@@ -59,6 +59,8 @@ export default function CalendarDemo() {
           { name: 'toDate', type: 'Date', default: '—', description: 'Latest selectable date' },
           { name: 'disabled', type: '(date: Date) => boolean', default: '—', description: 'Disable specific dates' },
           { name: 'dir', type: "'ltr' | 'rtl'", default: "'ltr'", description: 'Text direction' },
+          { name: 'locale', type: 'string', default: "'en-US'", description: 'BCP 47 locale for month/day names (Intl-based)' },
+          { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '0', description: 'First day of week (0 = Sunday, 1 = Monday, …)' },
         ]}
       />
 
@@ -169,6 +171,22 @@ export default function CalendarDemo() {
           />
         </CardContent></Card>
         <p className="text-[var(--muted-foreground)] text-[var(--muted-foreground)] mt-2">Weekends + past dates disabled</p>
+      </PlaygroundSection>
+
+      {/* ─── Locale & week start ────────────────────────────────── */}
+      <PlaygroundSection
+        title="Locale & first day of week"
+        description="locale drives month/weekday names via Intl; weekStartsOn reorders the grid (e.g. Monday-first for most of Europe)."
+        code={`<Calendar
+  locale="fr-FR"
+  weekStartsOn={1}
+  selected={date}
+  onSelect={setDate}
+/>`}
+      >
+        <Card><CardContent className="p-0">
+          <Calendar locale="fr-FR" weekStartsOn={1} selected={date} onSelect={setDate} />
+        </CardContent></Card>
       </PlaygroundSection>
 
     </ComponentPage>

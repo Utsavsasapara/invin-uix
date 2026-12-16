@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
 import { DatePicker, DateRangePicker } from 'invin-uix/ui/date-picker';
 import { Label } from 'invin-uix/ui/label';
@@ -9,6 +9,14 @@ import { Button } from 'invin-uix/ui/button';
 export default function DatePickerDemo() {
   const [date, setDate] = useState(null);
   const [range, setRange] = useState({ from: null, to: null });
+  const presets = useMemo(() => {
+    const today = new Date();
+    return [
+      { label: 'Last 7 days', range: { from: new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7), to: today } },
+      { label: 'Last 30 days', range: { from: new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30), to: today } },
+      { label: 'This month', range: { from: new Date(today.getFullYear(), today.getMonth(), 1), to: today } },
+    ];
+  }, []);
 
   return (
     <ComponentPage
@@ -44,7 +52,12 @@ export default function DatePickerDemo() {
             { name: 'toDate', type: 'Date', default: '—', description: 'Latest selectable' },
             { name: 'disabled', type: '(date) => boolean', default: '—', description: 'Disable specific dates' },
             { name: 'captionLayout', type: "'label' | 'dropdown'", default: "'label'", description: 'Month/year nav style' },
-            { name: 'formatDate', type: '(date) => string', default: 'toLocaleDateString', description: 'Custom format' },
+            { name: 'formatDate', type: '(date) => string', default: 'locale-aware "MMM d, yyyy"', description: 'Custom display format' },
+            { name: 'parseDate', type: '(text: string) => Date | null', default: 'ISO yyyy-MM-dd, then new Date(text)', description: 'Custom typed-text parser' },
+            { name: 'locale', type: 'string', default: "'en-US'", description: 'BCP 47 locale for calendar + default format' },
+            { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '0', description: 'First day of week in the popover calendar' },
+            { name: 'error', type: 'string', default: '—', description: 'Overrides the built-in "invalid date" message' },
+            { name: 'fieldDisabled', type: 'boolean', default: 'false', description: 'Disables the whole field (input + button)' },
           ]}
         />
       </div>
@@ -55,7 +68,15 @@ export default function DatePickerDemo() {
             { name: 'value', type: '{ from, to }', default: '—', description: 'Selected range' },
             { name: 'onChange', type: '(range) => void', default: '—', description: 'Range callback' },
             { name: 'numberOfMonths', type: 'number', default: '2', description: 'Months shown side-by-side' },
-            { name: 'placeholder', type: 'string', default: "'Pick a date range'", description: 'Placeholder' },
+            { name: 'fromPlaceholder', type: 'string', default: "'From'", description: 'Placeholder for the start field' },
+            { name: 'toPlaceholder', type: 'string', default: "'To'", description: 'Placeholder for the end field' },
+            { name: 'captionLayout', type: "'label' | 'dropdown'", default: "'label'", description: 'Month/year nav style in the popover calendar' },
+            { name: 'presets', type: '{ label, range }[]', default: '—', description: 'Quick-select shortcuts shown beside the calendar' },
+            { name: 'parseDate', type: '(text: string) => Date | null', default: 'ISO yyyy-MM-dd, then new Date(text)', description: 'Custom typed-text parser' },
+            { name: 'locale', type: 'string', default: "'en-US'", description: 'BCP 47 locale for calendar + default format' },
+            { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '0', description: 'First day of week in the popover calendar' },
+            { name: 'error', type: 'string', default: '—', description: 'Sets aria-invalid on both fields' },
+            { name: 'fieldDisabled', type: 'boolean', default: 'false', description: 'Disables both inputs and the calendar trigger' },
           ]}
         />
       </div>
@@ -141,6 +162,23 @@ export default function DatePickerDemo() {
         </div>
       </PlaygroundSection>
 
+      {/* ─── Typed input & validation ───────────────────────────── */}
+      <PlaygroundSection
+        title="Typed input & validation"
+        description="The field is a real text input — type a date (e.g. 2026-03-05) instead of clicking through the calendar. Invalid or out-of-range text shows an inline error on blur."
+        code={`<DatePicker
+  value={date}
+  onChange={setDate}
+  fromDate={new Date(2026, 0, 1)}
+  placeholder="Type or pick a date"
+/>`}
+      >
+        <div className="space-y-2 w-full max-w-xs">
+          <Label>Start date (2026 onward)</Label>
+          <DatePicker value={date} onChange={setDate} fromDate={new Date(2026, 0, 1)} placeholder="Type or pick a date" />
+        </div>
+      </PlaygroundSection>
+
       <Separator variant="bold" />
 
       {/* ─── DateRangePicker ────────────────────────────────────── */}
@@ -151,19 +189,42 @@ export default function DatePickerDemo() {
 
       <PlaygroundSection
         title="Basic range"
-        description="Click start date, then click end date. Shows 2 months. Auto-closes after both selected."
+        description="Type a date directly in either field, or click the calendar icon — click start date, then end date. Shows 2 months. Auto-closes after both selected."
         code={`const [range, setRange] = useState({ from: null, to: null });
 
-<DateRangePicker value={range} onChange={setRange} />`}
+<DateRangePicker
+  value={range}
+  onChange={setRange}
+  fromPlaceholder="Check-in"
+  toPlaceholder="Check-out"
+/>`}
       >
         <div className="space-y-2 w-full max-w-md">
           <Label>Trip dates</Label>
-          <DateRangePicker value={range} onChange={setRange} placeholder="Check-in – Check-out" />
+          <DateRangePicker value={range} onChange={setRange} fromPlaceholder="Check-in" toPlaceholder="Check-out" />
           {range.from && range.to && (
             <p className="text-[var(--muted-foreground)] text-[var(--muted-foreground)]">
               {range.from.toLocaleDateString()} – {range.to.toLocaleDateString()} ({Math.ceil((range.to - range.from) / 86400000)} nights)
             </p>
           )}
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Presets ────────────────────────────────────────────── */}
+      <PlaygroundSection
+        title="Quick-select presets"
+        description="presets renders a shortcuts sidebar beside the calendar — common for analytics/report date filters (e.g. 'Last 7 days', 'This month')."
+        code={`const presets = [
+  { label: 'Last 7 days', range: { from: addDays(new Date(), -7), to: new Date() } },
+  { label: 'Last 30 days', range: { from: addDays(new Date(), -30), to: new Date() } },
+  { label: 'This month', range: { from: startOfMonth(new Date()), to: new Date() } },
+];
+
+<DateRangePicker value={range} onChange={setRange} presets={presets} />`}
+      >
+        <div className="space-y-2 w-full max-w-md">
+          <Label>Report range</Label>
+          <DateRangePicker value={range} onChange={setRange} presets={presets} />
         </div>
       </PlaygroundSection>
 
@@ -185,7 +246,7 @@ export default function DatePickerDemo() {
           <CardContent className="py-4 space-y-3">
             <div className="space-y-1.5">
               <Label>Stay dates</Label>
-              <DateRangePicker value={range} onChange={setRange} fromDate={new Date()} placeholder="Select dates" />
+              <DateRangePicker value={range} onChange={setRange} fromDate={new Date()} />
             </div>
             <Button fullWidth disabled={!range.from || !range.to}>Book Now</Button>
           </CardContent>

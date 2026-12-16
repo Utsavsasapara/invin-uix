@@ -37,7 +37,12 @@ export default function TopbarDemo() {
 
       <PropsTable
         props={[
-          { name: 'left', type: 'ReactNode', default: '—', description: 'Content aligned to the left (title, breadcrumb)' },
+          { name: 'left', type: 'ReactNode', default: '—', description: 'Content aligned to the left (logo, menu trigger)' },
+          { name: 'title', type: 'ReactNode', default: '—', description: 'Optional page title rendered in the left header stack' },
+          { name: 'subtitle', type: 'ReactNode', default: '—', description: 'Optional subtitle below the title (description alias supported)' },
+          { name: 'breadcrumbs', type: 'TopbarBreadcrumbItem[]', default: '—', description: 'Breadcrumb items rendered above the title' },
+          { name: 'badge', type: 'ReactNode', default: '—', description: 'Status or environment badge next to the title' },
+          { name: 'headingLevel', type: '1 | 2 | 3 | 4 | 5 | 6', default: '1', description: 'Semantic heading tag level for title' },
           { name: 'center', type: 'ReactNode', default: '—', description: 'Content centered absolutely (search bar)' },
           { name: 'right', type: 'ReactNode', default: '—', description: 'Content aligned to the right (actions, avatar)' },
           { name: 'children', type: 'ReactNode', default: '—', description: 'Falls into right slot if no right prop provided' },
@@ -153,6 +158,40 @@ export default function TopbarDemo() {
             }
             right={
               <Button variant="ghost" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
+            }
+          />
+        </div>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Page Header Mode (Title, Subtitle, Breadcrumbs & Badge)"
+        description="Built-in page header props inside Topbar so views do not need a separate PageHeader component."
+        code={`<Topbar
+  breadcrumbs={[
+    { title: 'Security', href: '#security' },
+    { title: 'API Credentials' },
+  ]}
+  title="API Credentials"
+  subtitle="Manage service tokens and rotation schedules."
+  badge={<Badge variant="success" size="sm">Production</Badge>}
+  right={<Button size="sm">Create Key</Button>}
+/>`}
+      >
+        <div className="w-full rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)]">
+          <Topbar
+            className="!sticky !relative"
+            breadcrumbs={[
+              { title: 'Security', href: '#security' },
+              { title: 'API Credentials' },
+            ]}
+            title="API Credentials"
+            subtitle="Manage service tokens and rotation schedules."
+            badge={<Badge variant="success" size="sm">Production</Badge>}
+            right={
+              <>
+                <Button variant="outline" size="sm">Audit Log</Button>
+                <Button size="sm">Create Key</Button>
+              </>
             }
           />
         </div>

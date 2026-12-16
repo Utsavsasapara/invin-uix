@@ -11,8 +11,10 @@ import {
   Sun, Moon, House, BookOpen, Palette, SquaresFour, TextAa, 
   TextT, PaintBrush, 
   Textbox, ListChecks, NavigationArrow, Bell, Stack, GridFour, Wrench,
-  CursorClick, Tag, UserCircle, Cards, Equals, Warning, CircleNotch, 
+  CursorClick, Tag, UserCircle, Cards, Equals, Warning, WarningCircle, CircleNotch,
   CaretCircleRight, Table, ChartBar, MagnifyingGlass, Copy, BracketsCurly, List,
+  Clock, Code, Terminal, Key, Keyboard, SlidersHorizontal, CalendarCheck, GitBranch, Timer,
+  PencilSimple, Globe, At, ArrowsLeftRight,
 } from 'invin-uix/ui/icons';
 import { Tooltip } from 'invin-uix/ui/tooltip';
 import { useTheme } from '../useTheme.jsx';
@@ -110,6 +112,7 @@ const DataTableExportDemo     = lazy(() => import('./demos/DataTableExportDemo.j
 const DataTableAdvancedDemo   = lazy(() => import('./demos/DataTableAdvancedDemo.jsx'));
 const FileUploadDemo = lazy(() => import('./demos/FileUploadDemo.jsx'));
 const ResizableDemo = lazy(() => import('./demos/ResizableDemo.jsx'));
+const DragDropDemo = lazy(() => import('./demos/DragDropDemo.jsx'));
 const ComboboxDemo = lazy(() => import('./demos/ComboboxDemo.jsx'));
 const CommandDemo = lazy(() => import('./demos/CommandDemo.jsx'));
 const CentralizedSearchDemo = lazy(() => import('./demos/CentralizedSearchDemo.jsx'));
@@ -145,6 +148,33 @@ const AnimatedThemeTogglerDemo = lazy(() => import('./demos/AnimatedThemeToggler
 const NotificationPanelDemo = lazy(() => import('./demos/NotificationPanelDemo.jsx'));
 const AdvancedFilterDemo = lazy(() => import('./demos/AdvancedFilterDemo.jsx'));
 const FilterEcosystemDemo = lazy(() => import('./demos/FilterEcosystemDemo.jsx'));
+const DateTimePickerDemo = lazy(() => import('./demos/DateTimePickerDemo.jsx'));
+const InputOtpDemo = lazy(() => import('./demos/InputOtpDemo.jsx'));
+const ConfirmDialogDemo = lazy(() => import('./demos/ConfirmDialogDemo.jsx'));
+const EmptyStateDemo = lazy(() => import('./demos/EmptyStateDemo.jsx'));
+const KeyValueDemo = lazy(() => import('./demos/KeyValueDemo.jsx'));
+const CodeBlockDemo = lazy(() => import('./demos/CodeBlockDemo.jsx'));
+const LogViewerDemo = lazy(() => import('./demos/LogViewerDemo.jsx'));
+const SecretInputDemo = lazy(() => import('./demos/SecretInputDemo.jsx'));
+const KbdDemo = lazy(() => import('./demos/KbdDemo.jsx'));
+const SegmentedControlDemo = lazy(() => import('./demos/SegmentedControlDemo.jsx'));
+const MultiSelectDemo = lazy(() => import('./demos/MultiSelectDemo.jsx'));
+const SchedulePickerDemo = lazy(() => import('./demos/SchedulePickerDemo.jsx'));
+const WizardDemo = lazy(() => import('./demos/WizardDemo.jsx'));
+const ChecklistDemo = lazy(() => import('./demos/ChecklistDemo.jsx'));
+const CountdownDemo = lazy(() => import('./demos/CountdownDemo.jsx'));
+const UptimeBarDemo = lazy(() => import('./demos/UptimeBarDemo.jsx'));
+const TimestampDemo = lazy(() => import('./demos/TimestampDemo.jsx'));
+const DurationInputDemo = lazy(() => import('./demos/DurationInputDemo.jsx'));
+const ExpandableTextDemo = lazy(() => import('./demos/ExpandableTextDemo.jsx'));
+const SaveBarDemo = lazy(() => import('./demos/SaveBarDemo.jsx'));
+const InlineEditDemo = lazy(() => import('./demos/InlineEditDemo.jsx'));
+const IpInputDemo = lazy(() => import('./demos/IpInputDemo.jsx'));
+
+// Tier 11: Latest additions (v1.5.0 — SplitButton, MentionInput, TransferList)
+const SplitButtonDemo = lazy(() => import('./demos/SplitButtonDemo.jsx'));
+const MentionInputDemo = lazy(() => import('./demos/MentionInputDemo.jsx'));
+const TransferListDemo = lazy(() => import('./demos/TransferListDemo.jsx'));
 
 // ─── Component Registry ─────────────────────────────────────────────────────
 
@@ -172,12 +202,17 @@ const categories = [
     icon: icon(Cards),
     children: [
       { key: 'button', label: 'Button', component: ButtonDemo, icon: icon(CursorClick) },
+      { key: 'split-button', label: 'Split Button', component: SplitButtonDemo, badge: 'New', icon: icon(CursorClick) },
       { key: 'copy-button', label: 'Copy Button', component: CopyButtonDemo, badge: 'New', icon: icon(Copy) },
       { key: 'badge', label: 'Badge', component: BadgeDemo, icon: icon(Tag) },
       { key: 'avatar', label: 'Avatar', component: AvatarDemo, icon: icon(UserCircle) },
       { key: 'card', label: 'Card', component: CardDemo, icon: icon(Cards) },
       { key: 'kpi-card', label: 'KPI Card', component: KpiCardDemo, icon: icon(Cards) },
       { key: 'label', label: 'Label', component: LabelDemo, icon: icon(TextAa) },
+      { key: 'kbd', label: 'Kbd', component: KbdDemo, badge: 'New', icon: icon(Keyboard) },
+      { key: 'timestamp', label: 'Timestamp', component: TimestampDemo, badge: 'New', icon: icon(Clock) },
+      { key: 'expandable-text', label: 'Expandable Text', component: ExpandableTextDemo, badge: 'New', icon: icon(TextT) },
+      { key: 'uptime-bar', label: 'Uptime Bar', component: UptimeBarDemo, badge: 'New', icon: icon(ChartBar) },
       { key: 'separator', label: 'Separator', component: SeparatorDemo, icon: icon(Equals) },
       { key: 'alert', label: 'Alert', component: AlertDemo, icon: icon(Warning) },
       { key: 'skeleton', label: 'Skeleton', component: SkeletonDemo, icon: icon(GridFour) },
@@ -193,16 +228,26 @@ const categories = [
       { key: 'form', label: 'Form', component: FormDemo, icon: icon(ListChecks) },
       { key: 'input', label: 'Input', component: InputDemo, icon: icon(Textbox) },
       { key: 'number-input', label: 'Number Input', component: NumberInputDemo, icon: icon(Textbox) },
+      { key: 'duration-input', label: 'Duration Input', component: DurationInputDemo, badge: 'New', icon: icon(Timer) },
+      { key: 'ip-input', label: 'IP Input', component: IpInputDemo, badge: 'New', icon: icon(Globe) },
+      { key: 'inline-edit', label: 'Inline Edit', component: InlineEditDemo, badge: 'New', icon: icon(PencilSimple) },
       { key: 'search-input', label: 'Search Input', component: SearchInputDemo, badge: 'New', icon: icon(Textbox) },
+      { key: 'secret-input', label: 'Secret Input', component: SecretInputDemo, badge: 'New', icon: icon(Key) },
+      { key: 'input-otp', label: 'Input OTP', component: InputOtpDemo, badge: 'New', icon: icon(Textbox) },
       { key: 'textarea', label: 'Textarea', component: TextareaDemo, icon: icon(Textbox) },
+      { key: 'mention-input', label: 'Mention Input', component: MentionInputDemo, badge: 'New', icon: icon(At) },
       { key: 'select', label: 'Select', component: SelectDemo, icon: icon(ListChecks) },
       { key: 'combobox', label: 'Combobox', component: ComboboxDemo, icon: icon(ListChecks) },
+      { key: 'multi-select', label: 'Multi Select', component: MultiSelectDemo, badge: 'New', icon: icon(ListChecks) },
+      { key: 'transfer-list', label: 'Transfer List', component: TransferListDemo, badge: 'New', icon: icon(ArrowsLeftRight) },
       { key: 'checkbox', label: 'Checkbox', component: CheckboxDemo, icon: icon(ListChecks) },
       { key: 'radio-group', label: 'Radio Group', component: RadioGroupDemo, icon: icon(ListChecks) },
       { key: 'switch', label: 'Switch', component: SwitchDemo, icon: icon(ListChecks) },
       { key: 'slider', label: 'Slider', component: SliderDemo, icon: icon(ListChecks) },
       { key: 'toggle', label: 'Toggle', component: ToggleDemo, icon: icon(ListChecks) },
+      { key: 'segmented-control', label: 'Segmented Control', component: SegmentedControlDemo, badge: 'New', icon: icon(SlidersHorizontal) },
       { key: 'tag-input', label: 'Tag Input', component: TagInputDemo, badge: 'New', icon: icon(Tag) },
+      { key: 'save-bar', label: 'Save Bar', component: SaveBarDemo, badge: 'New', icon: icon(WarningCircle) },
     ],
   },
   {
@@ -230,6 +275,7 @@ const categories = [
       { key: 'tooltip', label: 'Tooltip', component: TooltipDemo, icon: icon(Bell) },
       { key: 'error-boundary', label: 'Error Boundary', component: ErrorBoundaryDemo, icon: icon(Warning) },
       { key: 'status-page', label: 'Status Page', component: StatusPageDemo, badge: 'New', icon: icon(Warning) },
+      { key: 'empty-state', label: 'Empty State', component: EmptyStateDemo, badge: 'New', icon: icon(GridFour) },
     ],
   },
   {
@@ -240,6 +286,7 @@ const categories = [
     children: [
       { key: 'dialog', label: 'Dialog', component: DialogDemo, icon: icon(Stack) },
       { key: 'alert-dialog', label: 'Alert Dialog', component: AlertDialogDemo, icon: icon(Warning) },
+      { key: 'confirm-dialog', label: 'Confirm Dialog', component: ConfirmDialogDemo, badge: 'New', icon: icon(Warning) },
       { key: 'drawer', label: 'Drawer', component: DrawerDemo, icon: icon(Stack) },
       { key: 'popover', label: 'Popover', component: PopoverDemo, icon: icon(Stack) },
       { key: 'dropdown', label: 'Dropdown Menu', component: DropdownDemo, icon: icon(Stack) },
@@ -268,6 +315,9 @@ const categories = [
       ]},
       { key: 'notification-panel', label: 'Notification Panel', component: NotificationPanelDemo, badge: 'New', icon: icon(Bell) },
       { key: 'json-viewer', label: 'JSON Viewer', component: JSONViewerDemo, badge: 'New', icon: icon(BracketsCurly) },
+      { key: 'key-value', label: 'Key Value', component: KeyValueDemo, badge: 'New', icon: icon(List) },
+      { key: 'code-block', label: 'Code Block & Diff', component: CodeBlockDemo, badge: 'New', icon: icon(Code) },
+      { key: 'log-viewer', label: 'Log Viewer', component: LogViewerDemo, badge: 'New', icon: icon(Terminal) },
       { key: 'advanced-filter', label: 'Advanced Filter', component: AdvancedFilterDemo, badge: 'New', icon: icon(MagnifyingGlass) },
       { key: 'filter-ecosystem', label: 'Filter Ecosystem', component: FilterEcosystemDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'accordion', label: 'Accordion', component: AccordionDemo, icon: icon(GridFour) },
@@ -275,7 +325,12 @@ const categories = [
       { key: 'tree-view', label: 'Tree View', component: TreeViewDemo, icon: icon(GridFour) },
       { key: 'calendar', label: 'Calendar', component: CalendarDemo, icon: icon(GridFour) },
       { key: 'date-picker', label: 'Date Picker', component: DatePickerDemo, icon: icon(GridFour) },
+      { key: 'date-time-picker', label: 'Date Time Picker', component: DateTimePickerDemo, badge: 'New', icon: icon(Clock) },
+      { key: 'schedule-picker', label: 'Schedule Picker', component: SchedulePickerDemo, badge: 'New', icon: icon(CalendarCheck) },
       { key: 'stepper', label: 'Stepper', component: StepperDemo, icon: icon(GridFour) },
+      { key: 'wizard', label: 'Wizard', component: WizardDemo, badge: 'New', icon: icon(GitBranch) },
+      { key: 'checklist', label: 'Checklist', component: ChecklistDemo, badge: 'New', icon: icon(ListChecks) },
+      { key: 'countdown', label: 'Countdown', component: CountdownDemo, badge: 'New', icon: icon(Timer) },
       { key: 'timeline', label: 'Timeline', component: TimelineDemo, icon: icon(GridFour) },
       { key: 'file-upload', label: 'File Upload', component: FileUploadDemo, icon: icon(GridFour) },
       { key: 'chart', label: 'Charts', icon: icon(ChartBar), children: [
@@ -300,6 +355,7 @@ const categories = [
       { key: 'sidebar-demo', label: 'Sidebar', component: SidebarDemo, icon: icon(Wrench) },
       { key: 'scroll-area', label: 'Scroll Area', component: ScrollAreaDemo, icon: icon(Wrench) },
       { key: 'resizable', label: 'Resizable Panels', component: ResizableDemo, icon: icon(Wrench) },
+      { key: 'drag-drop', label: 'Drag & Drop', component: DragDropDemo, badge: 'New', icon: icon(Wrench) },
       { key: 'aspect-ratio', label: 'Aspect Ratio', component: AspectRatioDemo, icon: icon(Wrench) },
       { key: 'tour', label: 'Tour', component: TourDemo, icon: icon(Wrench) },
       { key: 'flow-builder', label: 'Flow Builder', component: FlowBuilderDemo, icon: icon(Wrench) },

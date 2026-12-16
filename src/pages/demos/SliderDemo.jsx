@@ -65,6 +65,8 @@ export default function SliderDemo() {
           { name: 'stepLabels', type: 'string[]', default: '—', description: 'Labels below each step marker' },
           { name: 'marks', type: 'number[] | SliderMark[]', default: '—', description: 'Custom marks at specific values' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction (muted colors)' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Layout axis — track, range, and marks all flip to match' },
+          { name: 'thumbLabels', type: 'string[]', default: '—', description: "Per-thumb aria-label for range sliders (e.g. ['Min price', 'Max price']) so each thumb announces distinctly" },
         ]}
       />
 
@@ -108,7 +110,14 @@ export default function SliderDemo() {
         description="Pass two values for a range slider. Both thumbs are draggable independently."
         code={`const [range, setRange] = useState([25, 75]);
 
-<Slider value={range} onValueChange={setRange} min={0} max={100} step={5} />
+<Slider
+  value={range}
+  onValueChange={setRange}
+  min={0}
+  max={100}
+  step={5}
+  thumbLabels={['Minimum price', 'Maximum price']}
+/>
 <span>${'{'}range[0]{'}'} – ${'{'}range[1]{'}'}</span>`}
       >
         <div className="space-y-3 w-full max-w-sm">
@@ -116,7 +125,17 @@ export default function SliderDemo() {
             <Label>Price range</Label>
             <span className="text-[var(--foreground)] font-semibold">${range[0]} – ${range[1]}</span>
           </div>
-          <Slider value={range} onValueChange={setRange} min={0} max={100} step={5} />
+          <Slider
+            value={range}
+            onValueChange={setRange}
+            min={0}
+            max={100}
+            step={5}
+            thumbLabels={['Minimum price', 'Maximum price']}
+          />
+          <p className="text-[var(--muted-foreground)]">
+            Each thumb gets its own <code>thumbLabels</code> entry, so a screen reader announces "Minimum price" and "Maximum price" instead of two indistinguishable sliders.
+          </p>
         </div>
       </PlaygroundSection>
 
@@ -246,6 +265,46 @@ export default function SliderDemo() {
               ]}
             />
           </div>
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Vertical Orientation ───────────────────────────────── */}
+      <PlaygroundSection
+        title="Vertical orientation"
+        description="orientation='vertical' flips the track, range, and marks to a column layout — for mixer-style controls or tight horizontal spaces."
+        code={`<Slider
+  orientation="vertical"
+  defaultValue={[40]}
+  min={0}
+  max={100}
+  marks={[
+    { value: 0, label: 'Min' },
+    { value: 50, label: 'Mid' },
+    { value: 100, label: 'Max' },
+  ]}
+/>`}
+      >
+        <div className="flex items-end gap-10 h-48">
+          <Slider orientation="vertical" defaultValue={[40]} min={0} max={100} />
+          <Slider
+            orientation="vertical"
+            defaultValue={[2]}
+            min={0}
+            max={4}
+            step={1}
+            showSteps
+          />
+          <Slider
+            orientation="vertical"
+            defaultValue={[40]}
+            min={0}
+            max={100}
+            marks={[
+              { value: 0, label: 'Min' },
+              { value: 50, label: 'Mid' },
+              { value: 100, label: 'Max' },
+            ]}
+          />
         </div>
       </PlaygroundSection>
 

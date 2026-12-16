@@ -70,6 +70,8 @@ export default function PaginationDemo() {
           { name: 'variant', type: "'default' | 'outline' | 'simple'", default: "'default'", description: 'Visual style' },
           { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Button size' },
           { name: 'showLabels', type: 'boolean', default: 'true', description: 'Show Prev/Next text labels' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables every control (e.g. while loading)' },
+          { name: 'ariaLabel', type: 'string', default: "'pagination'", description: 'Accessible name for the nav — set a distinct one when two paginators appear on one page' },
         ]}
       />
 
@@ -113,7 +115,7 @@ export default function PaginationDemo() {
       {/* ─── Sizes ──────────────────────────────────────────────── */}
       <PlaygroundSection
         title="Sizes"
-        description="md (default, 34px buttons) and sm (28px buttons)."
+        description="md (default, 36px buttons) and sm (28px buttons) — matches Button's own icon sizes."
         code={`<Pagination total={80} defaultCurrent={3} size="md" />
 <Pagination total={80} defaultCurrent={3} size="sm" />`}
       >
@@ -145,6 +147,24 @@ export default function PaginationDemo() {
         code={`<Pagination total={30} pageSize={10} defaultCurrent={2} />`}
       >
         <Pagination total={30} pageSize={10} defaultCurrent={2} />
+      </PlaygroundSection>
+
+      {/* ─── Multi-digit pages ──────────────────────────────────── */}
+      <PlaygroundSection
+        title="Multi-digit page numbers"
+        description="Page-number buttons grow to fit 3-4 digit page numbers (min-width + padding) instead of clipping inside a fixed square."
+        code={`<Pagination total={10000} pageSize={10} defaultCurrent={999} />`}
+      >
+        <Pagination total={10000} pageSize={10} defaultCurrent={999} />
+      </PlaygroundSection>
+
+      {/* ─── Disabled ───────────────────────────────────────────── */}
+      <PlaygroundSection
+        title="Disabled"
+        description="Disables every control — use while the page is loading or a request is in flight."
+        code={`<Pagination total={100} defaultCurrent={3} disabled />`}
+      >
+        <Pagination total={100} defaultCurrent={3} disabled />
       </PlaygroundSection>
 
       <Separator variant="bold" />
