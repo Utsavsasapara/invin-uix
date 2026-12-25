@@ -59,7 +59,8 @@ export default function ScrollAreaDemo() {
       <PropsTable
         props={[
           { name: 'className', type: 'string', default: '—', description: 'Additional CSS classes' },
-          { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'ScrollBar orientation' },
+          { name: 'orientation', type: "'vertical' | 'horizontal' | 'both'", default: "'both'", description: 'Which scrollbar(s) to render' },
+          { name: 'maxHeight', type: 'number | string', default: '—', description: 'Caps the viewport height so overflow scrolling activates without a fixed-height wrapper class' },
         ]}
       />
 
@@ -108,6 +109,52 @@ export default function ScrollAreaDemo() {
             </ScrollArea>
           </CardContent>
         </Card>
+      </PlaygroundSection>
+
+      {/* ─── maxHeight prop vs className height ─────────────────── */}
+      <PlaygroundSection
+        title="maxHeight prop vs. a fixed-height class"
+        description="Pass maxHeight to cap the viewport without needing a wrapper className (left) — useful when the height is computed at runtime. className='h-[Npx]' (right, same pattern used above) works too when the height is a static design value. Both scroll identically; pick whichever fits how the height is determined."
+        code={`// maxHeight prop — no className height needed
+<ScrollArea className="w-full" maxHeight={180}>
+  <div className="p-4 space-y-2">{items}</div>
+</ScrollArea>
+
+// className height — equivalent result, static value
+<ScrollArea className="h-[180px] w-full">
+  <div className="p-4 space-y-2">{items}</div>
+</ScrollArea>`}
+      >
+        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+          <Card>
+            <CardContent className="p-0">
+              <p className="px-4 pt-3 text-[12px] text-[var(--muted-foreground-faint)]">maxHeight={'{180}'}</p>
+              <ScrollArea className="w-full" maxHeight={180}>
+                <div className="space-y-2 p-4">
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <div key={i} className="rounded-md border border-[var(--border)] px-3 py-2 text-[var(--foreground)]">
+                      Row {i + 1}
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-0">
+              <p className="px-4 pt-3 text-[12px] text-[var(--muted-foreground-faint)]">className="h-[180px]"</p>
+              <ScrollArea className="h-[180px] w-full">
+                <div className="space-y-2 p-4">
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <div key={i} className="rounded-md border border-[var(--border)] px-3 py-2 text-[var(--foreground)]">
+                      Row {i + 1}
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        </div>
       </PlaygroundSection>
 
       {/* ─── Horizontal scroll ────────────────────────────────── */}

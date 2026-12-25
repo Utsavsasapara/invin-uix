@@ -1,13 +1,16 @@
+import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
 import { KpiCard } from 'invin-uix/ui/kpi-card';
-import { Progress } from 'invin-uix/ui/progress';
+import { Progress, CircularProgress } from 'invin-uix/ui/progress';
 import { Separator } from 'invin-uix/ui/separator';
+import { Button } from 'invin-uix/ui/button';
 import {
   Users, CreditCard, Pulse, WarningCircle, TrendUp,
-  Shield, Lightning, Clock, Link, GitBranch, ChartLine,
+  Shield, Lightning, Clock, Link, GitBranch, ChartLine, ArrowRight,
 } from 'invin-uix/ui/icons';
 
 export default function KpiCardDemo() {
+  const [lastAction, setLastAction] = useState(null);
   return (
     <ComponentPage
       name="KPI Card"
@@ -37,18 +40,21 @@ export default function KpiCardDemo() {
           { name: 'accent', type: 'boolean', label: 'Accent Value', default: false },
           { name: 'selected', type: 'boolean', label: 'Selected', default: false },
           { name: 'loading', type: 'boolean', label: 'Loading', default: false },
+          { name: 'disabled', type: 'boolean', label: 'Disabled', default: false },
         ]}
       >
         {(props) => (
-          <KpiCard 
+          <KpiCard
             label={props.label}
             value={props.value}
             description={props.description}
             accent={props.accent}
             selected={props.selected}
             loading={props.loading}
+            disabled={props.disabled}
             variant={props.variant}
-            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />} 
+            onClick={props.disabled ? undefined : () => setLastAction('Playground card clicked')}
+            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />}
           />
         )}
       </InteractiveDemo>
@@ -62,11 +68,18 @@ export default function KpiCardDemo() {
           { name: 'value', type: 'string', default: '—', description: 'Big number display value', required: true },
           { name: 'description', type: 'string', default: '—', description: 'Subtitle text below value' },
           { name: 'trend', type: "{ value: string; direction: 'up' | 'down' | 'neutral' }", default: '—', description: 'Trend indicator with value and direction' },
-          { name: 'icon', type: 'ReactNode', default: '—', description: 'Icon in top-right corner' },
+          { name: 'icon', type: 'ReactNode', default: '—', description: 'Icon shown beside the label (top-right, or leading when iconPosition="leading")' },
+          { name: 'iconVariant', type: "'muted' | 'tile'", default: "'muted'", description: 'Plain muted glyph, or a bordered tinted tile' },
+          { name: 'iconTone', type: "'default' | 'accent' | 'success' | 'warning' | 'destructive' | 'info'", default: "'default'", description: 'Color tone applied when iconVariant="tile"' },
+          { name: 'iconPosition', type: "'top-right' | 'leading'", default: "'top-right'", description: 'Icon placement relative to the label/value stack' },
+          { name: 'media', type: 'ReactNode', default: '—', description: 'Media slot above the label/value stack (e.g. a CircularProgress ring)' },
+          { name: 'tooltip', type: 'ReactNode', default: '—', description: 'Info icon + tooltip rendered beside the label' },
+          { name: 'footer', type: 'ReactNode', default: '—', description: 'Footer slot rendered below a divider (e.g. a "View details" action)' },
           { name: 'variant', type: "'default' | 'bordered' | 'filled'", default: "'default'", description: 'Visual style variant' },
           { name: 'accent', type: 'boolean', default: 'false', description: 'Display value in accent color' },
           { name: 'selected', type: 'boolean', default: 'false', description: 'Active/selected state (accent border + glow)' },
           { name: 'loading', type: 'boolean', default: 'false', description: 'Show skeleton loading state' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable click/keyboard activation and dim the card' },
           { name: 'onClick', type: 'function', default: '—', description: 'Click handler (adds pointer cursor)' },
         ]}
       />
@@ -479,6 +492,150 @@ export default function KpiCardDemo() {
           >
             <Progress value={94} size="sm" variant="gradient" className="mt-2" />
           </KpiCard>
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Icon Tile & Media Slots ──────────────────────────── */}
+      <PlaygroundSection
+        title="Icon Tiles & Media Slots"
+        description="Use iconVariant='tile' with iconPosition='leading' for inventory category strips, or pass a CircularProgress ring via the media slot for identity/compliance summaries."
+        code={`<KpiCard
+  label="EC2 Instances"
+  value="6"
+  icon={<Shield weight="bold" size={16} />}
+  iconVariant="tile"
+  iconTone="accent"
+  iconPosition="leading"
+  tooltip="Active EC2 instances across connected AWS regions."
+/>
+<KpiCard
+  label="Enabled"
+  value="1,133"
+  description="Active identities"
+  media={<CircularProgress value={91} size="lg" variant="success" showValue />}
+/>`}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+          <KpiCard
+            label="EC2"
+            value="6"
+            icon={<Shield weight="bold" style={{ width: 16, height: 16 }} />}
+            iconVariant="tile"
+            iconTone="accent"
+            iconPosition="leading"
+            tooltip="Active EC2 instances across connected AWS regions."
+          />
+          <KpiCard
+            label="Managed"
+            value="335"
+            icon={<Pulse weight="bold" style={{ width: 16, height: 16 }} />}
+            iconVariant="tile"
+            iconTone="success"
+            iconPosition="leading"
+          />
+          <KpiCard
+            label="Enabled"
+            value="1,133"
+            description="Active identities"
+            media={<CircularProgress value={91} size="lg" variant="success" showValue />}
+          />
+          <KpiCard
+            label="Compliant"
+            value="2"
+            description="Intune enrolled"
+            media={<CircularProgress value={67} size="lg" variant="warning" showValue />}
+          />
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Footer Action Slot ───────────────────────────────── */}
+      <PlaygroundSection
+        title="Footer Action Slot"
+        description="Pass any interactive control via the footer prop — a compact inline link-style button for a quick drill-down, or a full-width button for a primary card action."
+        code={`function WorkflowsCard() {
+  const [status, setStatus] = useState('');
+
+  return (
+    <KpiCard
+      label="Active Runs"
+      value="10"
+      icon={<Pulse weight="bold" size={20} />}
+      iconVariant="tile"
+      iconTone="accent"
+      iconPosition="leading"
+      footer={
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-auto gap-1 p-0 text-[var(--accent-text)]"
+          onClick={() => setStatus('Opened Active Runs details')}
+        >
+          View details
+          <ArrowRight weight="bold" size={12} />
+        </Button>
+      }
+    />
+  );
+}
+
+// Full-width button-style footer
+<KpiCard
+  label="Total Users"
+  value="2,000"
+  icon={<Users weight="bold" size={20} />}
+  iconVariant="tile"
+  iconTone="info"
+  iconPosition="leading"
+  footer={
+    <Button variant="ghost" size="sm" className="w-full justify-center" onClick={() => setStatus('Navigating to directory…')}>
+      Manage directory
+    </Button>
+  }
+/>`}
+      >
+        <div className="w-full space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+            <KpiCard
+              label="Active Runs"
+              value="10"
+              icon={<Pulse weight="bold" style={{ width: 20, height: 20 }} />}
+              iconVariant="tile"
+              iconTone="accent"
+              iconPosition="leading"
+              footer={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto gap-1 p-0 text-[var(--accent-text)]"
+                  onClick={() => setLastAction('Opened Active Runs details')}
+                >
+                  View details
+                  <ArrowRight weight="bold" style={{ width: 12, height: 12 }} />
+                </Button>
+              }
+            />
+            <KpiCard
+              label="Total Users"
+              value="2,000"
+              icon={<Users weight="bold" style={{ width: 20, height: 20 }} />}
+              iconVariant="tile"
+              iconTone="info"
+              iconPosition="leading"
+              footer={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-center"
+                  onClick={() => setLastAction('Navigating to Total Users directory…')}
+                >
+                  Manage directory
+                </Button>
+              }
+            />
+          </div>
+          <p className="text-[length:var(--text-label)] text-[var(--muted-foreground)]">
+            {lastAction ? `Last action: ${lastAction}` : 'Click a footer action to see it respond here.'}
+          </p>
         </div>
       </PlaygroundSection>
 

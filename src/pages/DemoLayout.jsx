@@ -14,7 +14,7 @@ import {
   CursorClick, Tag, UserCircle, Cards, Equals, Warning, WarningCircle, CircleNotch,
   CaretCircleRight, Table, ChartBar, MagnifyingGlass, Copy, BracketsCurly, List,
   Clock, Code, Terminal, Key, Keyboard, SlidersHorizontal, CalendarCheck, GitBranch, Timer,
-  PencilSimple, Globe, At, ArrowsLeftRight,
+  PencilSimple, Globe, At, ArrowsLeftRight, ChatCircle, Sparkle, Rows,
 } from 'invin-uix/ui/icons';
 import { Tooltip } from 'invin-uix/ui/tooltip';
 import { useTheme } from '../useTheme.jsx';
@@ -176,6 +176,29 @@ const SplitButtonDemo = lazy(() => import('./demos/SplitButtonDemo.jsx'));
 const MentionInputDemo = lazy(() => import('./demos/MentionInputDemo.jsx'));
 const TransferListDemo = lazy(() => import('./demos/TransferListDemo.jsx'));
 
+// Tier 12: GSOS audit additions (non-chart)
+const FlipCardDemo = lazy(() => import('./demos/FlipCardDemo.jsx'));
+const CommentThreadDemo = lazy(() => import('./demos/CommentThreadDemo.jsx'));
+const StatListDemo = lazy(() => import('./demos/StatListDemo.jsx'));
+const FloatingActionButtonDemo = lazy(() => import('./demos/FloatingActionButtonDemo.jsx'));
+
+// Tier 13: Assentra audit additions (non-chart)
+const HealthStripDemo = lazy(() => import('./demos/HealthStripDemo.jsx'));
+const ProgressBarListDemo = lazy(() => import('./demos/ProgressBarListDemo.jsx'));
+const StatusFilterBarDemo = lazy(() => import('./demos/StatusFilterBarDemo.jsx'));
+const VisibilityPanelDemo = lazy(() => import('./demos/VisibilityPanelDemo.jsx'));
+const QueryBarDemo = lazy(() => import('./demos/QueryBarDemo.jsx'));
+const BreakdownPanelDemo = lazy(() => import('./demos/BreakdownPanelDemo.jsx'));
+const RepeatableFieldDemo = lazy(() => import('./demos/RepeatableFieldDemo.jsx'));
+
+// Tier 14: Reusable library additions (generic non-chart)
+const PermissionMatrixDemo = lazy(() => import('./demos/PermissionMatrixDemo.jsx'));
+const ChatPanelDemo = lazy(() => import('./demos/ChatPanelDemo.jsx'));
+const SettingsListDemo = lazy(() => import('./demos/SettingsListDemo.jsx'));
+const PreviewCardDemo = lazy(() => import('./demos/PreviewCardDemo.jsx'));
+const ScoreBreakdownDemo = lazy(() => import('./demos/ScoreBreakdownDemo.jsx'));
+const VariablePaletteDemo = lazy(() => import('./demos/VariablePaletteDemo.jsx'));
+
 // ─── Component Registry ─────────────────────────────────────────────────────
 
 // Helper to create icon element
@@ -203,11 +226,19 @@ const categories = [
     children: [
       { key: 'button', label: 'Button', component: ButtonDemo, icon: icon(CursorClick) },
       { key: 'split-button', label: 'Split Button', component: SplitButtonDemo, badge: 'New', icon: icon(CursorClick) },
+      { key: 'floating-action-button', label: 'Floating Action Button', component: FloatingActionButtonDemo, badge: 'New', icon: icon(Sparkle) },
       { key: 'copy-button', label: 'Copy Button', component: CopyButtonDemo, badge: 'New', icon: icon(Copy) },
       { key: 'badge', label: 'Badge', component: BadgeDemo, icon: icon(Tag) },
       { key: 'avatar', label: 'Avatar', component: AvatarDemo, icon: icon(UserCircle) },
       { key: 'card', label: 'Card', component: CardDemo, icon: icon(Cards) },
+      { key: 'flip-card', label: 'Flip Card', component: FlipCardDemo, badge: 'New', icon: icon(Cards) },
       { key: 'kpi-card', label: 'KPI Card', component: KpiCardDemo, icon: icon(Cards) },
+      { key: 'stat-list', label: 'Stat List', component: StatListDemo, badge: 'New', icon: icon(Rows) },
+      { key: 'health-strip', label: 'Health Strip', component: HealthStripDemo, badge: 'New', icon: icon(GridFour) },
+      { key: 'progress-bar-list', label: 'Progress Bar List', component: ProgressBarListDemo, badge: 'New', icon: icon(ChartBar) },
+      { key: 'breakdown-panel', label: 'Breakdown Panel', component: BreakdownPanelDemo, badge: 'New', icon: icon(SquaresFour) },
+      { key: 'preview-card', label: 'Preview Card', component: PreviewCardDemo, badge: 'New', icon: icon(Cards) },
+      { key: 'score-breakdown', label: 'Score Breakdown', component: ScoreBreakdownDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'label', label: 'Label', component: LabelDemo, icon: icon(TextAa) },
       { key: 'kbd', label: 'Kbd', component: KbdDemo, badge: 'New', icon: icon(Keyboard) },
       { key: 'timestamp', label: 'Timestamp', component: TimestampDemo, badge: 'New', icon: icon(Clock) },
@@ -240,6 +271,8 @@ const categories = [
       { key: 'combobox', label: 'Combobox', component: ComboboxDemo, icon: icon(ListChecks) },
       { key: 'multi-select', label: 'Multi Select', component: MultiSelectDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'transfer-list', label: 'Transfer List', component: TransferListDemo, badge: 'New', icon: icon(ArrowsLeftRight) },
+      { key: 'permission-matrix', label: 'Permission Matrix', component: PermissionMatrixDemo, badge: 'New', icon: icon(GridFour) },
+      { key: 'variable-palette', label: 'Variable Palette', component: VariablePaletteDemo, badge: 'New', icon: icon(BracketsCurly) },
       { key: 'checkbox', label: 'Checkbox', component: CheckboxDemo, icon: icon(ListChecks) },
       { key: 'radio-group', label: 'Radio Group', component: RadioGroupDemo, icon: icon(ListChecks) },
       { key: 'switch', label: 'Switch', component: SwitchDemo, icon: icon(ListChecks) },
@@ -247,6 +280,7 @@ const categories = [
       { key: 'toggle', label: 'Toggle', component: ToggleDemo, icon: icon(ListChecks) },
       { key: 'segmented-control', label: 'Segmented Control', component: SegmentedControlDemo, badge: 'New', icon: icon(SlidersHorizontal) },
       { key: 'tag-input', label: 'Tag Input', component: TagInputDemo, badge: 'New', icon: icon(Tag) },
+      { key: 'repeatable-field', label: 'Repeatable Field', component: RepeatableFieldDemo, badge: 'New', icon: icon(List) },
       { key: 'save-bar', label: 'Save Bar', component: SaveBarDemo, badge: 'New', icon: icon(WarningCircle) },
     ],
   },
@@ -320,6 +354,8 @@ const categories = [
       { key: 'log-viewer', label: 'Log Viewer', component: LogViewerDemo, badge: 'New', icon: icon(Terminal) },
       { key: 'advanced-filter', label: 'Advanced Filter', component: AdvancedFilterDemo, badge: 'New', icon: icon(MagnifyingGlass) },
       { key: 'filter-ecosystem', label: 'Filter Ecosystem', component: FilterEcosystemDemo, badge: 'New', icon: icon(ListChecks) },
+      { key: 'status-filter-bar', label: 'Status Filter Bar', component: StatusFilterBarDemo, badge: 'New', icon: icon(Tag) },
+      { key: 'query-bar', label: 'Query Bar', component: QueryBarDemo, badge: 'New', icon: icon(Terminal) },
       { key: 'accordion', label: 'Accordion', component: AccordionDemo, icon: icon(GridFour) },
       { key: 'collapsible', label: 'Collapsible', component: CollapsibleDemo, icon: icon(GridFour) },
       { key: 'tree-view', label: 'Tree View', component: TreeViewDemo, icon: icon(GridFour) },
@@ -332,6 +368,8 @@ const categories = [
       { key: 'checklist', label: 'Checklist', component: ChecklistDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'countdown', label: 'Countdown', component: CountdownDemo, badge: 'New', icon: icon(Timer) },
       { key: 'timeline', label: 'Timeline', component: TimelineDemo, icon: icon(GridFour) },
+      { key: 'comment-thread', label: 'Comment Thread', component: CommentThreadDemo, badge: 'New', icon: icon(ChatCircle) },
+      { key: 'chat-panel', label: 'Chat Panel', component: ChatPanelDemo, badge: 'New', icon: icon(ChatCircle) },
       { key: 'file-upload', label: 'File Upload', component: FileUploadDemo, icon: icon(GridFour) },
       { key: 'chart', label: 'Charts', icon: icon(ChartBar), children: [
         { key: 'chart-overview', label: 'Overview', component: ChartDemo, icon: icon(ChartBar) },
@@ -358,6 +396,8 @@ const categories = [
       { key: 'drag-drop', label: 'Drag & Drop', component: DragDropDemo, badge: 'New', icon: icon(Wrench) },
       { key: 'aspect-ratio', label: 'Aspect Ratio', component: AspectRatioDemo, icon: icon(Wrench) },
       { key: 'tour', label: 'Tour', component: TourDemo, icon: icon(Wrench) },
+      { key: 'visibility-panel', label: 'Visibility Panel', component: VisibilityPanelDemo, badge: 'New', icon: icon(SlidersHorizontal) },
+      { key: 'settings-list', label: 'Settings List', component: SettingsListDemo, badge: 'New', icon: icon(SlidersHorizontal) },
       { key: 'flow-builder', label: 'Flow Builder', component: FlowBuilderDemo, icon: icon(Wrench) },
     ],
   },

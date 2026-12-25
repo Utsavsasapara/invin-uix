@@ -307,53 +307,59 @@ export function PropsTable({ props: propsList, title = "Props" }) {
       </div>
       
       <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-caption">
-            <thead>
-              <tr className="bg-[var(--secondary)]/50">
-                <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
-                  Prop
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
-                  Type
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
-                  Default
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
-                  Description
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {propsList.map((p, i) => (
-                <tr 
-                  key={i} 
-                  className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--secondary)]/30 transition-colors"
-                >
-                  <td className="py-3 px-4">
-                    <code className="text-[var(--accent)] font-mono text-[12px] bg-[var(--accent-soft)] px-1.5 py-0.5 rounded">
-                      {p.name}
-                    </code>
-                    {p.required && (
-                      <Badge variant="destructive" size="sm" className="ml-2 text-[12px]">Required</Badge>
-                    )}
-                  </td>
-                  <td className="py-3 px-4">
-                    <code className="font-mono text-[12px] text-[var(--muted-foreground)] bg-[var(--secondary)] px-1.5 py-0.5 rounded">
-                      {p.type}
-                    </code>
-                  </td>
-                  <td className="py-3 px-4 font-mono text-[12px] text-[var(--muted-foreground)]">
-                    {p.default || <span className="text-[var(--muted-foreground-faint)]">—</span>}
-                  </td>
-                  <td className="py-3 px-4 text-[var(--muted-foreground)] max-w-md">
-                    {p.description}
-                  </td>
+        <div className="relative">
+          <div className="overflow-x-auto">
+            <table className="w-full text-caption">
+              <thead>
+                <tr className="bg-[var(--secondary)]/50">
+                  <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
+                    Prop
+                  </th>
+                  <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
+                    Type
+                  </th>
+                  <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
+                    Default
+                  </th>
+                  <th className="text-left py-3 px-4 font-semibold text-[var(--foreground)] border-b border-[var(--border)]">
+                    Description
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {propsList.map((p, i) => (
+                  <tr
+                    key={i}
+                    className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--secondary)]/30 transition-colors"
+                  >
+                    <td className="py-3 px-4">
+                      <code className="text-[var(--accent)] font-mono text-[12px] bg-[var(--accent-soft)] px-1.5 py-0.5 rounded">
+                        {p.name}
+                      </code>
+                      {p.required && (
+                        <Badge variant="destructive" size="sm" className="ml-2 text-[12px]">Required</Badge>
+                      )}
+                    </td>
+                    <td className="py-3 px-4">
+                      <code className="font-mono text-[12px] text-[var(--muted-foreground)] bg-[var(--secondary)] px-1.5 py-0.5 rounded">
+                        {p.type}
+                      </code>
+                    </td>
+                    <td className="py-3 px-4 font-mono text-[12px] text-[var(--muted-foreground)]">
+                      {p.default || <span className="text-[var(--muted-foreground-faint)]">—</span>}
+                    </td>
+                    <td className="py-3 px-4 text-[var(--muted-foreground)] max-w-md">
+                      {p.description}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:hidden bg-gradient-to-l from-[var(--card)] to-transparent"
+          />
         </div>
       </Card>
     </div>

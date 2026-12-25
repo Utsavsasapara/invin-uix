@@ -3,10 +3,15 @@ import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '.
 import { Pagination } from 'invin-uix/ui/pagination';
 import { Separator } from 'invin-uix/ui/separator';
 import { Card, CardContent } from 'invin-uix/ui/card';
+import { Button } from 'invin-uix/ui/button';
 
 export default function PaginationDemo() {
   const [page, setPage] = useState(1);
   const [page2, setPage2] = useState(5);
+  const [gridPage, setGridPage] = useState(1);
+  const [gridPageSize, setGridPageSize] = useState(4);
+  const [singlePageTotal, setSinglePageTotal] = useState(6);
+  const [resultsPage, setResultsPage] = useState(1);
 
   return (
     <ComponentPage
@@ -72,6 +77,18 @@ export default function PaginationDemo() {
           { name: 'showLabels', type: 'boolean', default: 'true', description: 'Show Prev/Next text labels' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables every control (e.g. while loading)' },
           { name: 'ariaLabel', type: 'string', default: "'pagination'", description: 'Accessible name for the nav — set a distinct one when two paginators appear on one page' },
+          { name: 'showRange', type: 'boolean', default: 'false', description: 'Show item range summary (e.g. "Showing 1–5 of 18") — ideal for card grids' },
+          { name: 'formatRange', type: '(start, end, total) => string', default: '"Showing X–Y of Z"', description: 'Custom formatter for the range summary' },
+          { name: 'showPageSize', type: 'boolean', default: 'false', description: 'Show a page-size selector dropdown' },
+          { name: 'pageSizeOptions', type: 'number[]', default: '[5, 10, 20, 50]', description: 'Selectable page-size options' },
+          { name: 'pageSizeLabel', type: 'string', default: "'Per page'", description: 'Label displayed beside the page-size dropdown' },
+          { name: 'onPageSizeChange', type: '(pageSize: number, nextPage: number) => void', default: '—', description: 'Called when page size changes with resulting page.' },
+          { name: 'resetPageOnSizeChange', type: 'boolean', default: 'true', description: 'Reset to page 1 when page size changes.' },
+          { name: 'emitPageChangeOnSizeChange', type: 'boolean', default: 'true', description: 'Set false for atomic URL/state updates to avoid stale overwrites.' },
+          { name: 'showFirstLast', type: 'boolean', default: 'false', description: 'Show First / Last page buttons.' },
+          { name: 'showQuickJumper', type: 'boolean', default: 'false', description: 'Show numeric jump-to-page input.' },
+          { name: 'hideOnSinglePage', type: 'boolean', default: 'false', description: 'Hide paginator when total fits on 1 page.' },
+          { name: 'hideWhenEmpty', type: 'boolean', default: 'false', description: 'Hide paginator when total is 0.' },
         ]}
       />
 
@@ -167,6 +184,76 @@ export default function PaginationDemo() {
         <Pagination total={100} defaultCurrent={3} disabled />
       </PlaygroundSection>
 
+      {/* ─── Hide on single page / empty ────────────────────────── */}
+      <PlaygroundSection
+        title="hideOnSinglePage & hideWhenEmpty"
+        description="Set hideOnSinglePage so the paginator disappears once a filtered result set fits on one page, and hideWhenEmpty so it disappears entirely when total is 0 — both avoid showing a useless lone 'Page 1 of 1' control. Toggle the item count below to see the paginator appear and vanish live."
+        code={`const [total, setTotal] = useState(6);
+
+<Pagination
+  total={total}
+  pageSize={10}
+  hideOnSinglePage
+  hideWhenEmpty
+/>`}
+      >
+        <div className="w-full space-y-3">
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSinglePageTotal((t) => Math.max(0, t - 6))}
+            >
+              − 6 items
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSinglePageTotal((t) => t + 6)}
+            >
+              + 6 items
+            </Button>
+            <span className="text-[var(--muted-foreground)] tabular-nums">total={singlePageTotal}</span>
+          </div>
+          <Pagination total={singlePageTotal} pageSize={10} hideOnSinglePage hideWhenEmpty />
+          {singlePageTotal === 0 && (
+            <p className="text-[var(--muted-foreground-faint)]">Paginator hidden — total is 0 (hideWhenEmpty).</p>
+          )}
+          {singlePageTotal > 0 && singlePageTotal <= 10 && (
+            <p className="text-[var(--muted-foreground-faint)]">Paginator hidden — fits on one page (hideOnSinglePage).</p>
+          )}
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Custom range formatter + distinct aria-label ──────── */}
+      <PlaygroundSection
+        title="Custom formatRange & distinct ariaLabel"
+        description="Override formatRange to localize or restyle the summary text, and set a distinct ariaLabel when more than one paginator appears on the same page (e.g. a results list above a related-items list)."
+        code={`<Pagination
+  total={58}
+  pageSize={10}
+  current={resultsPage}
+  onChange={setResultsPage}
+  showRange
+  ariaLabel="search results pagination"
+  formatRange={(start, end, total) => \`\${start}-\${end} of \${total} results\`}
+/>`}
+      >
+        <Card className="w-full">
+          <CardContent className="py-3">
+            <Pagination
+              total={58}
+              pageSize={10}
+              current={resultsPage}
+              onChange={setResultsPage}
+              showRange
+              ariaLabel="search results pagination"
+              formatRange={(start, end, total) => `${start}-${end} of ${total} results`}
+            />
+          </CardContent>
+        </Card>
+      </PlaygroundSection>
+
       <Separator variant="bold" />
 
       {/* ─── Use Cases ──────────────────────────────────────────── */}
@@ -189,6 +276,53 @@ export default function PaginationDemo() {
               <span className="text-[var(--muted-foreground)] text-[var(--muted-foreground)]">Showing 1–10 of 245 results</span>
               <Pagination total={245} pageSize={10} defaultCurrent={1} size="sm" showLabels={false} />
             </div>
+          </CardContent>
+        </Card>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Card grid (range summary & page size)"
+        description="Uses the library Select (including 3-digit options like 100 without clipping), First/Last buttons, quick jump input, and atomic page-size updates."
+        code={`const [page, setPage] = useState(1);
+const [pageSize, setPageSize] = useState(4);
+
+<Pagination
+  total={127}
+  pageSize={pageSize}
+  current={page}
+  onChange={setPage}
+  showRange
+  showPageSize
+  showFirstLast
+  showQuickJumper
+  pageSizeLabel="Cards per page"
+  pageSizeOptions={[4, 8, 12, 100]}
+  emitPageChangeOnSizeChange={false}
+  onPageSizeChange={(nextSize, nextPage) => {
+    setPageSize(nextSize);
+    setPage(nextPage);
+  }}
+/>`}
+      >
+        <Card className="w-full">
+          <CardContent className="py-4">
+            <Pagination
+              total={127}
+              pageSize={gridPageSize}
+              current={gridPage}
+              onChange={setGridPage}
+              showRange
+              showPageSize
+              showFirstLast
+              showQuickJumper
+              pageSizeLabel="Cards per page"
+              pageSizeOptions={[4, 8, 12, 100]}
+              emitPageChangeOnSizeChange={false}
+              onPageSizeChange={(nextSize, nextPage) => {
+                setGridPageSize(nextSize);
+                setGridPage(nextPage);
+              }}
+            />
           </CardContent>
         </Card>
       </PlaygroundSection>

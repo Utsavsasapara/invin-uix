@@ -10,9 +10,9 @@ import { createContext, useContext } from 'react';
 // Default config values - update here when library version changes
 export const DEFAULT_LIB_CONFIG = {
   name: 'invin-uix',
-  version: '1.5.2',
-  componentCount: 105,
-  componentCountDisplay: '100+',
+  version: '1.5.3',
+  componentCount: 122,
+  componentCountDisplay: '120+',
   iconCount: 1500,
   iconCountDisplay: '1500+',
   accentCount: 7,

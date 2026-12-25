@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
 import { Button, ButtonGroup } from 'invin-uix/ui/button';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
 import { DownloadSimple, Trash, Plus, Bell, MagnifyingGlass, Gear, PaperPlaneTilt, Copy, Check, ArrowRight, CaretLeft, CaretRight, TextAlignLeft, TextAlignCenter, TextAlignRight } from 'invin-uix/ui/icons';
 
-export default function ButtonDemo() {
+function ButtonShowcase() {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [formSubmits, setFormSubmits] = useState(0);
 
   const simulateLoad = () => {
     setLoading(true);
@@ -54,6 +56,7 @@ export default function ButtonDemo() {
             options: [
               { value: 'sm', label: 'Small' },
               { value: 'md', label: 'Medium' },
+              { value: 'lg', label: 'Large' },
               { value: 'icon', label: 'Icon' },
               { value: 'icon-sm', label: 'Icon Small' },
             ]
@@ -142,8 +145,10 @@ export default function ButtonDemo() {
       {/* ─── Sizes ──────────────────────────────────────────────── */}
       <PlaygroundSection
         title="Sizes"
-        description="md (default 16px padding), sm (compact 11px padding), icon (34px square), icon-sm (28px square)."
+        description="md (default 16px padding), sm (compact 11px padding), lg (40px tall, roomier padding for primary calls to action), icon (36px square), icon-sm (28px square)."
         code={`<Button size="md">Medium (default)</Button>
+<Button size="lg">Large</Button>
+<Button variant="outline" size="lg">Large outline</Button>
 <Button size="sm">Small</Button>
 <Button size="icon" aria-label="Add"><Plus weight="bold" style={{ width: 16, height: 16 }} /></Button>
 <Button size="icon-sm" aria-label="Add"><Plus weight="bold" style={{ width: 14, height: 14 }} /></Button>`}
@@ -159,6 +164,10 @@ export default function ButtonDemo() {
           <Button variant="outline" size="sm">Small</Button>
           <Button variant="outline" size="icon" aria-label="Settings"><Gear weight="bold" style={{ width: 16, height: 16 }} /></Button>
           <Button variant="outline" size="icon-sm" aria-label="Settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /></Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 mt-3" data-testid="sizes-lg-row">
+          <Button size="lg" data-testid="btn-size-lg">Large</Button>
+          <Button variant="outline" size="lg" data-testid="btn-size-lg-outline">Large outline</Button>
         </div>
       </PlaygroundSection>
 
@@ -575,6 +584,318 @@ import { Link } from 'react-router-dom';
         </div>
       </PlaygroundSection>
 
+
+      <PlaygroundSection
+        title="className merge"
+        description="className is merged with the variant classes: your classes win on conflict (rounded-none replaces the default radius) and the base classes (inline-flex, variant colours) stay. Use it for one-off tweaks instead of a new prop."
+        code={`import { Button } from 'invin-uix/ui/button';
+
+// Default radius and no extra classes
+<Button>Default class</Button>
+
+// IMPORTANT: className is merged, not replaced. rounded-none overrides the default radius,
+// uppercase / tracking-widest are added, the primary variant colours are kept.
+<Button className="rounded-none uppercase tracking-widest">Custom class</Button>`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button data-testid="btn-classname-default">Default class</Button>
+          <Button className="rounded-none uppercase tracking-widest" data-testid="btn-classname-merge">Custom class</Button>
+        </div>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Loading with rightIcon"
+        description="While loading, the spinner takes the leftIcon slot and rightIcon stays. With a leftIcon the button width stays stable; without one (rightIcon only) the spinner is added before the label. Reach for this on a Continue / Next style button that shows progress without losing its arrow."
+        code={`import { Button } from 'invin-uix/ui/button';
+import { ArrowRight, PaperPlaneTilt } from 'invin-uix/ui/icons';
+
+// Idle, for comparison
+<Button rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
+
+// IMPORTANT: loading swaps leftIcon for the spinner; rightIcon is kept
+<Button loading rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
+
+// leftIcon + rightIcon, idle (width reference)
+<Button
+  leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
+  rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
+>
+  Sending
+</Button>
+
+// leftIcon + rightIcon: spinner replaces the left icon, right icon stays, width is unchanged
+<Button
+  loading
+  leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
+  rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
+>
+  Sending
+</Button>`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button data-testid="btn-righticon-idle" rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
+          <Button data-testid="btn-righticon-loading" loading rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}>Continue</Button>
+          <Button
+            data-testid="btn-bothicons-idle"
+            leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
+            rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
+          >
+            Sending
+          </Button>
+          <Button
+            data-testid="btn-bothicons-loading"
+            loading
+            leftIcon={<PaperPlaneTilt weight="bold" style={{ width: 14, height: 14 }} />}
+            rightIcon={<ArrowRight weight="bold" style={{ width: 14, height: 14 }} />}
+          >
+            Sending
+          </Button>
+        </div>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Form submit (type)"
+        description="Buttons default to type=button so they never submit a form by accident. Set type=submit (or reset) explicitly. Enter in the field and Enter / Space on the focused submit button all submit once. The submit handler calls preventDefault, so the page does not reload. Use it for any form where a Button sits next to other actions."
+        code={`import { useState } from 'react';
+import { Button } from 'invin-uix/ui/button';
+
+const [submits, setSubmits] = useState(0);
+
+<form onSubmit={(e) => { e.preventDefault(); setSubmits((n) => n + 1); }}>
+  <input name="note" defaultValue="initial" aria-label="Note" />
+
+  {/* IMPORTANT: type="submit" must be set explicitly, the default is type="button" */}
+  <Button type="submit">Submit form</Button>
+  <Button type="reset" variant="outline">Reset form</Button>
+
+  {/* Default type="button": click / Enter / Space does NOT submit the form */}
+  <Button variant="ghost">Plain button</Button>
+</form>
+
+<p>Submitted: {submits}</p>`}
+      >
+        <form
+          id="button-form-fixture"
+          className="space-y-3"
+          onSubmit={(e) => { e.preventDefault(); setFormSubmits((n) => n + 1); }}
+        >
+          <input
+            name="note"
+            defaultValue="initial"
+            aria-label="Note"
+            className="h-[36px] w-full max-w-sm rounded-[var(--radius-md,8px)] border border-[var(--border)] bg-[var(--background)] px-3 text-[var(--foreground)]"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit">Submit form</Button>
+            <Button type="reset" variant="outline">Reset form</Button>
+            <Button variant="ghost">Plain button</Button>
+          </div>
+          <p className="text-[var(--muted-foreground)]" aria-live="polite">Submitted: {formSubmits}</p>
+        </form>
+      </PlaygroundSection>
     </ComponentPage>
   );
+}
+
+/**
+ * Test-only view: /components?demo=button&fixtures=1
+ * Observable counters for Kasauti / manual checks. Not linked from the sidebar.
+ */
+function ButtonFixtures() {
+  const [formSubmits, setFormSubmits] = useState(0);
+  const [submitClicks, setSubmitClicks] = useState(0);
+  const [plainClicks, setPlainClicks] = useState(0);
+  const [enabledClicks, setEnabledClicks] = useState(0);
+  const [disabledClicks, setDisabledClicks] = useState(0);
+  const [loadingClicks, setLoadingClicks] = useState(0);
+  const [linkClicks, setLinkClicks] = useState(0);
+  const [linkKeyDowns, setLinkKeyDowns] = useState(0);
+  const [linkDisabledClicks, setLinkDisabledClicks] = useState(0);
+  const [linkLoadingClicks, setLinkLoadingClicks] = useState(0);
+  const [linkDisabledChildClicks, setLinkDisabledChildClicks] = useState(0);
+  const [linkLoadingChildClicks, setLinkLoadingChildClicks] = useState(0);
+
+  return (
+    <ComponentPage
+      name="Button"
+      description="Test page: observable click and submit counters for the Button regression tests. The public examples are at /components?demo=button."
+      importCode={`import { Button } from 'invin-uix/ui/button';`}
+    >
+
+      <PlaygroundSection
+        title="Form submit (type)"
+        description="Buttons default to type=button so they never submit a form by accident. Set type=submit (or reset) explicitly. Enter in the field and Enter / Space on the focused submit button all submit once. The submit handler calls preventDefault, so the page does not reload."
+        code={`import { useState } from 'react';
+import { Button } from 'invin-uix/ui/button';
+
+const [submits, setSubmits] = useState(0);
+const [submitClicks, setSubmitClicks] = useState(0);
+const [plainClicks, setPlainClicks] = useState(0);
+
+<form onSubmit={(e) => { e.preventDefault(); setSubmits((n) => n + 1); }}>
+  <input name="note" defaultValue="initial" aria-label="Note" />
+
+  {/* IMPORTANT: type="submit" must be set explicitly, the default is type="button" */}
+  <Button type="submit" onClick={() => setSubmitClicks((n) => n + 1)}>Submit form</Button>
+  <Button type="reset" variant="outline">Reset form</Button>
+
+  {/* Default type="button": click / Enter / Space must NOT submit the form */}
+  <Button variant="ghost" onClick={() => setPlainClicks((n) => n + 1)}>Plain button</Button>
+</form>
+
+<p>Submitted: {submits}</p>
+<p>Submit button clicks: {submitClicks}</p>
+<p>Plain button clicks: {plainClicks}</p>`}
+      >
+        <form
+          id="button-form-fixture"
+          data-testid="button-form-fixture"
+          className="space-y-3"
+          onSubmit={(e) => { e.preventDefault(); setFormSubmits((n) => n + 1); }}
+        >
+          <input
+            name="note"
+            defaultValue="initial"
+            aria-label="Note"
+            data-testid="form-note-input"
+            className="h-[36px] w-full max-w-sm rounded-[var(--radius-md,8px)] border border-[var(--border)] bg-[var(--background)] px-3 text-[var(--foreground)]"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" data-testid="btn-form-submit" onClick={() => setSubmitClicks((n) => n + 1)}>Submit form</Button>
+            <Button type="reset" variant="outline" data-testid="btn-form-reset">Reset form</Button>
+            <Button variant="ghost" data-testid="btn-form-plain" onClick={() => setPlainClicks((n) => n + 1)}>Plain button</Button>
+          </div>
+          <div className="space-y-1 text-[var(--muted-foreground)]" aria-live="polite">
+            <p>Submitted: <span data-testid="form-submit-count">{formSubmits}</span></p>
+            <p>Submit button clicks: <span data-testid="form-submit-click-count">{submitClicks}</span></p>
+            <p>Plain button clicks: <span data-testid="form-plain-click-count">{plainClicks}</span></p>
+          </div>
+        </form>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Click counters (disabled and loading)"
+        description="Disabled and loading buttons must not call onClick. Each button has a counter, and the enabled button proves the counter works. Use this to check that clicks are ignored while a button is disabled or busy."
+        code={`import { useState } from 'react';
+import { Button } from 'invin-uix/ui/button';
+
+const [enabled, setEnabled] = useState(0);
+const [disabledClicks, setDisabledClicks] = useState(0);
+const [loadingClicks, setLoadingClicks] = useState(0);
+
+<Button onClick={() => setEnabled((n) => n + 1)}>Enabled</Button>
+{/* IMPORTANT: disabled and loading buttons must never run onClick */}
+<Button disabled onClick={() => setDisabledClicks((n) => n + 1)}>Disabled</Button>
+<Button loading onClick={() => setLoadingClicks((n) => n + 1)}>Loading</Button>
+
+<p>Enabled clicks: {enabled}</p>
+<p>Disabled clicks: {disabledClicks}</p>
+<p>Loading clicks: {loadingClicks}</p>`}
+      >
+        <div className="space-y-3" data-testid="click-counters">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button data-testid="btn-counter-enabled" onClick={() => setEnabledClicks((n) => n + 1)}>Enabled</Button>
+            <Button data-testid="btn-counter-disabled" disabled onClick={() => setDisabledClicks((n) => n + 1)}>Disabled</Button>
+            <Button data-testid="btn-counter-loading" loading onClick={() => setLoadingClicks((n) => n + 1)}>Loading</Button>
+          </div>
+          <div className="space-y-1 text-[var(--muted-foreground)]" aria-live="polite">
+            <p>Enabled clicks: <span data-testid="counter-enabled-clicks">{enabledClicks}</span></p>
+            <p>Disabled clicks: <span data-testid="counter-disabled-clicks">{disabledClicks}</span></p>
+            <p>Loading clicks: <span data-testid="counter-loading-clicks">{loadingClicks}</span></p>
+          </div>
+        </div>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="asChild handlers"
+        description="asChild forwards onClick / onKeyDown to the child link. When the Button is disabled or loading, the link click is cancelled (the URL hash does not change), neither Button's onClick nor the <a>'s own onClick is called, and the link leaves the tab order (aria-disabled / aria-busy are set)."
+        code={`import { useState } from 'react';
+import { Button } from 'invin-uix/ui/button';
+
+const [clicks, setClicks] = useState(0);
+const [keyDowns, setKeyDowns] = useState(0);
+const [disabledClicks, setDisabledClicks] = useState(0);
+const [loadingClicks, setLoadingClicks] = useState(0);
+const [disabledChildClicks, setDisabledChildClicks] = useState(0);
+const [loadingChildClicks, setLoadingChildClicks] = useState(0);
+
+// Enabled: onClick and onKeyDown reach the <a>; clicking sets the hash to #aschild-handler-enabled
+<Button asChild onClick={() => setClicks((n) => n + 1)} onKeyDown={() => setKeyDowns((n) => n + 1)}>
+  <a href="#aschild-handler-enabled">Enabled link</a>
+</Button>
+
+{/* IMPORTANT: disabled / loading asChild: no navigation, no Button onClick, no child
+   <a> onClick either, tabindex=-1 */}
+<Button asChild variant="outline" disabled onClick={() => setDisabledClicks((n) => n + 1)}>
+  <a href="#aschild-handler-disabled" onClick={() => setDisabledChildClicks((n) => n + 1)}>
+    Disabled link
+  </a>
+</Button>
+<Button asChild variant="outline" loading onClick={() => setLoadingClicks((n) => n + 1)}>
+  <a href="#aschild-handler-loading" onClick={() => setLoadingChildClicks((n) => n + 1)}>
+    Loading link
+  </a>
+</Button>
+
+{/* Plain enabled link after them: Tab goes straight from the enabled link to this one */}
+<Button asChild variant="ghost">
+  <a href="#aschild-handler-after">Next link</a>
+</Button>
+
+<p>Link clicks: {clicks}</p>
+<p>Link keydowns: {keyDowns}</p>
+<p>Disabled link clicks (Button onClick): {disabledClicks}</p>
+<p>Loading link clicks (Button onClick): {loadingClicks}</p>
+<p>Disabled link clicks (child onClick): {disabledChildClicks}</p>
+<p>Loading link clicks (child onClick): {loadingChildClicks}</p>`}
+      >
+        <div className="space-y-3" data-testid="aschild-handlers">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              asChild
+              onClick={() => setLinkClicks((n) => n + 1)}
+              onKeyDown={() => setLinkKeyDowns((n) => n + 1)}
+            >
+              <a href="#aschild-handler-enabled" data-testid="link-aschild-enabled">Enabled link</a>
+            </Button>
+            <Button asChild variant="outline" disabled onClick={() => setLinkDisabledClicks((n) => n + 1)}>
+              <a
+                href="#aschild-handler-disabled"
+                data-testid="link-aschild-disabled"
+                onClick={() => setLinkDisabledChildClicks((n) => n + 1)}
+              >
+                Disabled link
+              </a>
+            </Button>
+            <Button asChild variant="outline" loading onClick={() => setLinkLoadingClicks((n) => n + 1)}>
+              <a
+                href="#aschild-handler-loading"
+                data-testid="link-aschild-loading"
+                onClick={() => setLinkLoadingChildClicks((n) => n + 1)}
+              >
+                Loading link
+              </a>
+            </Button>
+            <Button asChild variant="ghost">
+              <a href="#aschild-handler-after" data-testid="link-aschild-after">Next link</a>
+            </Button>
+          </div>
+          <div className="space-y-1 text-[var(--muted-foreground)]" aria-live="polite">
+            <p>Link clicks: <span data-testid="counter-aschild-clicks">{linkClicks}</span></p>
+            <p>Link keydowns: <span data-testid="counter-aschild-keydowns">{linkKeyDowns}</span></p>
+            <p>Disabled link clicks (Button onClick): <span data-testid="counter-aschild-disabled-clicks">{linkDisabledClicks}</span></p>
+            <p>Loading link clicks (Button onClick): <span data-testid="counter-aschild-loading-clicks">{linkLoadingClicks}</span></p>
+            <p>Disabled link clicks (child onClick): <span data-testid="counter-aschild-disabled-child-clicks">{linkDisabledChildClicks}</span></p>
+            <p>Loading link clicks (child onClick): <span data-testid="counter-aschild-loading-child-clicks">{linkLoadingChildClicks}</span></p>
+          </div>
+        </div>
+      </PlaygroundSection>
+
+    </ComponentPage>
+  );
+}
+
+export default function ButtonDemo() {
+  const [searchParams] = useSearchParams();
+  return searchParams.get('fixtures') === '1' ? <ButtonFixtures /> : <ButtonShowcase />;
 }
