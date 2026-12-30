@@ -15,6 +15,7 @@ import {
 
 export default function CommandDemo() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [hintDialogOpen, setHintDialogOpen] = useState(false);
 
   return (
     <ComponentPage
@@ -31,19 +32,25 @@ export default function CommandDemo() {
       {/* ─── Interactive Playground ─────────────────────────────── */}
       <InteractiveDemo
         title="Command Playground"
-        description="Experiment with Command list."
-        controls={[]}
+        description="Try a disabled item (it's skipped by arrow-key navigation) and a custom filter function (prefix-only match instead of the default substring includes)."
+        controls={[
+          { name: 'disableUsers', type: 'boolean', label: 'Disable "Users" item', default: false },
+          { name: 'strictFilter', type: 'boolean', label: 'Prefix-only filter', default: false },
+        ]}
       >
-        {() => (
+        {(props) => (
           <Card className="max-w-sm">
             <CardContent className="p-0">
-              <Command onValueChange={(v) => toast({ title: `Selected: ${v}` })}>
-                <CommandInput placeholder="Search commands..." />
+              <Command
+                onValueChange={(v) => toast({ title: `Selected: ${v}` })}
+                filter={props.strictFilter ? (value, search) => (value.startsWith(search.toLowerCase()) ? 1 : 0) : undefined}
+              >
+                <CommandInput placeholder={props.strictFilter ? 'Try "das" (prefix only)...' : 'Search commands...'} />
                 <CommandList>
                   <CommandEmpty>No results.</CommandEmpty>
                   <CommandGroup heading="Navigation">
                     <CommandItem value="dashboard"><SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Dashboard</CommandItem>
-                    <CommandItem value="users"><Users weight="bold" style={{ width: 14, height: 14 }} /> Users</CommandItem>
+                    <CommandItem value="users" disabled={props.disableUsers}><Users weight="bold" style={{ width: 14, height: 14 }} /> Users</CommandItem>
                     <CommandItem value="settings"><Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings</CommandItem>
                   </CommandGroup>
                 </CommandList>
@@ -70,6 +77,15 @@ export default function CommandDemo() {
             { name: 'open', type: 'boolean', default: '—', description: 'Controlled open state' },
             { name: 'onOpenChange', type: '(open) => void', default: '—', description: 'Open/close callback' },
             { name: 'shortcut', type: 'string', default: '—', description: 'Shortcut label in footer' },
+            { name: 'footer', type: 'ReactNode', default: '—', description: 'Extra content rendered in its own row below the list (e.g. a result count)' },
+          ]}
+        />
+      </div>
+      <div className="space-y-4">
+        <p className="text-[var(--muted-foreground)] font-[600] uppercase tracking-[0.05em] text-[var(--muted-foreground-faint)]">CommandInput</p>
+        <PropsTable
+          props={[
+            { name: 'hint', type: 'ReactNode', default: '—', description: 'Short helper text rendered directly below the search input' },
           ]}
         />
       </div>
@@ -111,8 +127,8 @@ export default function CommandDemo() {
                 <Users weight="bold" style={{ width: 14, height: 14 }} /> Users
                 <CommandShortcut>⌘U</CommandShortcut>
               </CommandItem>
-              <CommandItem value="settings" onSelect={() => { toast({ title: 'Go to Gear' }); setDialogOpen(false); }}>
-                <Gear weight="bold" style={{ width: 14, height: 14 }} /> Gear
+              <CommandItem value="settings" onSelect={() => { toast({ title: 'Go to Settings' }); setDialogOpen(false); }}>
+                <Gear weight="bold" style={{ width: 14, height: 14 }} /> Settings
                 <CommandShortcut>⌘,</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -180,7 +196,7 @@ export default function CommandDemo() {
       {/* ─── With keywords ────────────────────────────────────── */}
       <PlaygroundSection
         title="Search with keywords"
-        description="Items have hidden keywords — try searching 'security' or 'money'."
+        description="Items have hidden keywords — try searching 'security' or 'money'. User Management is disabled and skipped by arrow-key navigation and Enter."
       >
         <Card className="max-w-sm">
           <CardContent className="p-0">
@@ -194,13 +210,54 @@ export default function CommandDemo() {
                 <CommandItem value="billing" keywords={['money', 'payment', 'invoice', 'subscription']}>
                   <CreditCard weight="bold" style={{ width: 14, height: 14 }} /> Billing & Payments
                 </CommandItem>
-                <CommandItem value="users" keywords={['team', 'people', 'members', 'staff']}>
+                <CommandItem value="users" keywords={['team', 'people', 'members', 'staff']} disabled>
                   <Users weight="bold" style={{ width: 14, height: 14 }} /> User Management
                 </CommandItem>
               </CommandList>
             </Command>
           </CardContent>
         </Card>
+      </PlaygroundSection>
+
+      {/* ─── Hint row & footer slot ───────────────────────────── */}
+      <PlaygroundSection
+        title="Hint row & footer slot"
+        description="Use hint on CommandInput for a short helper line below the search field (e.g. supported search syntax), and footer on CommandDialog for a result count or action row below the list."
+        code={`const [open, setOpen] = useState(false);
+
+<CommandDialog open={open} onOpenChange={setOpen} footer={<span>3 results</span>}>
+  <CommandInput placeholder="Search..." hint="Tip: prefix with '@' to search by assignee" />
+  <CommandList>
+    <CommandGroup heading="Pages">
+      <CommandItem value="dashboard">Dashboard</CommandItem>
+      <CommandItem value="incidents">Incidents</CommandItem>
+      <CommandItem value="reports">Reports</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>`}
+      >
+        <Button variant="outline" onClick={() => setHintDialogOpen(true)}>
+          <MagnifyingGlass weight="bold" style={{ width: 14, height: 14 }} />
+          Open with hint + footer
+        </Button>
+
+        <CommandDialog open={hintDialogOpen} onOpenChange={setHintDialogOpen} footer={<span>3 results</span>}>
+          <CommandInput placeholder="Search..." hint="Tip: prefix with '@' to search by assignee" />
+          <CommandList>
+            <CommandEmpty>Nothing found.</CommandEmpty>
+            <CommandGroup heading="Pages">
+              <CommandItem value="dashboard" onSelect={() => { toast({ title: 'Go to Dashboard' }); setHintDialogOpen(false); }}>
+                <SquaresFour weight="bold" style={{ width: 14, height: 14 }} /> Dashboard
+              </CommandItem>
+              <CommandItem value="incidents" onSelect={() => { toast({ title: 'Go to Incidents' }); setHintDialogOpen(false); }}>
+                <Shield weight="bold" style={{ width: 14, height: 14 }} /> Incidents
+              </CommandItem>
+              <CommandItem value="reports" onSelect={() => { toast({ title: 'Go to Reports' }); setHintDialogOpen(false); }}>
+                <FileText weight="bold" style={{ width: 14, height: 14 }} /> Reports
+              </CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </CommandDialog>
       </PlaygroundSection>
 
     </ComponentPage>

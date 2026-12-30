@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
-import { Sidebar } from 'invin-uix/ui/sidebar';
+import { SidebarRecents } from 'invin-uix/ui/sidebar';
 import { Menu } from 'invin-uix/ui/menu';
 import { Button } from 'invin-uix/ui/button';
 import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
-import { Switch } from 'invin-uix/ui/switch';
 import { Avatar, AvatarFallback } from 'invin-uix/ui/avatar';
 import {
   SquaresFour, Users, Gear, FileText, Shield, Pulse,
-  Sun, Moon,
+  Bug, Database, ChartBar,
 } from 'invin-uix/ui/icons';
-import { useTheme } from '../../useTheme.jsx';
 
 const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
 
@@ -34,10 +32,21 @@ const demoItems = [
   },
 ];
 
+const initialRecents = [
+  { id: 'finding-128', title: 'Finding #128', subtitle: 'Exposed admin panel', icon: icon(Bug), href: '#' },
+  { id: 'asset-db-03', title: 'DB-03', subtitle: 'Production database', icon: icon(Database), pinned: true, href: '#' },
+  { id: 'report-q3', title: 'Q3 Risk Report', subtitle: 'Generated 2 days ago', icon: icon(ChartBar), href: '#' },
+];
+
 export default function SidebarDemo() {
-  const { dark, toggleDark } = useTheme();
   const [collapsed, setCollapsed] = useState(false);
   const [selected, setSelected] = useState('dashboard');
+  const [recents, setRecents] = useState(initialRecents);
+  const [recentsCollapsed, setRecentsCollapsed] = useState(false);
+
+  const togglePin = (id) => {
+    setRecents((items) => items.map((item) => (item.id === id ? { ...item, pinned: !item.pinned } : item)));
+  };
 
   return (
     <ComponentPage
@@ -263,9 +272,83 @@ function App() {
           ))}
         </div>
         <p className="text-caption text-[var(--muted-foreground)] mt-3">
-          Pass <code className="text-[11px] bg-[var(--secondary)] px-1 py-0.5 rounded">product="Soar"</code> to auto-show the SOAR icon when sidebar is collapsed.
+          Pass <code className="text-[12px] bg-[var(--secondary)] px-1 py-0.5 rounded">product="Soar"</code> to auto-show the SOAR icon when sidebar is collapsed.
         </p>
       </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      {/* ─── SidebarRecents ───────────────────────────────────── */}
+      <PlaygroundSection
+        title="SidebarRecents — Recently Visited"
+        description="An additive export of this same Sidebar component (not a second sidebar) — a collapsible 'Recently visited' list with pin/unpin, meant for the sidebar's scrollable body below the main Menu. Reach for it whenever users jump between many records (findings, assets, reports) and need a quick way back to the last few without a full history page."
+        code={`import { useState } from 'react';
+import { Sidebar, SidebarRecents } from 'invin-uix/ui/sidebar';
+import { Menu } from 'invin-uix/ui/menu';
+import { Bug, Database, ChartBar } from 'invin-uix/ui/icons';
+
+const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
+
+const [recents, setRecents] = useState([
+  { id: 'finding-128', title: 'Finding #128', subtitle: 'Exposed admin panel', icon: icon(Bug), href: '/findings/128' },
+  { id: 'asset-db-03', title: 'DB-03', subtitle: 'Production database', icon: icon(Database), pinned: true, href: '/assets/db-03' },
+  { id: 'report-q3', title: 'Q3 Risk Report', subtitle: 'Generated 2 days ago', icon: icon(ChartBar), href: '/reports/q3' },
+]);
+
+function togglePin(id) {
+  setRecents((items) => items.map((item) => (item.id === id ? { ...item, pinned: !item.pinned } : item)));
+}
+
+<Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed}>
+  <Menu mode="sidebar" collapsed={collapsed} items={menuItems} />
+  <SidebarRecents
+    collapsed={collapsed}
+    items={recents}
+    onTogglePin={togglePin}
+    onClear={() => setRecents([])}
+    maxItems={5}
+  />
+</Sidebar>`}
+      >
+        <div className="w-full max-w-xs border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--card)]">
+          <div className="p-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+            <span className="text-[12px] font-[600] uppercase tracking-wide text-[var(--muted-foreground)]">Sidebar body</span>
+            <div className="flex items-center gap-1">
+              {recents.length === 0 && (
+                <Button variant="outline" size="sm" className="h-6 text-[12px]" onClick={() => setRecents(initialRecents)}>
+                  Restore
+                </Button>
+              )}
+              <Button variant="ghost" size="sm" className="h-6 text-[12px]" onClick={() => setRecentsCollapsed((v) => !v)}>
+                {recentsCollapsed ? 'Expand rail' : 'Collapse rail'}
+              </Button>
+            </div>
+          </div>
+          <div className="p-2">
+            <SidebarRecents
+              collapsed={recentsCollapsed}
+              items={recents}
+              onTogglePin={togglePin}
+              onClear={() => setRecents([])}
+              maxItems={5}
+            />
+          </div>
+        </div>
+      </PlaygroundSection>
+
+      <PropsTable
+        title="SidebarRecents Props"
+        props={[
+          { name: 'items', type: 'SidebarRecentItem[]', default: '—', description: '{ id, title, subtitle?, href?, icon?, pinned?, onClick? } rows' },
+          { name: 'onTogglePin', type: '(id: string) => void', default: '—', description: 'Pin/unpin callback' },
+          { name: 'onClear', type: '() => void', default: '—', description: 'Shown as a header "Clear" action when items exist' },
+          { name: 'title', type: 'ReactNode', default: "'Recently visited'", description: 'Header text' },
+          { name: 'maxItems', type: 'number', default: '—', description: 'Truncates the list' },
+          { name: 'defaultOpen', type: 'boolean', default: 'true', description: 'Initial collapsed/expanded state of the list itself' },
+          { name: 'collapsed', type: 'boolean', default: 'false', description: "Pass the parent Sidebar's own collapsed state — switches to a compact icon-only rail with tooltips" },
+          { name: 'emptyMessage', type: 'ReactNode', default: "'Nothing visited yet.'", description: 'Shown when items is empty' },
+        ]}
+      />
 
     </ComponentPage>
   );

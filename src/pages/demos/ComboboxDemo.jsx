@@ -4,7 +4,7 @@ import { Combobox } from 'invin-uix/ui/combobox';
 import { Badge } from 'invin-uix/ui/badge';
 import { Label } from 'invin-uix/ui/label';
 import { Separator } from 'invin-uix/ui/separator';
-import { Users, Globe, Shield, Lightning, Database, Cloud } from 'invin-uix/ui/icons';
+import { Users, Globe, Shield, Lightning, Database, Cloud, UsersThree, UserCircle, Prohibit } from 'invin-uix/ui/icons';
 
 // ─── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -54,6 +54,17 @@ const teamMembers = [
   { value: 'frank', label: 'Frank Chen', description: 'Backend Engineer' },
 ];
 
+const ownerDirectory = [
+  { value: 'unassigned', label: 'Unassigned', icon: <Prohibit weight="bold" style={{ width: 14, height: 14 }} />, description: 'Clear the current owner' },
+  { value: 'u-arivera', label: 'Alex Rivera', icon: <UserCircle weight="bold" style={{ width: 14, height: 14 }} />, description: 'Security Engineer' },
+  { value: 'u-tchen', label: 'Taylor Chen', icon: <UserCircle weight="bold" style={{ width: 14, height: 14 }} />, description: 'SOC Analyst' },
+  { value: 'u-mlee', label: 'Morgan Lee', icon: <UserCircle weight="bold" style={{ width: 14, height: 14 }} />, description: 'DevOps Lead' },
+  { value: 'u-jkim', label: 'Jordan Kim', icon: <UserCircle weight="bold" style={{ width: 14, height: 14 }} />, description: 'Platform Lead' },
+  { value: 't-platform', label: 'Platform Team', icon: <UsersThree weight="bold" style={{ width: 14, height: 14 }} />, description: 'Team · 6 members' },
+  { value: 't-secops', label: 'SecOps Team', icon: <UsersThree weight="bold" style={{ width: 14, height: 14 }} />, description: 'Team · 9 members' },
+  { value: 't-appsec', label: 'AppSec Team', icon: <UsersThree weight="bold" style={{ width: 14, height: 14 }} />, description: 'Team · 4 members' },
+];
+
 // ─── Demo ────────────────────────────────────────────────────────────────────
 
 export default function ComboboxDemo() {
@@ -76,6 +87,8 @@ export default function ComboboxDemo() {
   const [sizeLg, setSizeLg] = useState(null);
   // State for "States" demo
   const [errorValue, setErrorValue] = useState(null);
+  // State for "Assign Owner" recipe
+  const [findingOwner, setFindingOwner] = useState(null);
 
   const handleAsyncSearch = (query) => {
     setAsyncLoading(true);
@@ -160,6 +173,58 @@ export default function ComboboxDemo() {
             fullWidth
           />
           {single && <p className="text-caption text-[var(--muted-foreground)]">Selected: {single}</p>}
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Assign Owner recipe ─────────────────────────────── */}
+      <PlaygroundSection
+        title="Assign Owner (Searchable Directory)"
+        description="An inline trigger that reads 'Set owner' until something is assigned, then shows the selected person or team with a subtle clear control — the pattern for assigning a finding, ticket, or asset from a large directory of individuals and teams. Combobox vs Select: reach for Combobox when the list is large, searchable, or loaded dynamically (a user/team directory); reach for plain Select when the list is short and fixed (a handful of fixed statuses)."
+        code={`import { useState } from 'react';
+import { Combobox } from 'invin-uix/ui/combobox';
+import { UserCircle, UsersThree, Prohibit } from 'invin-uix/ui/icons';
+
+const ownerDirectory = [
+  { value: 'unassigned', label: 'Unassigned', icon: <Prohibit weight="bold" />, description: 'Clear the current owner' },
+  { value: 'u-arivera', label: 'Alex Rivera', icon: <UserCircle weight="bold" />, description: 'Security Engineer' },
+  { value: 'u-tchen', label: 'Taylor Chen', icon: <UserCircle weight="bold" />, description: 'SOC Analyst' },
+  { value: 't-platform', label: 'Platform Team', icon: <UsersThree weight="bold" />, description: 'Team · 6 members' },
+  { value: 't-secops', label: 'SecOps Team', icon: <UsersThree weight="bold" />, description: 'Team · 9 members' },
+];
+
+const [owner, setOwner] = useState(null);
+
+<Combobox
+  options={ownerDirectory}
+  value={owner}
+  onChange={(value) => setOwner(value === 'unassigned' ? null : value)}
+  clearable
+  placeholder="Set owner"
+  searchPlaceholder="Search people or teams…"
+  fullWidth
+/>`}
+      >
+        <div className="max-w-xs space-y-2">
+          <Label>Finding owner</Label>
+          <Combobox
+            options={ownerDirectory}
+            value={findingOwner}
+            onChange={(value) => setFindingOwner(value === 'unassigned' ? null : value)}
+            clearable
+            placeholder="Set owner"
+            searchPlaceholder="Search people or teams…"
+            fullWidth
+          />
+          {findingOwner ? (
+            <p className="text-caption text-[var(--muted-foreground)]">
+              Assigned to{' '}
+              <Badge variant="secondary" size="sm">
+                {ownerDirectory.find((o) => o.value === findingOwner)?.label}
+              </Badge>
+            </p>
+          ) : (
+            <p className="text-caption text-[var(--muted-foreground-faint)]">No owner assigned.</p>
+          )}
         </div>
       </PlaygroundSection>
 

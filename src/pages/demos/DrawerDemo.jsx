@@ -1,16 +1,27 @@
 import { useState } from 'react';
 import { ComponentPage, PlaygroundSection, PropsTable, InteractiveDemo } from '../../components/PlaygroundSection.jsx';
-import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerTitle, DrawerDescription, DrawerClose } from 'invin-uix/ui/drawer';
+import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerTitle, DrawerDescription, DrawerClose, DrawerRecordNav } from 'invin-uix/ui/drawer';
 import { Button } from 'invin-uix/ui/button';
 import { Input } from 'invin-uix/ui/input';
+import { Textarea } from 'invin-uix/ui/textarea';
 import { Label } from 'invin-uix/ui/label';
 import { Separator } from 'invin-uix/ui/separator';
 import { Card, CardContent } from 'invin-uix/ui/card';
 import { Gear, Funnel, ShareNetwork, List } from 'invin-uix/ui/icons';
 
+const recordNavRecords = [
+  { id: 'REC-101', name: 'Finding #101', detail: 'Open SSH port on perimeter host' },
+  { id: 'REC-102', name: 'Finding #102', detail: 'Expired TLS certificate' },
+  { id: 'REC-103', name: 'Finding #103', detail: 'Default credentials on admin panel' },
+  { id: 'REC-104', name: 'Finding #104', detail: 'Unpatched CVE-2024-xxxx' },
+];
+
 export default function DrawerDemo() {
   const [loadingOpen, setLoadingOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [recordOpen, setRecordOpen] = useState(false);
+  const [recordIndex, setRecordIndex] = useState(0);
+  const activeRecord = recordNavRecords[recordIndex];
 
   const handleSave = async () => {
     setIsLoading(true);
@@ -445,6 +456,99 @@ const handleSave = async () => {
           </DrawerContent>
         </Drawer>
       </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      {/* ─── DrawerRecordNav ────────────────────────────────────── */}
+      <PlaygroundSection
+        title="DrawerRecordNav — Master-Detail Record Stepper"
+        description="A composable Prev/Next toolbar for a master-detail drawer — step through a list (search results, a table's rows) without closing it. The Drawer root is unchanged; DrawerRecordNav is an additive export placed inside DrawerHeader or DrawerFooter. Includes a position readout, optional j/k Kbd hints with real j/k keyboard stepping, and a copyValue action via CopyButton."
+        code={`import { useState } from 'react';
+import { Drawer, DrawerContent, DrawerHeader, DrawerBody, DrawerTitle, DrawerRecordNav } from 'invin-uix/ui/drawer';
+
+const records = [
+  { id: 'REC-101', name: 'Finding #101', detail: 'Open SSH port on perimeter host' },
+  { id: 'REC-102', name: 'Finding #102', detail: 'Expired TLS certificate' },
+  { id: 'REC-103', name: 'Finding #103', detail: 'Default credentials on admin panel' },
+  { id: 'REC-104', name: 'Finding #104', detail: 'Unpatched CVE-2024-xxxx' },
+];
+
+function RecordDrawer() {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  const record = records[index];
+
+  return (
+    <Drawer open={open} onOpenChange={setOpen}>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{record.name}</DrawerTitle>
+          <DrawerRecordNav
+            current={index + 1}
+            total={records.length}
+            prevDisabled={index === 0}
+            nextDisabled={index === records.length - 1}
+            onPrev={() => setIndex((i) => i - 1)}
+            onNext={() => setIndex((i) => i + 1)}
+            showKeyHint
+            enableKeyboard
+            copyValue={\`https://example.com/records/\${record.id}\`}
+          />
+        </DrawerHeader>
+        <DrawerBody>{record.detail}</DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  );
+}`}
+      >
+        <Drawer open={recordOpen} onOpenChange={setRecordOpen}>
+          <DrawerTrigger asChild>
+            <Button variant="outline">Open Finding #{recordIndex + 101}</Button>
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>{activeRecord.name}</DrawerTitle>
+              <DrawerRecordNav
+                current={recordIndex + 1}
+                total={recordNavRecords.length}
+                prevDisabled={recordIndex === 0}
+                nextDisabled={recordIndex === recordNavRecords.length - 1}
+                onPrev={() => setRecordIndex((i) => i - 1)}
+                onNext={() => setRecordIndex((i) => i + 1)}
+                showKeyHint
+                enableKeyboard
+                copyValue={`https://example.com/records/${activeRecord.id}`}
+              />
+            </DrawerHeader>
+            <DrawerBody>
+              <div className="space-y-4">
+                <p className="m-0 text-[var(--muted-foreground)]">{activeRecord.detail}</p>
+                <div className="space-y-1.5">
+                  <Label htmlFor="record-note">Investigation note</Label>
+                  <Textarea
+                    id="record-note"
+                    placeholder="Type j or k here — keyboard stepping pauses while editing."
+                    rows={3}
+                  />
+                </div>
+              </div>
+            </DrawerBody>
+          </DrawerContent>
+        </Drawer>
+      </PlaygroundSection>
+
+      <PropsTable
+        title="DrawerRecordNav Props"
+        props={[
+          { name: 'onPrev / onNext', type: '() => void', default: '—', description: 'Step handlers' },
+          { name: 'prevDisabled / nextDisabled', type: 'boolean', default: 'false', description: 'Disable either direction' },
+          { name: 'current / total', type: 'number', default: '—', description: 'Shows a "current of total" readout' },
+          { name: 'showKeyHint', type: 'boolean', default: 'false', description: 'Show j/k Kbd pills beside the buttons' },
+          { name: 'copyValue', type: 'string', default: '—', description: 'Renders a CopyButton ("Copy link") for this value' },
+          { name: 'enableKeyboard', type: 'boolean', default: 'false', description: 'Listens for j (next) / k (prev) while mounted, ignoring keypresses inside editable elements' },
+          { name: 'labels', type: '{ previous?, next?, of?, copyLink? }', default: '—', description: 'Localized accessible label overrides' },
+        ]}
+      />
 
       <Separator variant="bold" />
 

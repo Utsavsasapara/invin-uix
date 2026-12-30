@@ -149,7 +149,7 @@ export default function FlipCardDemo() {
 
       <PlaygroundSection
         title="Security Awareness Flashcard Grid"
-        description="Real-world GSOS flashcard layout with FlipCardTrigger buttons so action buttons on the card footer never accidentally trigger a flip."
+        description="Real-world flashcard layout with FlipCardTrigger buttons so action buttons on the card footer never accidentally trigger a flip."
         code={`import { FlipCard, FlipCardFront, FlipCardBack, FlipCardTrigger } from 'invin-uix/ui/flip-card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Button } from 'invin-uix/ui/button';

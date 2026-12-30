@@ -3,7 +3,7 @@ import { ComponentPage, PlaygroundSection, PropsTable } from '../../components/P
 import { DataTable } from 'invin-uix/ui/data-table';
 import { DropdownMenuItem } from 'invin-uix/ui/dropdown-menu';
 import { Button } from 'invin-uix/ui/button';
-import { Star, Copy, SortAscending, SortDescending, ArrowsOutCardinal } from '@phosphor-icons/react';
+import { Star, Copy, SortAscending, SortDescending } from '@phosphor-icons/react';
 import { incidents, incidentColumns, SeverityBadge, StatusBadge, SEVERITIES } from './dataTableShared.jsx';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -759,7 +759,7 @@ export default function DataTableColumnsDemo() {
   return (
     <ComponentPage
       name="DataTable — Columns"
-      description="Column visibility, resizing, reordering, pinning, grouped headers, and a unified column header menu. Each feature works independently or together."
+      description="Column visibility, resizing, reordering, pinning, grouped headers, and a unified column header menu. Each feature works independently or together. For per-column filter popovers (filterable / filterConfig) and swapping in a fully custom filter UI via renderColumnFilter, see the main DataTable page."
       importCode={`import { DataTable } from 'invin-uix/ui/data-table';`}
     >
       <PlaygroundSection

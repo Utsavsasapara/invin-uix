@@ -85,19 +85,22 @@ export default function ProgressBarListDemo() {
           { name: 'showEmpty', type: 'boolean', label: 'Empty state', default: false },
         ]}
       >
-        {(props) => (
+        {(props, updateProp) => (
           <div className="w-full max-w-xl">
             <ProgressBarList
               asCard
               title={props.mode === 'dual' ? 'EDR agent coverage' : 'Platform distribution'}
-              subtitle={props.mode === 'dual' ? 'Assentra ITDB · 4 agents' : '1,241 enrolled devices'}
+              subtitle={props.mode === 'dual' ? '4 agents reporting' : '1,241 enrolled devices'}
               headerAction={<Badge variant="outline" size="sm">{props.mode}</Badge>}
               mode={props.mode}
               sortBy={props.sortBy}
               showPercentage={props.showPercentage}
               loading={props.loading}
               error={props.showError ? 'Failed to fetch distribution data.' : undefined}
-              onRetry={() => toast({ title: 'Retrying…', description: 'Re-fetching distribution data.', variant: 'info' })}
+              onRetry={() => {
+                toast({ title: 'Retrying…', description: 'Re-fetching distribution data.', variant: 'info' });
+                updateProp('showError', false);
+              }}
               emptyMessage="No distribution data recorded yet."
               items={props.showEmpty ? [] : props.mode === 'dual' ? agentItems : platformItems}
             />
@@ -231,9 +234,48 @@ import { ArrowUpRight } from 'invin-uix/ui/icons';
 
       <Separator variant="bold" />
 
+      <PlaygroundSection
+        title="Leaderboard Rank, Badge & Secondary Meta"
+        description="Pass showRank to prefix each row with a numbered rank badge (or set an explicit rank per item to override list position), add an inline badge beside the label, and secondaryMeta for a second line of context under the count — useful for top-N leaderboards and trend callouts."
+        code={`import { ProgressBarList } from 'invin-uix/ui/progress-bar-list';
+import { Badge } from 'invin-uix/ui/badge';
+
+const topTeams = [
+  { id: 'red', label: 'Red Team', value: 980, badge: <Badge variant="success" size="sm">+12%</Badge>, secondaryMeta: '+3 this week' },
+  { id: 'blue', label: 'Blue Team', value: 860, secondaryMeta: '+1 this week' },
+  { id: 'green', label: 'Green Team', value: 710, secondaryMeta: 'No change' },
+];
+
+<ProgressBarList asCard title="Top performing teams" showRank items={topTeams} />`}
+      >
+        <div className="w-full max-w-xl">
+          <ProgressBarList
+            asCard
+            title="Top performing teams"
+            subtitle="This quarter"
+            showRank
+            items={[
+              {
+                id: 'red',
+                label: 'Red Team',
+                value: 980,
+                variant: 'success',
+                badge: <Badge variant="success" size="sm">+12%</Badge>,
+                secondaryMeta: '+3 this week',
+              },
+              { id: 'blue', label: 'Blue Team', value: 860, secondaryMeta: '+1 this week' },
+              { id: 'green', label: 'Green Team', value: 710, secondaryMeta: 'No change' },
+            ]}
+          />
+        </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
       <PropsTable
         props={[
           { name: 'items', type: 'ProgressBarListItem[]', default: '[]', description: 'Distribution rows to display', required: true },
+          { name: 'showRank', type: 'boolean', default: 'false', description: 'Prefix each row with a numbered rank badge, using item.rank or list position' },
           { name: 'title / subtitle', type: 'ReactNode', default: '—', description: 'Optional header title and subtitle above the rows' },
           { name: 'headerAction', type: 'ReactNode', default: '—', description: 'Trailing header slot (e.g. a count badge)' },
           { name: 'mode', type: "'single' | 'dual'", default: "'single'", description: 'Single count or primary + secondary comparison' },
@@ -254,6 +296,15 @@ import { ArrowUpRight } from 'invin-uix/ui/icons';
           { name: 'retryLabel', type: 'string', default: "'Retry'", description: 'Overrides the retry button text' },
           { name: 'emptyMessage', type: 'ReactNode', default: "'No data available.'", description: 'Shown when items is empty' },
           { name: 'onItemClick', type: '(item) => void', default: '—', description: 'Makes rows accessible buttons/links and fires on click' },
+        ]}
+      />
+
+      <PropsTable
+        title="ProgressBarListItem Fields"
+        props={[
+          { name: 'rank', type: 'number', default: 'list position', description: 'Overrides the auto-numbered rank badge shown when showRank is set' },
+          { name: 'badge', type: 'ReactNode', default: '—', description: 'Inline badge rendered beside the label' },
+          { name: 'secondaryMeta', type: 'ReactNode', default: '—', description: 'A second line of text below the count/percentage readout' },
         ]}
       />
     </ComponentPage>

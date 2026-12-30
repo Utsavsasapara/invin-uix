@@ -524,7 +524,7 @@ export function InteractiveDemo({
             
             {/* Component render */}
             <div className="relative z-10 w-full flex items-center justify-center overflow-visible">
-              {typeof children === 'function' ? children(props) : children}
+              {typeof children === 'function' ? children(props, updateProp) : children}
             </div>
           </div>
         </div>

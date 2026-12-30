@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local-only unreleased What's New preview (never commit or ship to prod)
+src/data/changelog.preview.json
+
 # Editor directories and files
 .agents
 .vscode/*

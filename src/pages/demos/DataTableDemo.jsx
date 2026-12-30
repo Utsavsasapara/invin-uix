@@ -4,8 +4,10 @@ import { DataTable } from 'invin-uix/ui/data-table';
 import { Button } from 'invin-uix/ui/button';
 import { Separator } from 'invin-uix/ui/separator';
 import { Toaster, toast } from 'invin-uix/ui/toast';
-import { Plus, ArrowClockwise, MagnifyingGlass } from 'invin-uix/ui/icons';
-import { incidents, incidentColumns } from './dataTableShared.jsx';
+import { Plus, ArrowClockwise, MagnifyingGlass, List, GridFour } from 'invin-uix/ui/icons';
+import { Checkbox } from 'invin-uix/ui/checkbox';
+import { Card } from 'invin-uix/ui/card';
+import { incidents, incidentColumns, SeverityBadge, StatusBadge } from './dataTableShared.jsx';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // SECTION 1 — BASIC USAGE
@@ -130,6 +132,214 @@ function ToolbarExample() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 3 — CUSTOM COLUMN FILTER (renderColumnFilter)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const CUSTOM_FILTER_CODE = `import { useState } from 'react';
+import { DataTable } from 'invin-uix/ui/data-table';
+import { Checkbox } from 'invin-uix/ui/checkbox';
+
+const SEVERITIES = ['critical', 'high', 'medium', 'low'];
+
+function SeverityMultiSelectFilter({ filter, onFilterChange, onClear }) {
+  const selected = filter?.value ?? [];
+  const toggle = (value) => {
+    const next = selected.includes(value) ? selected.filter((v) => v !== value) : [...selected, value];
+    next.length === 0 ? onClear() : onFilterChange({ columnId: 'severity', operator: 'in', value: next });
+  };
+  return (
+    <div className="p-2 space-y-1.5 min-w-40">
+      {SEVERITIES.map((s) => (
+        <label key={s} className="flex items-center gap-2 text-[13px] capitalize cursor-pointer">
+          <Checkbox checked={selected.includes(s)} onCheckedChange={() => toggle(s)} />
+          {s}
+        </label>
+      ))}
+    </div>
+  );
+}
+
+const columns = [
+  { id: 'title', header: 'Title', accessor: 'title' },
+  {
+    id: 'severity',
+    header: 'Severity',
+    accessor: 'severity',
+    filterable: true,
+    cell: ({ value }) => <SeverityBadge value={value} />,
+    renderColumnFilter: (props) => <SeverityMultiSelectFilter {...props} />,
+  },
+];
+
+<DataTable columns={columns} data={incidents} rowKey="id" columnFilterable paginated={false} />`;
+
+function CustomColumnFilterExample() {
+  const [columnFilters, setColumnFilters] = useState([]);
+
+  const columns = useMemo(
+    () => [
+      { id: 'title', header: 'Title', accessor: 'title' },
+      {
+        id: 'severity',
+        header: 'Severity',
+        accessor: 'severity',
+        filterable: true,
+        cell: ({ value }) => <SeverityBadge value={value} />,
+        renderColumnFilter: ({ filter, onFilterChange, onClear }) => {
+          const selected = filter?.value ?? [];
+          const toggle = (value) => {
+            const next = selected.includes(value)
+              ? selected.filter((v) => v !== value)
+              : [...selected, value];
+            if (next.length === 0) onClear();
+            else onFilterChange({ columnId: 'severity', operator: 'in', value: next });
+          };
+          return (
+            <div className="min-w-40 space-y-1.5 p-2">
+              {['critical', 'high', 'medium', 'low'].map((s) => (
+                <label key={s} className="flex cursor-pointer items-center gap-2 text-[13px] capitalize">
+                  <Checkbox checked={selected.includes(s)} onCheckedChange={() => toggle(s)} />
+                  {s}
+                </label>
+              ))}
+            </div>
+          );
+        },
+      },
+      { id: 'status', header: 'Status', accessor: 'status', cell: ({ value }) => <StatusBadge value={value} /> },
+    ],
+    []
+  );
+
+  const filtered = useMemo(() => {
+    const severityFilter = columnFilters.find((f) => f.columnId === 'severity');
+    if (!severityFilter || !severityFilter.value?.length) return incidents;
+    return incidents.filter((row) => severityFilter.value.includes(row.severity));
+  }, [columnFilters]);
+
+  return (
+    <DataTable
+      columns={columns}
+      data={filtered}
+      rowKey="id"
+      columnFilterable
+      columnFilters={columnFilters}
+      onColumnFiltersChange={setColumnFilters}
+      paginated={false}
+    />
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 4 — VIEW MODE TOGGLE (showViewToggle / viewMode / onViewModeChange)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const VIEW_TOGGLE_CODE = `import { useState } from 'react';
+import { DataTable } from 'invin-uix/ui/data-table';
+import { Button } from 'invin-uix/ui/button';
+import { Card } from 'invin-uix/ui/card';
+import { List, GridFour } from 'invin-uix/ui/icons';
+
+const columns = [
+  { id: 'title', header: 'Title', accessor: 'title' },
+  { id: 'severity', header: 'Severity', accessor: 'severity', cell: ({ value }) => <SeverityBadge value={value} /> },
+  { id: 'assignee', header: 'Assignee', accessor: 'assignee' },
+];
+
+// showViewToggle only adds the list/grid toggle button to the toolbar — the table
+// itself always renders rows. For grid mode, branch before DataTable entirely and
+// render your own card layout off the same viewMode state:
+function IncidentsPanel() {
+  const [viewMode, setViewMode] = useState('list');
+
+  if (viewMode === 'grid') {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-end gap-1" role="group" aria-label="View mode">
+          <Button size="sm" variant="ghost" aria-pressed={false} onClick={() => setViewMode('list')}>
+            <List size={14} weight="bold" />
+          </Button>
+          <Button size="sm" variant="secondary" aria-pressed={true} onClick={() => setViewMode('grid')}>
+            <GridFour size={14} weight="bold" />
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {incidents.map((row) => (
+            <Card key={row.id} className="p-3">
+              <p className="m-0 text-[13px] font-semibold">{row.title}</p>
+              <SeverityBadge value={row.severity} />
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <DataTable
+      columns={columns}
+      data={incidents}
+      rowKey="id"
+      showViewToggle
+      viewMode={viewMode}
+      onViewModeChange={setViewMode}
+      paginated={false}
+    />
+  );
+}`;
+
+function ViewToggleExample() {
+  const [viewMode, setViewMode] = useState('list');
+
+  const columns = useMemo(
+    () => [
+      { id: 'title', header: 'Title', accessor: 'title' },
+      { id: 'severity', header: 'Severity', accessor: 'severity', cell: ({ value }) => <SeverityBadge value={value} /> },
+      { id: 'assignee', header: 'Assignee', accessor: 'assignee' },
+    ],
+    []
+  );
+
+  if (viewMode === 'grid') {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-end gap-1" role="group" aria-label="View mode">
+          <Button size="sm" variant="ghost" aria-pressed={false} onClick={() => setViewMode('list')}>
+            <List size={14} weight="bold" />
+          </Button>
+          <Button size="sm" variant="secondary" aria-pressed={true} onClick={() => setViewMode('grid')}>
+            <GridFour size={14} weight="bold" />
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {incidents.slice(0, 6).map((row) => (
+            <Card key={row.id} className="p-3">
+              <p className="m-0 text-[13px] font-semibold text-[var(--foreground)]">{row.title}</p>
+              <div className="mt-2 flex items-center gap-2">
+                <SeverityBadge value={row.severity} />
+                <span className="text-[12px] text-[var(--muted-foreground)]">{row.assignee}</span>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <DataTable
+      columns={columns}
+      data={incidents}
+      rowKey="id"
+      showViewToggle
+      viewMode={viewMode}
+      onViewModeChange={setViewMode}
+      paginated={false}
+    />
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // MAIN DEMO PAGE
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -187,6 +397,22 @@ export default function DataTableDemo() {
         <ToolbarExample />
       </PlaygroundSection>
 
+      <PlaygroundSection
+        title="Custom Column Filter UI"
+        description="Pass renderColumnFilter on a ColumnDef to replace the built-in filter popover with your own control — here a checkbox multi-select instead of the default single-value picker. Use when a column's values need multi-select, a date range, or any input shape the built-in filter doesn't cover."
+        code={CUSTOM_FILTER_CODE}
+      >
+        <CustomColumnFilterExample />
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="View Mode Toggle"
+        description="showViewToggle adds a list/grid toggle to the toolbar. The table only renders rows in list mode — in grid mode, render your own card layout keyed off the same viewMode state, so a table can offer a denser card view without maintaining two separate data-fetching paths."
+        code={VIEW_TOGGLE_CODE}
+      >
+        <ViewToggleExample />
+      </PlaygroundSection>
+
       <Separator />
 
       {/* ─── API Reference ──────────────────────────────────────── */}
@@ -217,6 +443,10 @@ export default function DataTableDemo() {
             { name: 'maxHeight', type: 'string', default: '—', description: 'Scrollable container max height' },
             { name: 'toolbar', type: 'ReactNode', default: '—', description: 'Custom toolbar content' },
             { name: 'toolbarPosition', type: "'top' | 'bottom' | 'both'", default: "'top'", description: 'Toolbar placement' },
+            { name: 'showViewToggle', type: 'boolean', default: 'false', description: "Adds a list/grid toggle button to the toolbar — the table itself still only renders rows; branch on viewMode to render your own grid" },
+            { name: 'viewMode', type: "'list' | 'grid'", default: '—', description: 'Controlled view mode, paired with onViewModeChange' },
+            { name: 'defaultViewMode', type: "'list' | 'grid'", default: "'list'", description: 'Uncontrolled initial view mode' },
+            { name: 'onViewModeChange', type: "(mode: 'list' | 'grid') => void", default: '—', description: 'Called when the user clicks the view toggle' },
             { name: 'rowClassName', type: 'string | (row, index) => string', default: '—', description: 'Per-row class name' },
             { name: 'getRowProps', type: '(row, index) => HTMLAttributes', default: '—', description: 'Extra props/attributes per row element' },
             { name: 'getCellProps', type: '(row, columnId, value, searchTerm) => HTMLAttributes', default: '—', description: 'Extra props per cell — use for cell-level background highlight on search match' },
@@ -458,6 +688,7 @@ export default function DataTableDemo() {
               { name: 'sortFn', type: '(a, b, dir) => number', default: '—', description: 'Custom comparator' },
               { name: 'filterable', type: 'boolean', default: 'false', description: 'Enable filtering for this column' },
               { name: 'filterConfig', type: 'ColumnFilterConfig', default: '—', description: 'Filter type, operators, and options' },
+              { name: 'renderColumnFilter', type: '(props: { column, filter, onFilterChange, onClear }) => ReactNode', default: '—', description: 'Replace the built-in filter popover with fully custom UI for this column' },
               { name: 'width / minWidth / maxWidth', type: 'string | number', default: '—', description: 'Column sizing' },
               { name: 'align', type: "'left' | 'center' | 'right'", default: "'left'", description: 'Cell text alignment' },
               { name: 'pin', type: "'left' | 'right'", default: '—', description: 'Default pin position' },

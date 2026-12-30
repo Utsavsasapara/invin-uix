@@ -11,7 +11,15 @@ import { StatusBadge } from 'invin-uix/ui/badge';
 import { Card } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
 import { Button } from 'invin-uix/ui/button';
-import { ShieldCheck } from 'invin-uix/ui/icons';
+import { ShieldCheck, Package, Cube, Cloud as CloudIcon, Key, Browser } from 'invin-uix/ui/icons';
+
+const bomCategories = [
+  { value: 'packages', label: 'Packages', count: 6443, icon: <Package weight="bold" style={{ width: 12, height: 12 }} /> },
+  { value: 'containers', label: 'Containers', count: 11800, icon: <Cube weight="bold" style={{ width: 12, height: 12 }} /> },
+  { value: 'cloud', label: 'Cloud', count: 3828, icon: <CloudIcon weight="bold" style={{ width: 12, height: 12 }} /> },
+  { value: 'crypto', label: 'Crypto', count: 47, icon: <Key weight="bold" style={{ width: 12, height: 12 }} /> },
+  { value: 'saas', label: 'SaaS', count: 31, icon: <Browser weight="bold" style={{ width: 12, height: 12 }} /> },
+];
 
 const assetStatuses = [
   { value: 'in-stock', label: 'In-Stock', count: 142, tone: 'info' },
@@ -44,6 +52,7 @@ export default function StatusFilterBarDemo() {
   const [search, setSearch] = useState('');
   const [reviewValue, setReviewValue] = useState('assigned');
   const [barLoading, setBarLoading] = useState(false);
+  const [bomCategory, setBomCategory] = useState(null);
 
   const filtered = sampleAssets.filter((row) => {
     const matchesStatus = triageStatuses.length === 0 || triageStatuses.includes(row.status);
@@ -245,6 +254,36 @@ const [barLoading, setBarLoading] = useState(false);
             {barLoading ? 'Refreshing…' : 'Refresh facets'}
           </Button>
         </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      <PlaygroundSection
+        title="Per-Item Icon (replaces the dot)"
+        description="Pass icon on a StatusFilterItem to swap its dot for a category icon — a compact inventory/BOM category bar is a common fit, where the icon identifies the asset type rather than a health or lifecycle tone."
+        code={`<StatusFilterBar
+  label="Category"
+  items={[
+    { value: 'packages', label: 'Packages', count: 6443, icon: <Package weight="bold" /> },
+    { value: 'containers', label: 'Containers', count: 11800, icon: <Cube weight="bold" /> },
+    { value: 'cloud', label: 'Cloud', count: 3828, icon: <Cloud weight="bold" /> },
+    { value: 'crypto', label: 'Crypto', count: 47, icon: <Key weight="bold" /> },
+    { value: 'saas', label: 'SaaS', count: 31, icon: <Browser weight="bold" /> },
+  ]}
+  showAllOption
+  allCount={6443 + 11800 + 3828 + 47 + 31}
+  value={category}
+  onValueChange={setCategory}
+/>`}
+      >
+        <StatusFilterBar
+          label="Category"
+          items={bomCategories}
+          showAllOption
+          allCount={bomCategories.reduce((sum, c) => sum + c.count, 0)}
+          value={bomCategory}
+          onValueChange={setBomCategory}
+        />
       </PlaygroundSection>
 
       <Separator variant="bold" />

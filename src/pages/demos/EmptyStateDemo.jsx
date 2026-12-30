@@ -72,6 +72,48 @@ export default function EmptyStateDemo() {
           action={<Button size="sm" variant="outline">Clear search</Button>}
         />
       </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      <PlaygroundSection
+        title="Minimal / Inline (icon={null}, size=&quot;sm&quot;)"
+        description="Pass icon={null} and size=&quot;sm&quot; for a bare, text-only empty state that fits inside a compact widget, card, or tab panel without the icon circle or generous padding competing for space. Pair with a subtle ghost-button action link instead of a solid button when the surrounding surface is already small."
+        code={`<EmptyState
+  icon={null}
+  size="sm"
+  title="No comments yet"
+  description="Be the first to leave a note on this item."
+  action={<Button size="sm" variant="ghost">Add a comment</Button>}
+/>`}
+      >
+        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3">
+            <EmptyState
+              icon={null}
+              size="sm"
+              title="No comments yet"
+              description="Be the first to leave a note on this item."
+              action={<Button size="sm" variant="ghost">Add a comment</Button>}
+            />
+          </div>
+          <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3">
+            <EmptyState
+              icon={null}
+              size="sm"
+              title="No linked tickets"
+              description="Connect a ticket to track remediation work."
+            />
+          </div>
+          <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3">
+            <EmptyState
+              icon={null}
+              size="sm"
+              title="Watchlist is empty"
+              action={<Button size="sm" variant="ghost">Browse assets</Button>}
+            />
+          </div>
+        </div>
+      </PlaygroundSection>
     </ComponentPage>
   );
 }

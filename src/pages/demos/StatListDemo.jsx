@@ -11,6 +11,14 @@ import { Button } from 'invin-uix/ui/button';
 import { Progress } from 'invin-uix/ui/progress';
 import { Separator } from 'invin-uix/ui/separator';
 import { Toaster, toast } from 'invin-uix/ui/toast';
+import { Buildings, Users, ShieldCheck } from 'invin-uix/ui/icons';
+
+const topCountriesItems = [
+  { id: 'us', label: 'United States', value: '42%' },
+  { id: 'in', label: 'India', value: '18%' },
+  { id: 'de', label: 'Germany', value: '11%' },
+  { id: 'gb', label: 'United Kingdom', value: '9%' },
+];
 
 const grcOverviewItems = [
   {
@@ -87,7 +95,7 @@ export default function StatListDemo() {
           { name: 'showEmpty', type: 'boolean', label: 'Empty state', default: false },
         ]}
       >
-        {(props) => (
+        {(props, updateProp) => (
           <div className="w-full max-w-xl">
             <StatList
               card={props.card}
@@ -95,7 +103,10 @@ export default function StatListDemo() {
               loading={props.loading}
               loadingRows={3}
               error={props.showError ? 'Unable to load governance metrics.' : undefined}
-              onRetry={() => toast({ title: 'Retrying…', description: 'Re-fetching governance metrics.', variant: 'info' })}
+              onRetry={() => {
+                toast({ title: 'Retrying…', description: 'Re-fetching governance metrics.', variant: 'info' });
+                updateProp('showError', false);
+              }}
               emptyMessage="No governance metrics recorded yet."
               title="GRC Overview"
               tooltip="Summary across policy, risk, and compliance modules."
@@ -308,6 +319,161 @@ const handleRetry = () => {
 
       <Separator variant="bold" />
 
+      <PlaygroundSection
+        title="Leading Icon, Chevron & Footer"
+        description="Add icon for a leading glyph per row, showChevron to hint that a row drills into detail, and a card-level footer slot (with a top divider) for a 'View all' link below the rows."
+        code={`import { StatList } from 'invin-uix/ui/stat-list';
+import { Buildings, Users, ShieldCheck } from 'invin-uix/ui/icons';
+
+const workspaces = [
+  {
+    id: 'acme',
+    icon: <Buildings size={16} weight="bold" />,
+    label: 'Acme Corp',
+    description: '128 members',
+    value: '98%',
+    tone: 'success',
+    showChevron: true,
+    onClick: () => openWorkspace('acme'),
+  },
+  {
+    id: 'globex',
+    icon: <Users size={16} weight="bold" />,
+    label: 'Globex Inc',
+    description: '64 members',
+    value: '72%',
+    tone: 'warning',
+    showChevron: true,
+    onClick: () => openWorkspace('globex'),
+  },
+  {
+    id: 'initech',
+    icon: <ShieldCheck size={16} weight="bold" />,
+    label: 'Initech',
+    description: '12 members',
+    value: '100%',
+    tone: 'success',
+    showChevron: true,
+    onClick: () => openWorkspace('initech'),
+  },
+];
+
+<StatList
+  card
+  title="Workspaces"
+  items={workspaces}
+  footer={<a href="/workspaces">View all workspaces</a>}
+/>`}
+      >
+        <div className="w-full max-w-xl">
+          <StatList
+            card
+            title="Workspaces"
+            items={[
+              {
+                id: 'acme',
+                icon: <Buildings size={16} weight="bold" />,
+                label: 'Acme Corp',
+                description: '128 members',
+                value: '98%',
+                tone: 'success',
+                showChevron: true,
+                onClick: () => toast({ title: 'Opening Acme Corp…', variant: 'info' }),
+              },
+              {
+                id: 'globex',
+                icon: <Users size={16} weight="bold" />,
+                label: 'Globex Inc',
+                description: '64 members',
+                value: '72%',
+                tone: 'warning',
+                showChevron: true,
+                onClick: () => toast({ title: 'Opening Globex Inc…', variant: 'info' }),
+              },
+              {
+                id: 'initech',
+                icon: <ShieldCheck size={16} weight="bold" />,
+                label: 'Initech',
+                description: '12 members',
+                value: '100%',
+                tone: 'success',
+                showChevron: true,
+                onClick: () => toast({ title: 'Opening Initech…', variant: 'info' }),
+              },
+            ]}
+            footer={
+              <a href="#" className="text-[length:var(--text-label)] text-[var(--accent)] underline underline-offset-2">
+                View all workspaces
+              </a>
+            }
+          />
+        </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      {/* ─── Rank Badges & Row Actions ──────────────────────────── */}
+      <PlaygroundSection
+        title="Rank Badges & Row Actions"
+        description="Set showRank for a leading rank badge (1, 2, 3…), using item.rank when set, else list position — mirrors ProgressBarList's showRank for API consistency across the two ranked-list components. Set per-item actions for a secondary row of controls (e.g. Acknowledge + a link); on interactive rows actions renders as a sibling outside the row's own <a>/<button>, so no interactive element nests inside another."
+        code={`import { StatList } from 'invin-uix/ui/stat-list';
+import { Button } from 'invin-uix/ui/button';
+
+const topCountries = [
+  { id: 'us', label: 'United States', value: '42%' },
+  { id: 'in', label: 'India', value: '18%' },
+  { id: 'de', label: 'Germany', value: '11%' },
+  { id: 'gb', label: 'United Kingdom', value: '9%' },
+];
+
+<StatList card title="Top Countries by Traffic" showRank items={topCountries} />
+
+<StatList
+  card
+  title="Open Incidents"
+  items={[
+    {
+      id: 'incident-42',
+      label: 'Checkout service returning 500s',
+      value: 'P1',
+      tone: 'destructive',
+      href: '/incidents/42',
+      actions: (
+        <>
+          <Button size="sm">Acknowledge</Button>
+          <a href="/incidents/42/runbook">View runbook</a>
+        </>
+      ),
+    },
+  ]}
+/>`}
+      >
+        <div className="w-full max-w-xl space-y-4">
+          <StatList card title="Top Countries by Traffic" showRank items={topCountriesItems} />
+          <StatList
+            card
+            title="Open Incidents"
+            items={[
+              {
+                id: 'incident-42',
+                label: 'Checkout service returning 500s',
+                value: 'P1',
+                tone: 'destructive',
+                href: '#',
+                actions: (
+                  <>
+                    <Button size="sm" onClick={() => toast({ title: 'Acknowledged', variant: 'success' })}>Acknowledge</Button>
+                    <a href="#" className="text-[length:var(--text-caption)] text-[var(--accent)] underline underline-offset-2">View runbook</a>
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
       <PropsTable
         title="StatList Props"
         props={[
@@ -323,6 +489,8 @@ const handleRetry = () => {
           { name: 'error', type: 'ReactNode', default: '—', description: 'Error alert displayed instead of rows when a request fails.' },
           { name: 'onRetry', type: '() => void', default: '—', description: 'Retry action shown inside the error alert.' },
           { name: 'emptyMessage', type: 'ReactNode', default: "'No metrics available.'", description: 'Shown when items is an empty array.' },
+          { name: 'footer', type: 'ReactNode', default: '—', description: 'Card-level slot below the rows, with a top divider (e.g. a "View all" link).' },
+          { name: 'showRank', type: 'boolean', default: 'false', description: 'Show a leading rank badge (1, 2, 3…) on every row, using item.rank when set.' },
         ]}
       />
 
@@ -337,11 +505,15 @@ const handleRetry = () => {
           { name: 'tooltip', type: 'ReactNode', default: '—', description: 'Info icon tooltip beside the label.' },
           { name: 'tone', type: "'default' | 'accent' | 'success' | 'warning' | 'destructive' | 'info'", default: "'default'", description: 'Semantic color tone for the value.' },
           { name: 'badge', type: 'ReactNode', default: '—', description: 'Badge rendered beside the label.' },
+          { name: 'icon', type: 'ReactNode', default: '—', description: 'Leading icon shown before the label.' },
+          { name: 'showChevron', type: 'boolean', default: 'false', description: 'Show a trailing chevron for interactive rows (href or onClick).' },
           { name: 'trailing', type: 'ReactNode', default: '—', description: 'Custom content rendered below the value (e.g. an inline Progress bar).' },
           { name: 'href', type: 'string', default: '—', description: 'Navigation link — renders the row as an accessible <a>.' },
           { name: 'target / rel', type: 'string', default: '—', description: 'Anchor target/rel, used only when href is set.' },
           { name: 'onClick', type: '() => void', default: '—', description: 'Makes the row an accessible <button> when href is not set.' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables row interaction.' },
+          { name: 'rank', type: 'number', default: '—', description: 'Explicit rank badge number — falls back to list position when showRank is set on StatList.' },
+          { name: 'actions', type: 'ReactNode', default: '—', description: 'Secondary controls rendered outside any interactive href/onClick wrapper.' },
         ]}
       />
     </ComponentPage>

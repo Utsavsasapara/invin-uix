@@ -9,6 +9,9 @@ import { Button } from 'invin-uix/ui/button';
 export default function DatePickerDemo() {
   const [date, setDate] = useState(null);
   const [range, setRange] = useState({ from: null, to: null });
+  const [filterStart, setFilterStart] = useState(null);
+  const [filterEnd, setFilterEnd] = useState(null);
+  const [appliedFilter, setAppliedFilter] = useState(null);
   const presets = useMemo(() => {
     const today = new Date();
     return [
@@ -72,6 +75,7 @@ export default function DatePickerDemo() {
             { name: 'toPlaceholder', type: 'string', default: "'To'", description: 'Placeholder for the end field' },
             { name: 'captionLayout', type: "'label' | 'dropdown'", default: "'label'", description: 'Month/year nav style in the popover calendar' },
             { name: 'presets', type: '{ label, range }[]', default: '—', description: 'Quick-select shortcuts shown beside the calendar' },
+            { name: 'inlinePresets', type: 'boolean', default: 'false', description: 'Show presets as a pill row below the input instead of inside the popover' },
             { name: 'parseDate', type: '(text: string) => Date | null', default: 'ISO yyyy-MM-dd, then new Date(text)', description: 'Custom typed-text parser' },
             { name: 'locale', type: 'string', default: "'en-US'", description: 'BCP 47 locale for calendar + default format' },
             { name: 'weekStartsOn', type: '0 | 1 | 2 | 3 | 4 | 5 | 6', default: '0', description: 'First day of week in the popover calendar' },
@@ -228,6 +232,23 @@ export default function DatePickerDemo() {
         </div>
       </PlaygroundSection>
 
+      {/* ─── Inline presets ─────────────────────────────────────── */}
+      <PlaygroundSection
+        title="Inline presets"
+        description="Set inlinePresets to show the same shortcuts as a row of pill buttons directly below the input instead of inside the popover — keeps common ranges visible without opening the calendar."
+        code={`<DateRangePicker
+  value={range}
+  onChange={setRange}
+  presets={presets}
+  inlinePresets
+/>`}
+      >
+        <div className="space-y-2 w-full max-w-md">
+          <Label>Report range</Label>
+          <DateRangePicker value={range} onChange={setRange} presets={presets} inlinePresets />
+        </div>
+      </PlaygroundSection>
+
       <Separator variant="bold" />
 
       {/* ─── Use Cases ──────────────────────────────────────────── */}
@@ -255,23 +276,42 @@ export default function DatePickerDemo() {
 
       <PlaygroundSection
         title="Filter by date"
-        description="Date range filter for reports or analytics."
-        code={`<div className="flex gap-2 items-end">
+        description="Date range filter for reports or analytics — pick both dates, then Apply to run the filter."
+        code={`const [start, setStart] = useState(null);
+const [end, setEnd] = useState(null);
+const [appliedFilter, setAppliedFilter] = useState(null);
+
+<div className="flex gap-2 items-end">
   <DatePicker value={start} onChange={setStart} placeholder="From" />
   <DatePicker value={end} onChange={setEnd} placeholder="To" />
-  <Button size="sm">Apply</Button>
+  <Button size="sm" disabled={!start || !end} onClick={() => setAppliedFilter({ start, end })}>
+    Apply
+  </Button>
 </div>`}
       >
-        <div className="flex flex-wrap gap-2 items-end">
-          <div className="space-y-1.5">
-            <Label>From</Label>
-            <DatePicker value={null} onChange={() => {}} placeholder="Start date" />
+        <div className="w-full space-y-2">
+          <div className="flex flex-wrap gap-2 items-end">
+            <div className="space-y-1.5">
+              <Label>From</Label>
+              <DatePicker value={filterStart} onChange={setFilterStart} placeholder="Start date" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>To</Label>
+              <DatePicker value={filterEnd} onChange={setFilterEnd} placeholder="End date" />
+            </div>
+            <Button
+              size="sm"
+              disabled={!filterStart || !filterEnd}
+              onClick={() => setAppliedFilter({ start: filterStart, end: filterEnd })}
+            >
+              Apply
+            </Button>
           </div>
-          <div className="space-y-1.5">
-            <Label>To</Label>
-            <DatePicker value={null} onChange={() => {}} placeholder="End date" />
-          </div>
-          <Button size="sm">Apply</Button>
+          <p className="text-[length:var(--text-label)] text-[var(--muted-foreground)]">
+            {appliedFilter
+              ? `Filtering ${appliedFilter.start.toLocaleDateString()} – ${appliedFilter.end.toLocaleDateString()}`
+              : 'Pick a start and end date, then click Apply.'}
+          </p>
         </div>
       </PlaygroundSection>
 

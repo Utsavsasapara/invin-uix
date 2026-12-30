@@ -91,6 +91,8 @@ export default function SearchInputDemo() {
           { name: 'success', type: 'string', default: '—', description: 'Success message (green border + message below)' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the input' },
           { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Input size' },
+          { name: 'shortcut', type: 'string', default: '—', description: "Renders a Kbd chip (e.g. '/' or 'Ctrl+K') at the right edge while empty" },
+          { name: 'focusOnShortcut', type: 'boolean', default: 'false', description: 'Pressing / or Cmd/Ctrl+K anywhere focuses this input (ignored while typing in another editable element)' },
         ]}
       />
 
@@ -283,6 +285,26 @@ export default function SearchInputDemo() {
           </div>
         </DemoCard>
       </DemoGrid>
+
+      <Separator variant="bold" />
+
+      {/* ─── Keyboard Shortcut Hint & Focus (v1.5.1) ───────────────── */}
+      <PlaygroundSection
+        title="Keyboard Shortcut Hint & Global Focus"
+        description="Pass shortcut to show a Kbd chip hinting at a focus key while the input is empty (it hides once a value is typed, since the clear button takes its place). Add focusOnShortcut so pressing / or Cmd/Ctrl+K anywhere on the page focuses this input — ignoring keypresses while focus is already inside another input, textarea, select, or contenteditable element. Use this for a page-level 'jump to search' pattern."
+        code={`<SearchInput
+  shortcut="/"
+  focusOnShortcut
+  placeholder="Search everything..."
+/>`}
+      >
+        <div className="w-full max-w-md space-y-2">
+          <SearchInput shortcut="/" focusOnShortcut placeholder="Search everything..." />
+          <p className="text-[11px] text-[var(--muted-foreground)]">
+            Click outside this input, then press <code className="bg-[var(--secondary)] px-1 py-0.5 rounded">/</code> or <code className="bg-[var(--secondary)] px-1 py-0.5 rounded">Ctrl/Cmd+K</code> to focus it.
+          </p>
+        </div>
+      </PlaygroundSection>
 
     </ComponentPage>
   );

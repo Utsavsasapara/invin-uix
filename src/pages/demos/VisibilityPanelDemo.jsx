@@ -51,6 +51,53 @@ const initialItems = [
   { id: 'secrets', label: 'API Keys', icon: <Lock size={14} weight="bold" />, metric: '14 active' },
 ];
 
+const LARGE_COLUMN_GROUPS = [
+  { id: 'assetName', label: 'Asset Name', group: 'Identity', disabled: true, lockedReason: 'Primary identifier — cannot be hidden.' },
+  { id: 'hostname', label: 'Hostname', group: 'Identity' },
+  { id: 'ipAddress', label: 'IP Address', group: 'Identity' },
+  { id: 'macAddress', label: 'MAC Address', group: 'Identity' },
+  { id: 'os', label: 'Operating System', group: 'Identity' },
+  { id: 'domain', label: 'Domain', group: 'Identity' },
+  { id: 'severity', label: 'Severity', group: 'Risk', disabled: true, lockedReason: 'Required for the default risk sort order.' },
+  {
+    id: 'riskScoring',
+    label: 'Risk Scoring',
+    group: 'Risk',
+    children: [
+      { id: 'cvss', label: 'CVSS Score', description: 'Base severity score (0–10)' },
+      { id: 'epss', label: 'EPSS Score', description: 'Predicted exploitation probability' },
+    ],
+  },
+  { id: 'exploitAvailable', label: 'Exploit Available', group: 'Risk' },
+  { id: 'cveCount', label: 'CVE Count', group: 'Risk' },
+  { id: 'exposureType', label: 'Exposure Type', group: 'Risk' },
+  { id: 'firstSeen', label: 'First Seen', group: 'Risk' },
+  { id: 'owner', label: 'Owner', group: 'Ownership' },
+  { id: 'team', label: 'Team', group: 'Ownership' },
+  { id: 'businessUnit', label: 'Business Unit', group: 'Ownership' },
+  { id: 'environment', label: 'Environment', group: 'Ownership' },
+  { id: 'tags', label: 'Tags', group: 'Ownership' },
+  { id: 'notes', label: 'Notes', group: 'Ownership' },
+  { id: 'vlan', label: 'VLAN', group: 'Network' },
+  { id: 'subnet', label: 'Subnet', group: 'Network' },
+  { id: 'region', label: 'Region', group: 'Network' },
+  { id: 'datacenter', label: 'Datacenter', group: 'Network' },
+  { id: 'zone', label: 'Zone', group: 'Network' },
+  { id: 'gateway', label: 'Gateway', group: 'Network' },
+  { id: 'createdAt', label: 'Created At', group: 'Metadata' },
+  { id: 'updatedAt', label: 'Updated At', group: 'Metadata' },
+  { id: 'lastScanned', label: 'Last Scanned', group: 'Metadata' },
+  { id: 'source', label: 'Source', group: 'Metadata' },
+  { id: 'confidence', label: 'Confidence', group: 'Metadata' },
+];
+
+const LARGE_COLUMN_DEFAULTS = Object.fromEntries(
+  LARGE_COLUMN_GROUPS.flatMap((item) => [
+    [item.id, !['macAddress', 'gateway', 'notes', 'confidence'].includes(item.id)],
+    ...(item.children ?? []).map((c) => [c.id, true]),
+  ])
+);
+
 const DEFAULT_VISIBILITY = {
   aws: true,
   azure: true,
@@ -95,6 +142,8 @@ export default function VisibilityPanelDemo() {
     ip: false,
     updated: true,
   });
+
+  const [largeColumnVisibility, setLargeColumnVisibility] = useState(LARGE_COLUMN_DEFAULTS);
 
   const [notifPrefs, setNotifPrefs] = useState({
     security: true,
@@ -513,6 +562,63 @@ function CustomRenderPanel() {
                 setSavingCustomRender(false);
               }, 700);
             }}
+          />
+        </div>
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
+      <PlaygroundSection
+        title="Large Grouped Column Picker (5 Groups, 29 Items)"
+        description="A real-scale column picker — 29 columns across 5 groups (Identity, Risk, Ownership, Network, Metadata), one collapsible parent with 2 sub-columns, 2 locked required columns, and a capped list height so the panel scrolls internally instead of overflowing the viewport on mobile. The header's live count updates as you toggle; Save commits as a draft, Reset restores the defaults."
+        code={`import { useState } from 'react';
+import { VisibilityPanel } from 'invin-uix/ui/visibility-panel';
+
+const COLUMN_GROUPS = [
+  { id: 'assetName', label: 'Asset Name', group: 'Identity', disabled: true, lockedReason: 'Primary identifier — cannot be hidden.' },
+  { id: 'hostname', label: 'Hostname', group: 'Identity' },
+  // ...29 total columns across 5 groups
+  {
+    id: 'riskScoring',
+    label: 'Risk Scoring',
+    group: 'Risk',
+    children: [
+      { id: 'cvss', label: 'CVSS Score', description: 'Base severity score (0–10)' },
+      { id: 'epss', label: 'EPSS Score', description: 'Predicted exploitation probability' },
+    ],
+  },
+  { id: 'severity', label: 'Severity', group: 'Risk', disabled: true, lockedReason: 'Required for the default risk sort order.' },
+];
+
+const [visibility, setVisibility] = useState(DEFAULT_COLUMN_VISIBILITY);
+
+<VisibilityPanel
+  items={COLUMN_GROUPS}
+  value={visibility}
+  labels={{ title: 'Table Columns', formatCount: (v, t) => \`\${v}/\${t} columns\` }}
+  searchable
+  showSelectAll
+  showCancel
+  maxListHeight="50vh"
+  onSave={setVisibility}
+  onReset={() => setVisibility(DEFAULT_COLUMN_VISIBILITY)}
+/>`}
+      >
+        <div className="w-full max-w-lg">
+          <VisibilityPanel
+            items={LARGE_COLUMN_GROUPS}
+            value={largeColumnVisibility}
+            labels={{
+              title: 'Table Columns',
+              searchPlaceholder: 'Filter columns…',
+              formatCount: (v, t) => `${v}/${t} columns`,
+            }}
+            searchable
+            showSelectAll
+            showCancel
+            maxListHeight="50vh"
+            onSave={setLargeColumnVisibility}
+            onReset={() => setLargeColumnVisibility(LARGE_COLUMN_DEFAULTS)}
           />
         </div>
       </PlaygroundSection>

@@ -3,7 +3,11 @@ import { ComponentPage, PlaygroundSection, PropsTable } from '../../components/P
 import { DataTable } from 'invin-uix/ui/data-table';
 import { Button } from 'invin-uix/ui/button';
 import { Toaster, toast } from 'invin-uix/ui/toast';
-import { CheckCircle, PencilSimple, Trash, Archive, UserCircle } from 'invin-uix/ui/icons';
+import { CheckCircle, PencilSimple, Trash, Archive, UserCircle, Tag } from 'invin-uix/ui/icons';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from 'invin-uix/ui/dialog';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from 'invin-uix/ui/select';
+import { Textarea } from 'invin-uix/ui/textarea';
+import { Label } from 'invin-uix/ui/label';
 import { incidents, incidentColumns } from './dataTableShared.jsx';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -270,6 +274,7 @@ function CustomizationExample() {
     customBar:       { label: 'Custom actions bar',  bulkActionsClassName: 'bg-[var(--accent)]/10 border-b border-[var(--accent)]/20' },
   };
 
+  // eslint-disable-next-line no-unused-vars
   const { label: _l, ...props } = variants[variant];
 
   const bulkActions = useMemo(() => [
@@ -342,8 +347,6 @@ const bulkActions = [
 function BulkActionsExample() {
   const [selectedKeys, setSelectedKeys] = useState([]);
 
-  const selectedRows = incidents.filter(r => selectedKeys.includes(r.id));
-
   const bulkActions = useMemo(() => [
     { id: 'resolve', label: 'Mark resolved', icon: <CheckCircle size={14} weight="bold" />,
       onClick: (rows) => { toast({ title: `Resolved ${rows.length}` }); setSelectedKeys([]); } },
@@ -378,6 +381,166 @@ function BulkActionsExample() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 7 — BULK ACTION OPENING A CONFIRMATION DIALOG (no BulkActionBar needed)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const SET_STATUS_DIALOG_CODE = `import { useState } from 'react';
+import { DataTable } from 'invin-uix/ui/data-table';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter } from 'invin-uix/ui/dialog';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from 'invin-uix/ui/select';
+import { Textarea } from 'invin-uix/ui/textarea';
+import { Button } from 'invin-uix/ui/button';
+
+// A BulkAction.onClick is just a function — it can open any consumer-owned
+// dialog. No separate "BulkActionBar" component is needed for this.
+function SetStatusTable() {
+  const [selectedKeys, setSelectedKeys] = useState([]);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [pendingRows, setPendingRows] = useState([]);
+  const [status, setStatus] = useState('resolved');
+  const [note, setNote] = useState('');
+
+  const bulkActions = [
+    {
+      id: 'set-status',
+      label: 'Set status',
+      icon: <Tag size={14} weight="bold" />,
+      onClick: (rows) => { setPendingRows(rows); setDialogOpen(true); },
+    },
+  ];
+
+  const confirmStatusChange = () => {
+    // ...call your API with pendingRows, status, note
+    setDialogOpen(false);
+    setSelectedKeys([]);
+    setNote('');
+  };
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        data={data}
+        rowKey="id"
+        selectable
+        selectedKeys={selectedKeys}
+        onSelectionChange={setSelectedKeys}
+        bulkActions={bulkActions}
+        paginated={false}
+      />
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set status</DialogTitle>
+            <DialogDescription>
+              Update status for {pendingRows.length} selected incident(s).
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody className="space-y-3">
+            <Select value={status} onValueChange={setStatus}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="resolved">Resolved</SelectItem>
+                <SelectItem value="in-progress">In Progress</SelectItem>
+                <SelectItem value="wont-fix">Won't Fix</SelectItem>
+              </SelectContent>
+            </Select>
+            <Textarea
+              placeholder="Add an optional note…"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </DialogBody>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+            <Button onClick={confirmStatusChange}>Apply to {pendingRows.length} row(s)</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}`;
+
+function SetStatusExample() {
+  const [selectedKeys, setSelectedKeys] = useState([]);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [pendingRows, setPendingRows] = useState([]);
+  const [status, setStatus] = useState('resolved');
+  const [note, setNote] = useState('');
+
+  const bulkActions = useMemo(() => [
+    {
+      id: 'set-status',
+      label: 'Set status',
+      icon: <Tag size={14} weight="bold" />,
+      onClick: (rows) => { setPendingRows(rows); setDialogOpen(true); },
+    },
+  ], []);
+
+  const confirmStatusChange = () => {
+    toast({ title: `Set ${pendingRows.length} incident(s) to "${status}"`, variant: 'success' });
+    setDialogOpen(false);
+    setSelectedKeys([]);
+    setNote('');
+  };
+
+  return (
+    <div className="space-y-2">
+      <p className="text-caption text-[var(--muted-foreground)]">
+        "Set status" is a plain <code>BulkAction</code> whose <code>onClick</code> opens a consumer-owned <code>Dialog</code> — a Select plus an optional note — proving rich modal workflows need no separate BulkActionBar component.
+      </p>
+      <DataTable
+        columns={incidentColumns()}
+        data={incidents}
+        rowKey="id"
+        selectable
+        selectedKeys={selectedKeys}
+        onSelectionChange={setSelectedKeys}
+        bulkActions={bulkActions}
+        paginated={false}
+      />
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set status</DialogTitle>
+            <DialogDescription>
+              Update status for {pendingRows.length} selected incident(s).
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody className="space-y-3">
+            <div className="space-y-1.5">
+              <Label>Status</Label>
+              <Select value={status} onValueChange={setStatus}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="resolved">Resolved</SelectItem>
+                  <SelectItem value="in-progress">In Progress</SelectItem>
+                  <SelectItem value="wont-fix">Won't Fix</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Note (optional)</Label>
+              <Textarea
+                placeholder="Add context for this change…"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+            </div>
+          </DialogBody>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+            <Button onClick={confirmStatusChange}>Apply to {pendingRows.length} row(s)</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // MAIN DEMO PAGE
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -394,6 +557,10 @@ export default function DataTableSelectionDemo() {
         <MultiSelectExample />
       </PlaygroundSection>
 
+      <PlaygroundSection title="Single Selection" description="selectionMode=&quot;single&quot; renders radio buttons instead of checkboxes — only one row active at a time, no select-all header." code={SINGLE_SELECT_CODE}>
+        <SingleSelectExample />
+      </PlaygroundSection>
+
       <PlaygroundSection title="Click-to-Select" description="showSelectionColumn={false} removes the checkbox column — users select by clicking the row. Useful for master-detail or selection-driven UI." code={CLICK_SELECT_CODE}>
         <ClickSelectExample />
       </PlaygroundSection>
@@ -408,6 +575,10 @@ export default function DataTableSelectionDemo() {
 
       <PlaygroundSection title="Bulk Action Features" description="Each BulkAction can be disabled (boolean or function), styled with className, and set to variant='destructive' for the red error style." code={BULK_ACTIONS_CODE}>
         <BulkActionsExample />
+      </PlaygroundSection>
+
+      <PlaygroundSection title="Bulk Action → Confirmation Dialog" description="A BulkAction.onClick is a plain function, so it can open any consumer-owned Dialog — here a 'Set status' workflow with a Select and an optional note. No separate BulkActionBar component is needed for rich modal flows like this." code={SET_STATUS_DIALOG_CODE}>
+        <SetStatusExample />
       </PlaygroundSection>
 
       <div className="space-y-8">

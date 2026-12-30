@@ -13,6 +13,7 @@ import { Separator } from 'invin-uix/ui/separator';
 import { Cloud, Database, HardDrives } from 'invin-uix/ui/icons';
 import { Button } from 'invin-uix/ui/button';
 import { Switch } from 'invin-uix/ui/switch';
+import { SearchInput } from 'invin-uix/ui/search-input';
 
 const sources = [
   {
@@ -56,6 +57,7 @@ export default function BreakdownPanelDemo() {
   const [selectedSourceId, setSelectedSourceId] = useState('vmware');
   const [showLoading, setShowLoading] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [sourceQuery, setSourceQuery] = useState('');
 
   return (
     <ComponentPage
@@ -266,6 +268,38 @@ const [error, setError] = useState(false);
 
       <Separator variant="bold" />
 
+      <PlaygroundSection
+        title="Sidebar Header Slot"
+        description="Pass sidebarHeader to add a search input, segmented filter, or any other control above the source selector list — useful when a panel has many sources to scan."
+        code={`import { useState } from 'react';
+import { BreakdownPanel } from 'invin-uix/ui/breakdown-panel';
+import { SearchInput } from 'invin-uix/ui/search-input';
+
+const [query, setQuery] = useState('');
+const filtered = sources.filter((s) => s.name.toLowerCase().includes(query.toLowerCase()));
+
+<BreakdownPanel
+  sources={filtered}
+  sidebarHeader={
+    <SearchInput value={query} onChange={setQuery} placeholder="Filter sources..." size="sm" />
+  }
+/>`}
+      >
+        <BreakdownPanel
+          sources={sources.filter((s) => s.name.toLowerCase().includes(sourceQuery.toLowerCase()))}
+          sidebarHeader={
+            <SearchInput
+              value={sourceQuery}
+              onChange={setSourceQuery}
+              placeholder="Filter sources..."
+              size="sm"
+            />
+          }
+        />
+      </PlaygroundSection>
+
+      <Separator variant="bold" />
+
       <PropsTable
         props={[
           { name: 'sources', type: 'BreakdownSourceItem[]', default: '[]', description: 'Selectable sources with covered/remaining counts and a metric breakdown', required: true },
@@ -277,6 +311,7 @@ const [error, setError] = useState(false);
           { name: 'onValueChange', type: '(sourceId) => void', default: '—', description: 'Called when user selects a source card' },
           { name: 'primaryLabel / secondaryLabel', type: 'string', default: "'Covered' / 'Remaining'", description: "Legend labels for the default detail pane's dual ProgressBarList" },
           { name: 'sourcesHeading', type: 'ReactNode', default: "'Select an item to inspect details'", description: 'Label shown above the source selector list' },
+          { name: 'sidebarHeader', type: 'ReactNode', default: '—', description: 'Slot rendered above the source selector list (e.g. a search input or filter)' },
           { name: 'thresholds', type: '{ ok: number; warning: number }', default: '{ ok: 75, warning: 40 }', description: 'Percentage thresholds driving each source\u2019s tone' },
           { name: 'renderDetail', type: '(source) => ReactNode', default: '—', description: 'Replace the default dual ProgressBarList with a custom right-pane (Table, StatList, chart, etc.)' },
           { name: 'onAgentClick', type: '(agent, source) => void', default: '—', description: 'Makes metric breakdown rows clickable' },

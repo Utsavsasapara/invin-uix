@@ -41,6 +41,41 @@ export default function KpiCardDemo() {
           { name: 'selected', type: 'boolean', label: 'Selected', default: false },
           { name: 'loading', type: 'boolean', label: 'Loading', default: false },
           { name: 'disabled', type: 'boolean', label: 'Disabled', default: false },
+          { name: 'showTrend', type: 'boolean', label: 'Show Trend', default: true },
+          {
+            name: 'trendPosition',
+            label: 'Trend Position',
+            type: 'select',
+            default: 'below',
+            options: [
+              { value: 'below', label: 'Below' },
+              { value: 'inline', label: 'Inline' },
+            ]
+          },
+          {
+            name: 'trendVariant',
+            label: 'Trend Variant',
+            type: 'select',
+            default: 'text',
+            options: [
+              { value: 'text', label: 'Text' },
+              { value: 'pill', label: 'Pill' },
+            ]
+          },
+          {
+            name: 'iconTone',
+            label: 'Icon Tone',
+            type: 'select',
+            default: 'default',
+            options: [
+              { value: 'default', label: 'Default' },
+              { value: 'accent', label: 'Accent' },
+              { value: 'success', label: 'Success' },
+              { value: 'warning', label: 'Warning' },
+              { value: 'destructive', label: 'Destructive' },
+              { value: 'info', label: 'Info' },
+            ]
+          },
         ]}
       >
         {(props) => (
@@ -53,8 +88,14 @@ export default function KpiCardDemo() {
             loading={props.loading}
             disabled={props.disabled}
             variant={props.variant}
+            trend={props.showTrend ? { value: '+20.1% from last month', direction: 'up' } : undefined}
+            trendPosition={props.trendPosition}
+            trendVariant={props.trendVariant}
             onClick={props.disabled ? undefined : () => setLastAction('Playground card clicked')}
             icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />}
+            iconVariant="tile"
+            iconTone={props.iconTone}
+            iconPosition="leading"
           />
         )}
       </InteractiveDemo>
@@ -68,6 +109,8 @@ export default function KpiCardDemo() {
           { name: 'value', type: 'string', default: '—', description: 'Big number display value', required: true },
           { name: 'description', type: 'string', default: '—', description: 'Subtitle text below value' },
           { name: 'trend', type: "{ value: string; direction: 'up' | 'down' | 'neutral' }", default: '—', description: 'Trend indicator with value and direction' },
+          { name: 'trendPosition', type: "'below' | 'inline'", default: "'below'", description: 'Trend on its own line, or inline beside the value' },
+          { name: 'trendVariant', type: "'text' | 'pill'", default: "'text'", description: 'Colored text, or a tinted pill badge' },
           { name: 'icon', type: 'ReactNode', default: '—', description: 'Icon shown beside the label (top-right, or leading when iconPosition="leading")' },
           { name: 'iconVariant', type: "'muted' | 'tile'", default: "'muted'", description: 'Plain muted glyph, or a bordered tinted tile' },
           { name: 'iconTone', type: "'default' | 'accent' | 'success' | 'warning' | 'destructive' | 'info'", default: "'default'", description: 'Color tone applied when iconVariant="tile"' },
@@ -109,41 +152,41 @@ export default function KpiCardDemo() {
       <PlaygroundSection
         title="Dashboard Overview"
         description="Real-world dashboard pattern. Use description for context, accent to highlight important metrics."
-        code={`<KpiCard 
-  label="WORKFLOWS" 
-  value="11" 
-  description="Across the organization"
-  icon={<GitBranch weight="bold" size={16} />} 
+        code={`<KpiCard
+  label="DEPLOYMENTS"
+  value="9"
+  description="This week"
+  icon={<ChartLine weight="bold" size={16} />}
 />
-<KpiCard 
-  label="EXECUTIONS (30D)" 
-  value="5" 
+<KpiCard
+  label="EXECUTIONS (30D)"
+  value="5"
   description="Manual + triggered runs"
-  icon={<Lightning weight="bold" size={16} />} 
+  icon={<Lightning weight="bold" size={16} />}
 />
-<KpiCard 
-  label="INTEGRATIONS" 
-  value="18" 
+<KpiCard
+  label="INTEGRATIONS"
+  value="18"
   description="All currently active"
   accent
-  icon={<Link weight="bold" size={16} />} 
+  icon={<Link weight="bold" size={16} />}
 />
-<KpiCard 
-  label="USERS" 
-  value="4" 
+<KpiCard
+  label="USERS"
+  value="4"
   description="3 admins · 1 viewer"
-  icon={<Users weight="bold" size={16} />} 
+  icon={<Users weight="bold" size={16} />}
 />`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-          <KpiCard 
-            label="WORKFLOWS" 
-            value="11" 
-            description="Across the organization"
-            icon={<GitBranch weight="bold" style={{ width: 16, height: 16 }} />} 
+          <KpiCard
+            label="DEPLOYMENTS"
+            value="9"
+            description="This week"
+            icon={<ChartLine weight="bold" style={{ width: 16, height: 16 }} />}
           />
-          <KpiCard 
-            label="EXECUTIONS (30D)" 
+          <KpiCard
+            label="EXECUTIONS (30D)"
             value="5" 
             description="Manual + triggered runs"
             icon={<Lightning weight="bold" style={{ width: 16, height: 16 }} />} 
@@ -217,6 +260,57 @@ export default function KpiCardDemo() {
             value="$0" 
             trend={{ value: "No change", direction: "neutral" }}
             icon={<TrendUp weight="bold" style={{ width: 16, height: 16 }} />} 
+          />
+        </div>
+      </PlaygroundSection>
+
+      {/* ─── Trend Position & Variant ─────────────────────────── */}
+      <PlaygroundSection
+        title="Trend Position & Variant"
+        description="trendPosition places the trend on its own line below the value (default) or inline beside it — useful for dense dashboard grids. trendVariant switches between plain colored text (default) and a tinted pill badge."
+        code={`<KpiCard
+  label="Total Revenue"
+  value="$45,231"
+  trend={{ value: "+20.1%", direction: "up" }}
+  trendPosition="below"
+  trendVariant="text"
+/>
+<KpiCard
+  label="Active Users"
+  value="2,350"
+  trend={{ value: "+12.5%", direction: "up" }}
+  trendPosition="inline"
+  trendVariant="pill"
+/>
+<KpiCard
+  label="Churn Rate"
+  value="2.4%"
+  trend={{ value: "+0.3%", direction: "down" }}
+  trendPosition="inline"
+  trendVariant="pill"
+/>`}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+          <KpiCard
+            label="Total Revenue"
+            value="$45,231"
+            trend={{ value: "+20.1%", direction: "up" }}
+            trendPosition="below"
+            trendVariant="text"
+          />
+          <KpiCard
+            label="Active Users"
+            value="2,350"
+            trend={{ value: "+12.5%", direction: "up" }}
+            trendPosition="inline"
+            trendVariant="pill"
+          />
+          <KpiCard
+            label="Churn Rate"
+            value="2.4%"
+            trend={{ value: "+0.3%", direction: "down" }}
+            trendPosition="inline"
+            trendVariant="pill"
           />
         </div>
       </PlaygroundSection>
@@ -399,38 +493,49 @@ export default function KpiCardDemo() {
       <PlaygroundSection
         title="Clickable Cards"
         description="Add onClick handler for interactive cards. Cursor changes to pointer automatically."
-        code={`<KpiCard 
-  label="VIEW DETAILS" 
-  value="Click me" 
-  description="Opens detail panel"
-  onClick={() => handleClick()}
-  icon={<Link weight="bold" size={16} />} 
-/>`}
+        code={`function MetricCards() {
+  const [lastAction, setLastAction] = useState(null);
+
+  return (
+    <KpiCard
+      label="VIEW DETAILS"
+      value="Click me"
+      description="Opens detail panel"
+      onClick={() => setLastAction('Opened detail panel')}
+      icon={<Link weight="bold" size={16} />}
+    />
+  );
+}`}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-          <KpiCard 
-            label="VIEW DETAILS" 
-            value="Click me" 
-            description="Opens detail panel"
-            onClick={() => alert('Card clicked!')}
-            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
-          />
-          <KpiCard 
-            label="SELECTED METRIC" 
-            value="Active" 
-            description="Currently viewing"
-            selected
-            onClick={() => alert('Selected card clicked!')}
-            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
-          />
-          <KpiCard 
-            label="ACCENT METRIC" 
-            value="Highlighted" 
-            description="Important value"
-            accent
-            onClick={() => alert('Accent card clicked!')}
-            icon={<Link weight="bold" style={{ width: 16, height: 16 }} />} 
-          />
+        <div className="w-full space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+            <KpiCard
+              label="VIEW DETAILS"
+              value="Click me"
+              description="Opens detail panel"
+              onClick={() => setLastAction('Opened detail panel')}
+              icon={<Link weight="bold" style={{ width: 16, height: 16 }} />}
+            />
+            <KpiCard
+              label="SELECTED METRIC"
+              value="Active"
+              description="Currently viewing"
+              selected
+              onClick={() => setLastAction('Selected metric card clicked')}
+              icon={<Link weight="bold" style={{ width: 16, height: 16 }} />}
+            />
+            <KpiCard
+              label="ACCENT METRIC"
+              value="Highlighted"
+              description="Important value"
+              accent
+              onClick={() => setLastAction('Accent metric card clicked')}
+              icon={<Link weight="bold" style={{ width: 16, height: 16 }} />}
+            />
+          </div>
+          <p className="text-[length:var(--text-label)] text-[var(--muted-foreground)]">
+            {lastAction ? `Last action: ${lastAction}` : 'Click a card to see it respond here.'}
+          </p>
         </div>
       </PlaygroundSection>
 

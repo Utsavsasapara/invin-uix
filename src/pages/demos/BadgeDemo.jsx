@@ -5,7 +5,8 @@ import { Button } from 'invin-uix/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from 'invin-uix/ui/card';
 import { Separator } from 'invin-uix/ui/separator';
 import { Avatar, AvatarImage, AvatarFallback } from 'invin-uix/ui/avatar';
-import { Bell, Envelope, Star, Check, Lightning, User, Shield, Clock, Pulse, ArrowRight, Tag, X, Play, Pause, Warning, Trash, Gear, PaperPlaneTilt, XCircle } from 'invin-uix/ui/icons';
+import { Tooltip } from 'invin-uix/ui/tooltip';
+import { Bell, Envelope, Star, Check, Lightning, User, Shield, Clock, Pulse, ArrowRight, Tag, Gear } from 'invin-uix/ui/icons';
 import { useLibConfig } from '../../LibConfigContext.jsx';
 
 export default function BadgeDemo() {
@@ -734,6 +735,44 @@ services.map(s => <StatusBadge status={s.status} />)`}
                   >
                     {f.text}
                   </Badge>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </PlaygroundSection>
+
+      <PlaygroundSection
+        title="Provenance & Confidence Indicators"
+        description="Label each metric row with how its value was derived — outline for a directly measured fact, info for a value computed from a model, warning for a rough estimate — so readers don't mistake one for another. Pair with a Tooltip to explain the basis without cluttering the row. No new Badge variant is introduced; these reuse the existing semantic set."
+        code={`<Tooltip title="Pulled directly from the latest agent scan.">
+  <Badge variant="outline" size="sm">Measured</Badge>
+</Tooltip>
+
+<Tooltip title="Computed from CVSS + EPSS + asset criticality.">
+  <Badge variant="info" size="sm">Modeled</Badge>
+</Tooltip>
+
+<Tooltip title="Projected from the last 30 days of trend data.">
+  <Badge variant="warning" size="sm">Estimated</Badge>
+</Tooltip>`}
+      >
+        <Card>
+          <CardContent className="py-3">
+            <div className="space-y-3">
+              {[
+                { label: 'Open findings', value: '1,204', kind: 'Measured', variant: 'outline', basis: 'Pulled directly from the latest agent scan.' },
+                { label: 'Composite risk score', value: '72 / 100', kind: 'Modeled', variant: 'info', basis: 'Computed from CVSS + EPSS + asset criticality.' },
+                { label: 'Projected exposure (90d)', value: '$1.8M', kind: 'Estimated', variant: 'warning', basis: 'Projected from the last 30 days of trend data.' },
+              ].map((row) => (
+                <div key={row.label} className="flex items-center justify-between py-1">
+                  <div>
+                    <p className="text-[var(--foreground)] font-[500]">{row.label}</p>
+                    <p className="text-[11px] text-[var(--muted-foreground)]">{row.value}</p>
+                  </div>
+                  <Tooltip title={row.basis}>
+                    <Badge variant={row.variant} size="sm">{row.kind}</Badge>
+                  </Tooltip>
                 </div>
               ))}
             </div>

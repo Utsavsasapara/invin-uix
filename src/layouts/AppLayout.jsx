@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { Button } from 'invin-uix/ui/button';
 import { Badge } from 'invin-uix/ui/badge';
@@ -7,15 +7,15 @@ import { Sidebar } from 'invin-uix/ui/sidebar';
 import { Topbar } from 'invin-uix/ui/topbar';
 import { Menu } from 'invin-uix/ui/menu';
 import {
-  Sun, Moon, House, BookOpen, Package, ArrowSquareOut,
+  Sun, Moon, House, BookOpen, Package, Sparkle,
 } from 'invin-uix/ui/icons';
 import { useTheme } from '../useTheme.jsx';
 import { AppSwitcher } from '../components/AppSwitcher.jsx';
 import { useLibConfig } from '../LibConfigContext.jsx';
+import { hasUnseenWhatsNew, subscribeWhatsNewSeen } from '../lib/whatsNewSeen.js';
 
 // Import logos
 import logoFull from '../assets/main-logo-invinsense-for-darkMode.svg';
-import logoFullLightMode from '../assets/main-logo-invinsense-for-lightMode.svg';
 import logoSmall from '../assets/small-logo-soar.svg';
 
 const icon = (Icon) => <Icon weight="bold" style={{ width: 16, height: 16 }} />;
@@ -50,6 +50,11 @@ export default function AppLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const libConfig = useLibConfig();
+  const [hasUnseen, setHasUnseen] = useState(() => hasUnseenWhatsNew(libConfig.version));
+
+  useEffect(() => {
+    return subscribeWhatsNewSeen(() => setHasUnseen(hasUnseenWhatsNew(libConfig.version)));
+  }, [libConfig.version]);
 
   const activeKey = location.pathname === '/' ? '/' : location.pathname;
   const pageTitle = PAGE_TITLE[activeKey] ?? 'invin-uix';
@@ -97,6 +102,20 @@ export default function AppLayout() {
           }
           right={
             <div className="flex items-center gap-1">
+              <Tooltip title="What's New & Changelog">
+                <Button asChild variant="ghost" size="sm" className="relative">
+                  <Link to="/components?demo=whats-new" aria-label="What's New">
+                    <Sparkle weight="bold" style={{ width: 14, height: 14 }} />
+                    <span className="hidden md:inline">What&apos;s New</span>
+                    {hasUnseen && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                      />
+                    )}
+                  </Link>
+                </Button>
+              </Tooltip>
               <AppSwitcher />
               <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
                 <Button variant="ghost" size="icon-sm" onClick={() => toggleDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>

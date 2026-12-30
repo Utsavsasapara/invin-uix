@@ -15,11 +15,13 @@ import {
   CaretCircleRight, Table, ChartBar, MagnifyingGlass, Copy, BracketsCurly, List,
   Clock, Code, Terminal, Key, Keyboard, SlidersHorizontal, CalendarCheck, GitBranch, Timer,
   PencilSimple, Globe, At, ArrowsLeftRight, ChatCircle, Sparkle, Rows,
+  BookmarkSimple, ArrowUp, ArrowsClockwise,
 } from 'invin-uix/ui/icons';
 import { Tooltip } from 'invin-uix/ui/tooltip';
 import { useTheme } from '../useTheme.jsx';
 import { AppSwitcher } from '../components/AppSwitcher.jsx';
 import { useLibConfig } from '../LibConfigContext.jsx';
+import { hasUnseenWhatsNew, subscribeWhatsNewSeen } from '../lib/whatsNewSeen.js';
 
 // Import logos
 import logoFullDarkMode from '../assets/main-logo-invinsense-for-darkMode.svg';
@@ -30,6 +32,7 @@ import logoSmall from '../assets/small-logo-invinsense.svg';
 
 // Getting Started
 const GettingStartedDemo = lazy(() => import('./demos/GettingStartedDemo.jsx'));
+const WhatsNewDemo = lazy(() => import('./demos/WhatsNewDemo.jsx'));
 const UIGuideV2 = lazy(() => import('./demos/UIGuideV2.jsx'));
 const ShowcaseDemo = lazy(() => import('./demos/ShowcaseDemo.jsx'));
 
@@ -199,6 +202,21 @@ const PreviewCardDemo = lazy(() => import('./demos/PreviewCardDemo.jsx'));
 const ScoreBreakdownDemo = lazy(() => import('./demos/ScoreBreakdownDemo.jsx'));
 const VariablePaletteDemo = lazy(() => import('./demos/VariablePaletteDemo.jsx'));
 
+// Tier 15: UEMP audit additions (generic non-chart)
+const ActionTileDemo = lazy(() => import('./demos/ActionTileDemo.jsx'));
+const BadgeGroupDemo = lazy(() => import('./demos/BadgeGroupDemo.jsx'));
+const HopChainDemo = lazy(() => import('./demos/HopChainDemo.jsx'));
+const SavedViewsDemo = lazy(() => import('./demos/SavedViewsDemo.jsx'));
+const GroupedNavRailDemo = lazy(() => import('./demos/GroupedNavRailDemo.jsx'));
+
+// Tier 16: Dashboard/navigation primitives (generic non-chart)
+const SectionMinimapDemo = lazy(() => import('./demos/SectionMinimapDemo.jsx'));
+const BackToTopDemo = lazy(() => import('./demos/BackToTopDemo.jsx'));
+const StatStripDemo = lazy(() => import('./demos/StatStripDemo.jsx'));
+const ChartDataToggleDemo = lazy(() => import('./demos/ChartDataToggleDemo.jsx'));
+const LiveRefreshControlDemo = lazy(() => import('./demos/LiveRefreshControlDemo.jsx'));
+const CollapsibleSectionDemo = lazy(() => import('./demos/CollapsibleSectionDemo.jsx'));
+
 // ─── Component Registry ─────────────────────────────────────────────────────
 
 // Helper to create icon element
@@ -212,6 +230,7 @@ const categories = [
     icon: icon(BookOpen),
     children: [
       { key: 'getting-started', label: 'Getting Started', component: GettingStartedDemo, icon: icon(CaretCircleRight) },
+      { key: 'whats-new', label: "What's New", component: WhatsNewDemo, badge: 'New', icon: icon(Sparkle) },
       { key: 'showcase', label: 'Showcase', component: ShowcaseDemo, badge: 'New', icon: icon(Palette) },
       { key: 'ui-guide', label: 'UI Guide', component: UIGuideV2, icon: icon(PaintBrush) },
       { key: 'typography', label: 'Typography', component: TypographyDemo, icon: icon(TextT) },
@@ -232,8 +251,11 @@ const categories = [
       { key: 'avatar', label: 'Avatar', component: AvatarDemo, icon: icon(UserCircle) },
       { key: 'card', label: 'Card', component: CardDemo, icon: icon(Cards) },
       { key: 'flip-card', label: 'Flip Card', component: FlipCardDemo, badge: 'New', icon: icon(Cards) },
+      { key: 'action-tile', label: 'Action Tile', component: ActionTileDemo, badge: 'New', icon: icon(SquaresFour) },
+      { key: 'badge-group', label: 'Badge Group', component: BadgeGroupDemo, badge: 'New', icon: icon(Tag) },
       { key: 'kpi-card', label: 'KPI Card', component: KpiCardDemo, icon: icon(Cards) },
       { key: 'stat-list', label: 'Stat List', component: StatListDemo, badge: 'New', icon: icon(Rows) },
+      { key: 'stat-strip', label: 'Stat Strip', component: StatStripDemo, badge: 'New', icon: icon(ChartBar) },
       { key: 'health-strip', label: 'Health Strip', component: HealthStripDemo, badge: 'New', icon: icon(GridFour) },
       { key: 'progress-bar-list', label: 'Progress Bar List', component: ProgressBarListDemo, badge: 'New', icon: icon(ChartBar) },
       { key: 'breakdown-panel', label: 'Breakdown Panel', component: BreakdownPanelDemo, badge: 'New', icon: icon(SquaresFour) },
@@ -296,6 +318,7 @@ const categories = [
       { key: 'menu', label: 'Menu', component: MenuDemo, icon: icon(NavigationArrow) },
       { key: 'command', label: 'Command Palette', component: CommandDemo, icon: icon(NavigationArrow) },
       { key: 'centralized-search', label: 'Centralized Search', component: CentralizedSearchDemo, badge: 'New', icon: icon(NavigationArrow) },
+      { key: 'hop-chain', label: 'Hop Chain', component: HopChainDemo, badge: 'New', icon: icon(NavigationArrow) },
     ],
   },
   {
@@ -356,6 +379,7 @@ const categories = [
       { key: 'filter-ecosystem', label: 'Filter Ecosystem', component: FilterEcosystemDemo, badge: 'New', icon: icon(ListChecks) },
       { key: 'status-filter-bar', label: 'Status Filter Bar', component: StatusFilterBarDemo, badge: 'New', icon: icon(Tag) },
       { key: 'query-bar', label: 'Query Bar', component: QueryBarDemo, badge: 'New', icon: icon(Terminal) },
+      { key: 'saved-views', label: 'Saved Views', component: SavedViewsDemo, badge: 'New', icon: icon(BookmarkSimple) },
       { key: 'accordion', label: 'Accordion', component: AccordionDemo, icon: icon(GridFour) },
       { key: 'collapsible', label: 'Collapsible', component: CollapsibleDemo, icon: icon(GridFour) },
       { key: 'tree-view', label: 'Tree View', component: TreeViewDemo, icon: icon(GridFour) },
@@ -381,6 +405,8 @@ const categories = [
         { key: 'chart-gauge', label: 'Gauge Chart', component: GaugeChartDemo, icon: icon(ChartBar) },
         { key: 'chart-sparkline', label: 'Sparkline', component: SparklineDemo, icon: icon(ChartBar) },
       ]},
+      { key: 'chart-data-toggle', label: 'Chart Data Toggle', component: ChartDataToggleDemo, badge: 'New', icon: icon(ArrowsLeftRight) },
+      { key: 'live-refresh-control', label: 'Live Refresh Control', component: LiveRefreshControlDemo, badge: 'New', icon: icon(ArrowsClockwise) },
     ],
   },
   {
@@ -391,6 +417,10 @@ const categories = [
     children: [
       { key: 'topbar', label: 'Topbar', component: TopbarDemo, icon: icon(Wrench) },
       { key: 'sidebar-demo', label: 'Sidebar', component: SidebarDemo, icon: icon(Wrench) },
+      { key: 'grouped-nav-rail', label: 'Grouped Nav Rail', component: GroupedNavRailDemo, badge: 'New', icon: icon(Wrench) },
+      { key: 'section-minimap', label: 'Section Minimap', component: SectionMinimapDemo, badge: 'New', icon: icon(Rows) },
+      { key: 'back-to-top', label: 'Back to Top', component: BackToTopDemo, badge: 'New', icon: icon(ArrowUp) },
+      { key: 'collapsible-section', label: 'Collapsible Section', component: CollapsibleSectionDemo, badge: 'New', icon: icon(GridFour) },
       { key: 'scroll-area', label: 'Scroll Area', component: ScrollAreaDemo, icon: icon(Wrench) },
       { key: 'resizable', label: 'Resizable Panels', component: ResizableDemo, icon: icon(Wrench) },
       { key: 'drag-drop', label: 'Drag & Drop', component: DragDropDemo, badge: 'New', icon: icon(Wrench) },
@@ -460,6 +490,11 @@ export default function DemoLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeTagFilter, setActiveTagFilter] = useState(null); // Track selected tag for filtering
   const libConfig = useLibConfig();
+  const [hasUnseen, setHasUnseen] = useState(() => hasUnseenWhatsNew(libConfig.version));
+
+  useEffect(() => {
+    return subscribeWhatsNewSeen(() => setHasUnseen(hasUnseenWhatsNew(libConfig.version)));
+  }, [libConfig.version]);
 
   // Ref for the hamburger trigger — used to restore focus when the drawer closes via Escape
   const hamburgerRef = useRef(null);
@@ -696,6 +731,24 @@ export default function DemoLayout() {
                   aria-label="Search components"
                 >
                   <MagnifyingGlass weight="bold" style={{ width: 16, height: 16 }} />
+                </Button>
+              </Tooltip>
+              <Tooltip title="What's New & Changelog">
+                <Button
+                  variant={activePage === 'whats-new' ? 'secondary' : 'ghost'}
+                  size="sm"
+                  onClick={() => setActivePage('whats-new')}
+                  aria-label="What's New"
+                  className="relative"
+                >
+                  <Sparkle weight="bold" style={{ width: 14, height: 14 }} />
+                  <span className="hidden md:inline">What&apos;s New</span>
+                  {hasUnseen && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                    />
+                  )}
                 </Button>
               </Tooltip>
               <AppSwitcher />
