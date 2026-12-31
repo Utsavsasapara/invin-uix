@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from 'invin-uix/ui/card';
+import { Card, CardContent } from 'invin-uix/ui/card';
 import { Badge } from 'invin-uix/ui/badge';
 import { Separator } from 'invin-uix/ui/separator';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'invin-uix/ui/tabs';
@@ -10,12 +10,9 @@ import {
   Code, 
   Stack, 
   Sparkle, 
-  Warning, 
   Info, 
-  ShieldCheck, 
   Lightning, 
-  Cube,
-  ArrowRight
+  Cube
 } from 'invin-uix/ui/icons';
 import { useLibConfig } from '../../LibConfigContext.jsx';
 
@@ -45,6 +42,14 @@ function CodeBlock({ title, code }) {
         <code>{code.trim()}</code>
       </pre>
     </div>
+  );
+}
+
+function InlineCode({ children }) {
+  return (
+    <code className="rounded-[var(--radius-sm)] bg-[var(--secondary)] px-1.5 py-0.5 font-mono text-[length:var(--text-caption)] text-[var(--foreground)]">
+      {children}
+    </code>
   );
 }
 
@@ -82,8 +87,8 @@ export default function GettingStartedDemo() {
           <table className="w-full text-left text-body border-collapse">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--card)]">
-                <th className="py-2.5 px-4 font-semibold text-[var(--foreground)]">Environment / Framework</th>
-                <th className="py-2.5 px-4 font-semibold text-[var(--foreground)]">Status</th>
+                <th className="py-2.5 px-4 font-semibold text-[var(--foreground)] whitespace-nowrap">Environment / Framework</th>
+                <th className="py-2.5 px-4 font-semibold text-[var(--foreground)] whitespace-nowrap">Status</th>
                 <th className="py-2.5 px-4 font-semibold text-[var(--foreground)]">Styling / Tokens</th>
                 <th className="py-2.5 px-4 font-semibold text-[var(--foreground)]">Component Boundary</th>
                 <th className="py-2.5 px-4 font-semibold text-[var(--foreground)]">Integration & Setup Notes</th>
@@ -91,63 +96,63 @@ export default function GettingStartedDemo() {
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
-                <td className="py-3 px-4 font-medium text-[var(--foreground)]">
+                <td className="py-3.5 px-4 font-medium text-[var(--foreground)] whitespace-nowrap align-middle">
                   <div className="flex items-center gap-2">
-                    <Lightning size={16} weight="bold" className="text-[var(--accent)]" />
+                    <Lightning size={16} weight="bold" className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     <span>Vite + Tailwind CSS v4</span>
                   </div>
                 </td>
-                <td className="py-3 px-4">
-                  <Badge variant="success" size="sm">Verified (Recommended)</Badge>
+                <td className="py-3.5 px-4 whitespace-nowrap align-middle">
+                  <Badge variant="success" size="sm" className="whitespace-nowrap">Recommended</Badge>
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
-                  Native Tailwind v4 <code className="text-data font-mono text-[var(--accent)]">@theme</code> + <code className="text-data font-mono text-[var(--accent)]">@source</code> scanner
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
+                  Native Tailwind v4 <InlineCode>@theme</InlineCode> + <InlineCode>@source</InlineCode> scanner
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
                   Client-side SPA (React 18 / 19)
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
                   Primary build target; verified in Demo App production build and live runtime.
                 </td>
               </tr>
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
-                <td className="py-3 px-4 font-medium text-[var(--foreground)]">
+                <td className="py-3.5 px-4 font-medium text-[var(--foreground)] whitespace-nowrap align-middle">
                   <div className="flex items-center gap-2">
-                    <Code size={16} weight="bold" className="text-[var(--accent)]" />
+                    <Code size={16} weight="bold" className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     <span>Tailwind CSS v3</span>
                   </div>
                 </td>
-                <td className="py-3 px-4">
-                  <Badge variant="success" size="sm">Supported</Badge>
+                <td className="py-3.5 px-4 whitespace-nowrap align-middle">
+                  <Badge variant="success" size="sm" className="whitespace-nowrap">Supported</Badge>
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
-                  PostCSS + CSS Custom Properties; requires explicit <code className="text-data font-mono text-[var(--accent)]">content</code> scanning
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
+                  PostCSS + CSS Custom Properties; requires explicit <InlineCode>content</InlineCode> scanning
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
                   Client-side React 18 / 19
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
-                  Fully compatible via PostCSS. Add <code className="text-data font-mono text-[var(--accent)]">node_modules/invin-uix/dist/**/*.&#123;js,mjs&#125;</code> to your <code className="text-data font-mono text-[var(--accent)]">tailwind.config.js</code> content array.
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
+                  Fully compatible via PostCSS. Add <InlineCode>node_modules/invin-uix/dist/**/*.&#123;js,mjs&#125;</InlineCode> to your <InlineCode>tailwind.config.js</InlineCode> content array.
                 </td>
               </tr>
               <tr className="hover:bg-[var(--card)]/50 transition-colors">
-                <td className="py-3 px-4 font-medium text-[var(--foreground)]">
+                <td className="py-3.5 px-4 font-medium text-[var(--foreground)] whitespace-nowrap align-middle">
                   <div className="flex items-center gap-2">
-                    <Cube size={16} weight="bold" className="text-[var(--info)]" />
+                    <Cube size={16} weight="bold" className="shrink-0 text-[var(--info)]" aria-hidden="true" />
                     <span>Next.js App Router</span>
                   </div>
                 </td>
-                <td className="py-3 px-4">
-                  <Badge variant="success" size="sm">Supported</Badge>
+                <td className="py-3.5 px-4 whitespace-nowrap align-middle">
+                  <Badge variant="success" size="sm" className="whitespace-nowrap">Supported</Badge>
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
-                  Import <code className="text-data font-mono text-[var(--accent)]">tokens.css</code> in root <code className="text-data font-mono text-[var(--accent)]">app/layout.tsx</code>
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
+                  Import <InlineCode>tokens.css</InlineCode> in root <InlineCode>app/layout.tsx</InlineCode>
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
                   Server Components render directly; interactive callbacks require Client boundaries
                 </td>
-                <td className="py-3 px-4 text-caption text-[var(--muted-foreground)]">
-                  Fully compatible with App Router and Pages Router. All components declare <code className="text-data font-mono text-[var(--accent)]">'use client';</code> in dist. Import <code className="text-data font-mono text-[var(--accent)]">invin-uix/tokens.css</code> in root <code className="text-data font-mono text-[var(--accent)]">app/layout.tsx</code>.
+                <td className="py-3.5 px-4 text-caption text-[var(--muted-foreground)] align-middle leading-relaxed">
+                  Fully compatible with App Router and Pages Router. All components declare <InlineCode>&apos;use client&apos;;</InlineCode> in dist. Import <InlineCode>invin-uix/tokens.css</InlineCode> in root <InlineCode>app/layout.tsx</InlineCode>.
                 </td>
               </tr>
             </tbody>
@@ -158,16 +163,16 @@ export default function GettingStartedDemo() {
           {[
             { label: 'Node.js', value: '18+', desc: 'LTS recommended' },
             { label: 'React', value: '18 or 19', desc: 'With react-dom' },
-            { label: 'Tailwind CSS', value: 'v4 (recommended)', desc: 'v3 requires content config' },
+            { label: 'Tailwind CSS', value: 'v4+', desc: 'Recommended (v3 requires config)' },
             { label: 'Package Manager', value: 'npm / pnpm', desc: 'pnpm or npm supported' },
           ].map(r => (
-            <Card key={r.label}>
-              <CardContent className="py-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-body font-medium text-[var(--foreground)]">{r.label}</span>
-                  <Badge variant="outline" size="sm">{r.value}</Badge>
+            <Card key={r.label} className="h-full">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-body font-medium text-[var(--foreground)]">{r.label}</span>
+                  <Badge variant="outline" size="sm" className="shrink-0 whitespace-nowrap">{r.value}</Badge>
                 </div>
-                <p className="text-caption text-[var(--muted-foreground-faint)] mt-0.5">{r.desc}</p>
+                <p className="text-caption text-[var(--muted-foreground)] mt-1">{r.desc}</p>
               </CardContent>
             </Card>
           ))}
@@ -186,26 +191,28 @@ export default function GettingStartedDemo() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} variant="enclosed" className="w-full">
-          <TabsList className="mb-6">
-            <TabsTrigger value="vite-v4">
-              <span className="flex items-center gap-1.5">
-                <Lightning size={14} weight="bold" className="text-[var(--accent)]" />
-                Vite + Tailwind v4 (Recommended)
-              </span>
-            </TabsTrigger>
-            <TabsTrigger value="tailwind-v3">
-              <span className="flex items-center gap-1.5">
-                <Code size={14} weight="bold" className="text-[var(--degraded)]" />
-                Tailwind CSS v3 Setup
-              </span>
-            </TabsTrigger>
-            <TabsTrigger value="nextjs">
-              <span className="flex items-center gap-1.5">
-                <Cube size={14} weight="bold" className="text-[var(--info)]" />
-                Next.js App Router
-              </span>
-            </TabsTrigger>
-          </TabsList>
+          <div className="max-w-full overflow-x-auto mb-6">
+            <TabsList>
+              <TabsTrigger value="vite-v4">
+                <span className="flex items-center gap-1.5">
+                  <Lightning size={14} weight="bold" className="text-[var(--accent)]" />
+                  Vite + Tailwind v4 (Recommended)
+                </span>
+              </TabsTrigger>
+              <TabsTrigger value="tailwind-v3">
+                <span className="flex items-center gap-1.5">
+                  <Code size={14} weight="bold" className="text-[var(--degraded)]" />
+                  Tailwind CSS v3 Setup
+                </span>
+              </TabsTrigger>
+              <TabsTrigger value="nextjs">
+                <span className="flex items-center gap-1.5">
+                  <Cube size={14} weight="bold" className="text-[var(--info)]" />
+                  Next.js App Router
+                </span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
           {/* TAB 1: Vite + Tailwind v4 */}
           <TabsContent value="vite-v4" className="space-y-6 focus-visible:outline-none">
